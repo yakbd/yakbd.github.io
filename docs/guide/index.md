@@ -82,9 +82,9 @@ Everything is a preview: commands, options and the format may still change befor
   sway, KWin and mutter in containers. Not tested yet: a full GNOME Shell session, IBus, real keyboards.
 - **ChromeOS**: the extensions are typed through a stand-in for ChromeOS's input-method interface in a container.
   Not tested yet: a Chromebook.
-- **Android**: physical-keyboard layouts and on-screen keyboards are installed, selected and typed with in the Android
-  15 and 16 emulator (API 35, 36). Android 14 lists the physical-keyboard layout but never applied it: treat it as
-  not working. Not tested yet: real phones and tablets.
+- **Android**: physical-keyboard layouts are installed, selected and typed with in the Android 15 and 16 emulator
+  (API 35, 36). Android 14 lists the layout but never applied it: treat it as not working. The on-screen keyboard's
+  emulator results are not yet recorded. Not tested yet: real phones and tablets.
 - **iOS**: the generated projects are built unsigned on GitHub's Mac runners and the keyboard is typed with by taps
   in the iOS simulator. Not tested by the project: installs on a device, TestFlight, the App Store.
 - **Keyman**: packages install, are selected and type with Keyman for Linux 18; touch layouts type in KeymanWeb.

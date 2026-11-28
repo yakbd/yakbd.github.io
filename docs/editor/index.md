@@ -46,8 +46,8 @@ inside the editor: the editor never makes a platform decision itself.
 | light and dark | follows Windows | follows macOS | follows the desktop; View › Appearance forces one |
 
 Pick the platform a layout is checked and built for under **Layout › Target**, or in the list beside Validate:
-[Targets in the editor](./targets). Android, iOS, ChromeOS and Keyman are planned; the editor gets each one
-through the `yakbd` tool.
+[Targets in the editor](./targets). For now the editor builds for Windows, macOS and Linux; ChromeOS, Android,
+iOS and Keyman are built with the `yakbd` tool ([Quick start](/guide/quick-start)).
 
 ## More
 

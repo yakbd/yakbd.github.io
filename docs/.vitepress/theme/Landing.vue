@@ -204,7 +204,7 @@ const docs = [
       <p>
         Commands, options and the format may still change before 1.0. Windows layouts are tested in Windows 10 and 11
         virtual machines, macOS bundles on GitHub's Mac runners, Linux layouts under X11, weston, sway, KWin and mutter
-        in containers, Android keyboards in the Android 15 and 16 emulator, iOS keyboards in the iOS simulator, and
+        in containers, Android physical-keyboard layouts in the Android 15 and 16 emulator, iOS keyboards in the iOS simulator, and
         Keyman packages with Keyman for Linux. ChromeOS extensions are not yet tested on a Chromebook. What is tested
         and what is not yet:
         <a :href="withBase('/spec/status')">Status</a> and <a :href="withBase('/editor/verified')">What is verified</a>.
