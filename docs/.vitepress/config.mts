@@ -14,7 +14,7 @@ export default defineConfig({
   title: "YAKBD",
   titleTemplate: ":title · YAKBD",
   description:
-    "YAKBD is an open-source keyboard layout designer: design a layout once in an open format and build native, installable layouts for Windows, macOS and Linux. Android, iOS, ChromeOS and Keyman are planned.",
+    "YAKBD is an open-source keyboard layout designer: design a layout once in an open format and build native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman.",
   cleanUrls: true,
   lastUpdated: false,
   head: [
@@ -70,6 +70,15 @@ export default defineConfig({
         { text: "macOS", items: [page("guide/macos.md")] },
         { text: "Linux", items: [page("guide/linux.md")] },
         {
+          text: "Phones, tablets and more",
+          items: [
+            page("guide/android.md"),
+            page("guide/ios.md"),
+            page("guide/chromeos.md"),
+            page("guide/keyman.md"),
+          ],
+        },
+        {
           text: "More",
           items: [
             page("guide/code-signing-policy.md"),
@@ -113,6 +122,12 @@ export default defineConfig({
             page("spec/windows-install.md"),
             page("spec/macos.md"),
             page("spec/xkb.md"),
+            page("spec/android.md"),
+            page("spec/androidime.md"),
+            page("spec/ios.md"),
+            page("spec/touch-runtime.md"),
+            page("spec/chromeos.md"),
+            page("spec/keyman.md"),
           ],
         },
         {
@@ -122,6 +137,11 @@ export default defineConfig({
             page("spec/coverage/windows.md", "Windows"),
             page("spec/coverage/macos.md", "macOS"),
             page("spec/coverage/xkb.md", "Linux (XKB)"),
+            page("spec/coverage/kcm.md", "Android (.kcm)"),
+            page("spec/coverage/chromeos.md", "ChromeOS"),
+            page("spec/coverage/kmn.md", "Keyman (.kmn)"),
+            page("spec/coverage/keymantouch.md", "Keyman touch layouts"),
+            page("spec/coverage/kbdgen.md", "kbdgen bundles"),
           ],
         },
         {
@@ -141,6 +161,7 @@ export default defineConfig({
             page("cli/index.md"),
             page("cli/targets.md"),
             page("cli/report-file.md"),
+            page("cli/kbdgen.md"),
           ],
         },
         {

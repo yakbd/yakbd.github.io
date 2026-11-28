@@ -9,7 +9,8 @@ YAKBD comes as two programs. **`yakbd`** is the command-line tool that converts,
 and build. Both are free (MIT-0) and run on Windows, macOS and Linux.
 
 Every computer can build for every target: a Linux PC builds a Windows installer, a Windows PC builds a macOS
-layout bundle. You install the layout on the computer that types with it.
+layout bundle or an Android APK. Two steps need more: an iOS keyboard project is built on a Mac with Xcode, and a
+Keyman package needs Keyman's compiler `kmc`. You install the layout on the device that types with it.
 
 ## The yakbd tool
 
@@ -79,9 +80,18 @@ Everything is a preview: commands, options and the format may still change befor
   Not tested yet: the steps in System Settings by hand, Intel Macs.
 - **Linux**: test layouts are typed under libxkbcommon (Debian 13, Ubuntu 26.04, Fedora 45, Arch Linux), X11, weston,
   sway, KWin and mutter in containers. Not tested yet: a full GNOME Shell session, IBus, real keyboards.
+- **ChromeOS**: the extensions are typed through a stand-in for ChromeOS's input-method interface in a container.
+  Not tested yet: a Chromebook.
+- **Android**: physical-keyboard layouts and on-screen keyboards are installed, selected and typed with in the Android
+  15 and 16 emulator (API 35, 36). Android 14 lists the physical-keyboard layout but never applied it: treat it as
+  not working. Not tested yet: real phones and tablets.
+- **iOS**: the generated projects are built unsigned on GitHub's Mac runners and the keyboard is typed with by taps
+  in the iOS simulator. Not tested by the project: installs on a device, TestFlight, the App Store.
+- **Keyman**: packages install, are selected and type with Keyman for Linux 18; touch layouts type in KeymanWeb.
+  Not tested yet: Keyman for Windows, macOS, Android and iOS.
 
 The editor: [What is verified](/editor/verified). The format: [Status and changelog](/spec/status).
 
 ## Next
 
-[Quick start](./quick-start): from a layout file to an installed layout on Windows, macOS and Linux.
+[Quick start](./quick-start): from a layout file to an installed layout on each platform.

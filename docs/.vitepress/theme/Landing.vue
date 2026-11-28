@@ -18,10 +18,10 @@ const platforms = [
   { name: "Windows", state: "today", href: "/guide/windows", text: "Layout DLLs for x64, x86 and ARM64 in one installer that upgrades in place. Reads .klc, CLDR XML and installed DLLs." },
   { name: "macOS", state: "today", href: "/guide/macos", text: "A .keylayout file in a layout bundle, and a zip with install steps. Reads and writes .keylayout." },
   { name: "Linux", state: "today", href: "/guide/linux", text: "XKB symbols and Compose files with an install script for your own user, for Wayland and X11." },
-  { name: "Android", state: "planned" },
-  { name: "iOS", state: "planned" },
-  { name: "ChromeOS", state: "planned" },
-  { name: "Keyman", state: "planned" },
+  { name: "ChromeOS", state: "today", href: "/guide/chromeos", text: "An input-method extension for physical keyboards, to load unpacked or publish in the Chrome Web Store yourself." },
+  { name: "Android", state: "today", href: "/guide/android", text: "One APK per layout for physical keyboards, and an on-screen keyboard app. Both signed with your own key." },
+  { name: "iOS", state: "today", href: "/guide/ios", text: "An Xcode project for an app with one on-screen keyboard. Built on a Mac; a device install needs your Apple account." },
+  { name: "Keyman", state: "today", href: "/guide/keyman", text: "A Keyman package built with Keyman's compiler, with touch layers too. Reads and writes .kmn and touch layouts." },
 ];
 
 const docs = [
@@ -46,7 +46,7 @@ const docs = [
           to date by anyone, without depending on a single vendor's tool.
         </p>
         <p class="today">
-          <strong>Today: Windows, macOS and Linux.</strong> Planned: Android, iOS, ChromeOS and Keyman.
+          <strong>Today: Windows, macOS, Linux, ChromeOS, Android, iOS and Keyman.</strong>
         </p>
         <div class="actions">
           <a class="btn primary" :href="withBase('/guide/')">Install</a>
@@ -100,6 +100,8 @@ const docs = [
             <li>An installed <strong>layout DLL</strong>, when the source is lost</li>
             <li><strong>.keylayout</strong> file from macOS</li>
             <li><strong>XKB</strong> symbols and Compose files from Linux</li>
+            <li><strong>.kcm</strong> key character map from Android</li>
+            <li><strong>Keyman</strong> .kmn source and touch layout, <strong>kbdgen</strong> bundle</li>
           </ul>
         </li>
         <li class="arrow" aria-hidden="true">
@@ -119,6 +121,9 @@ const docs = [
             <li>A native <strong>Windows</strong> layout and its installer</li>
             <li>A <strong>macOS</strong> layout bundle</li>
             <li>A <strong>Linux</strong> XKB layout with an install script</li>
+            <li>A <strong>ChromeOS</strong> input-method extension</li>
+            <li><strong>Android</strong> APKs, an <strong>iOS</strong> keyboard app project</li>
+            <li>A <strong>Keyman</strong> package</li>
             <li>A <strong>report</strong> of every loss and every default used</li>
           </ul>
         </li>
@@ -129,7 +134,8 @@ const docs = [
       <h2 id="platforms-title">Platforms</h2>
       <p class="section-lead">
         One file builds for every platform yakbd knows, on any computer: a Linux PC builds a Windows installer, a
-        Windows PC a macOS bundle.
+        Windows PC a macOS bundle or an Android APK. Two steps need more: an iOS project is built on a Mac with Xcode,
+        and a Keyman package with Keyman's compiler.
       </p>
       <ul class="platform-grid">
         <li v-for="p in platforms" :key="p.name" :class="['platform', p.state]">
@@ -197,8 +203,10 @@ const docs = [
       <h2 id="status-title">A preview</h2>
       <p>
         Commands, options and the format may still change before 1.0. Windows layouts are tested in Windows 10 and 11
-        virtual machines, macOS bundles on GitHub's Mac runners, and Linux layouts under X11, weston, sway, KWin and
-        mutter in containers. What is tested and what is not yet:
+        virtual machines, macOS bundles on GitHub's Mac runners, Linux layouts under X11, weston, sway, KWin and mutter
+        in containers, Android keyboards in the Android 15 and 16 emulator, iOS keyboards in the iOS simulator, and
+        Keyman packages with Keyman for Linux. ChromeOS extensions are not yet tested on a Chromebook. What is tested
+        and what is not yet:
         <a :href="withBase('/spec/status')">Status</a> and <a :href="withBase('/editor/verified')">What is verified</a>.
       </p>
       <p class="links">
@@ -643,6 +651,10 @@ section + section {
   gap: 16px;
 }
 .platform.today {
+  grid-column: span 3;
+}
+/* Seven cards: four in the first row, three in the second. */
+.platform.today:nth-child(n + 5) {
   grid-column: span 4;
 }
 .platform.planned {
@@ -693,8 +705,16 @@ a.platform-card:hover {
   font-weight: 600;
 }
 
+@media (max-width: 1100px) {
+  .platform.today,
+  .platform.today:nth-child(n + 5) {
+    grid-column: span 6;
+  }
+}
+
 @media (max-width: 860px) {
-  .platform.today {
+  .platform.today,
+  .platform.today:nth-child(n + 5) {
     grid-column: span 12;
   }
   .platform.planned {
