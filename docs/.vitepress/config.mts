@@ -94,6 +94,7 @@ export default defineConfig({
             { text: "YAKBD Editor", link: "/editor/" },
             { text: "Install", link: "/guide/#the-editor" },
             page("editor/targets.md"),
+            page("editor/touch.md"),
             page("editor/building.md"),
             page("editor/verified.md"),
             page("editor/code-signing-policy.md"),

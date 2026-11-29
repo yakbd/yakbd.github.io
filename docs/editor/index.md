@@ -26,6 +26,8 @@ inside the editor: the editor never makes a platform decision itself.
   without Caps Lock, and keys that type nothing are marked. Arrow keys move between keys, Enter edits.
 - **Key panel**: what the key does in the current layer (text, code points, dead key, nothing), its scan code and
   name, and every layer at a glance.
+- **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
+  flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
@@ -33,7 +35,7 @@ inside the editor: the editor never makes a platform decision itself.
 - **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
   defaulted choice links to the field it concerns. **Pin Defaults** writes those choices into the file.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
-  installer, the macOS zip or the Linux archive.
+  installer, the macOS zip, the Linux archive, or the other targets' sources and packages.
 - Undo and redo for every edit, recent files, light and dark appearance.
 
 ## Platforms
@@ -41,13 +43,13 @@ inside the editor: the editor never makes a platform decision itself.
 | | Windows | macOS | Linux |
 |---|---|---|---|
 | runs on | Windows, x64 and ARM64 | macOS 14.4 or later, Apple silicon and Intel | x86-64 with glibc 2.35 or later (Ubuntu 22.04+, Debian 12+, Fedora) |
-| builds for | Windows, macOS and Linux | Windows, macOS and Linux | Windows, macOS and Linux |
+| builds for | all eight targets | all eight targets | all eight targets |
 | style | Fluent (WinUI 3) | native macOS controls, the system menu bar | Fusion, with the desktop's theme where it has one |
 | light and dark | follows Windows | follows macOS | follows the desktop; View › Appearance forces one |
 
 Pick the platform a layout is checked and built for under **Layout › Target**, or in the list beside Validate:
-[Targets in the editor](./targets). The editor builds for Windows, macOS and Linux; ChromeOS, Android, iOS and Keyman
-come with its next release. Until then, build them with the `yakbd` tool ([Quick start](/guide/quick-start)).
+[Targets in the editor](./targets). Besides Windows, macOS and Linux the editor checks and builds for Android
+(physical and on-screen keyboards), iOS, ChromeOS and Keyman; what each target builds comes from the `yakbd` tool.
 
 ## More
 

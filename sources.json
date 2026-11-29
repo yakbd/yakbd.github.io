@@ -4,7 +4,7 @@
     "yakbd-cli": "7b4bf07165876c20fabd303d2d3de5433790519f",
     "kbl-spec": "5dfe85aef4a8282a55fbad57aef6af57256d1ff9",
     ".github": "ddcac74526b0b39c05027791ae2edddd58fdd5c0",
-    "yakbd-gui": "e87876b77f5c092d058cbfa43aec468315c46ae5"
+    "yakbd-gui": "a5c00ca212cebd0ef87a24cbd98312dc1d0d7107"
   },
   "renamed": { "kbl-gui": "yakbd-gui" },
   "pages": [
@@ -28,6 +28,7 @@
     { "repo": "yakbd-cli", "path": "docs/kbdgen.md", "out": "cli/kbdgen.md", "title": "kbdgen bundles" },
     { "repo": "yakbd-cli", "path": "docs/release.md", "out": "cli/release.md", "title": "Releases and checking a download" },
     { "repo": "yakbd-gui", "path": "docs/targets.md", "out": "editor/targets.md", "title": "Targets in the editor" },
+    { "repo": "yakbd-gui", "path": "docs/touch.md", "out": "editor/touch.md", "title": "The Touch Layout page" },
     { "repo": "yakbd-gui", "path": "docs/building.md", "out": "editor/building.md", "title": "Building the editor" },
     { "repo": "yakbd-gui", "path": "VERIFIED.md", "out": "editor/verified.md", "title": "What is verified" },
     { "repo": "yakbd-gui", "path": "docs/code-signing-policy.md", "out": "editor/code-signing-policy.md", "title": "Not code-signed" },
