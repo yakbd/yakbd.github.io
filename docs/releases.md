@@ -9,6 +9,15 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Editor 0.3.0-preview.2 (2026-11-29): Appearance on Windows, smoother menus
+
+YAKBD Editor 0.3.0-preview.2, with yakbd 0.3.0-preview.2 inside.
+
+- **View › Appearance** Light and Dark now work on Windows: the window and its menus follow the choice, not only
+  the Windows setting.
+- **Menus** open with one smooth fade (two open animations no longer fight over the menu's opacity).
+- **Setup**: `yakbd-gui-setup.exe` has the new Windows 11 look of the yakbd setup wizards.
+
 ## 0.3.0-preview.2 (2026-11-29): GitHub Actions workflow, new setup look
 
 yakbd 0.3.0-preview.2, format 0.3 (preview).
