@@ -9,6 +9,12 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Specification (2026-11-29): schema downloads
+
+Each format version's `kbl.schema.json` is now attached to its [release](https://github.com/yakbd/kbl-spec/releases/latest)
+([Validating a file](/spec/#validating-a-file)). The page "The touch runtime file" is gone: it described yakbd's
+internal build output; what a layout means on Android and iOS is on [Android on-screen keyboard](/spec/androidime).
+
 ## Editor 0.3.0-preview.2 (2026-11-29): Appearance on Windows, smoother menus
 
 YAKBD Editor 0.3.0-preview.2, with yakbd 0.3.0-preview.2 inside.

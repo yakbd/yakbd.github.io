@@ -126,7 +126,6 @@ export default defineConfig({
             page("spec/android.md"),
             page("spec/androidime.md"),
             page("spec/ios.md"),
-            page("spec/touch-runtime.md"),
             page("spec/chromeos.md"),
             page("spec/keyman.md"),
           ],

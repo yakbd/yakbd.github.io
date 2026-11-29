@@ -85,6 +85,10 @@ The JSON Schema (draft 2020-12) of each version is published at its own address,
 - `https://yakbd.github.io/kbl-spec/schema/latest/kbl.schema.json` serves the newest version and moves with each
   new minor version, so name a versioned address in a file's `$schema`.
 
+Each version's schema is also attached, with a `SHA256SUMS` file, to that version's release of the specification
+(the newest: [kbl-spec releases](https://github.com/yakbd/kbl-spec/releases/latest)). To self-host it, serve the
+file unchanged: its `$id` stays the canonical address.
+
 Any draft 2020-12 validator works, for example:
 
 ```sh
@@ -117,7 +121,6 @@ changelog: [Status and changelog](./status).
 | [Linux (XKB) builds](./xkb) | how a file becomes an XKB layout and a Compose file |
 | [Android physical keyboards](./android), [Android on-screen keyboard](./androidime) | how a file becomes a key character map, or an input method, as sources for your own app |
 | [iOS builds](./ios) | how a file becomes the sources of one keyboard extension for your own app |
-| [The touch runtime file](./touch-runtime) | the compiled on-screen keyboard both the Android and the iOS keyboard read |
 | [ChromeOS builds](./chromeos) | how a file becomes an input-method extension |
 | [Keyman builds](./keyman) | how a file becomes a Keyman package |
 | Coverage: [CLDR](./coverage/cldr-keyboard3), [Windows](./coverage/windows), [macOS](./coverage/macos), [XKB](./coverage/xkb), [Android .kcm](./coverage/kcm), [ChromeOS](./coverage/chromeos), [Keyman .kmn](./coverage/kmn), [Keyman touch layouts](./coverage/keymantouch), [kbdgen](./coverage/kbdgen) | every part of each format and where it goes in `.kbl.json` |
