@@ -9,6 +9,19 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Editor 0.3.0-preview.1 (2026-11-29): Qt Widgets, touch layouts, all eight targets
+
+YAKBD Editor 0.3.0-preview.1, with yakbd 0.3.0-preview.1 inside.
+
+- **Rewritten on Qt Widgets**: the same pages (Keyboard, Touch Layout, Dead Keys, the forms and targets, JSON), the
+  Problems panel and keyboard-first navigation, as a native desktop app. [YAKBD Editor](/editor/)
+- **Windows 11 look**: WinUI 3 style, the menu in the title bar, Mica, Fluent icons, light and dark following Windows,
+  and Windows high contrast. macOS uses the native macOS style, Linux the desktop's.
+- **Touch layouts**: the Touch Layout page edits on-screen keyboards: rows, keys, long-press popups and flicks, and
+  **Derive from Hardware**. [The Touch Layout page](/editor/touch)
+- **The 0.3 targets**: the target picker offers Android (physical and on-screen), iOS, ChromeOS and Keyman beside
+  Windows, macOS and Linux. [Targets in the editor](/editor/targets)
+
 ## 0.3.0-preview.1 (2026-11-29): ChromeOS, Android, iOS and Keyman
 
 yakbd 0.3.0-preview.1, format 0.3 (preview). The YAKBD Editor stays at 0.2.0-preview.1; it gets the new
