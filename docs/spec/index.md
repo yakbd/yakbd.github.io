@@ -12,7 +12,7 @@ into native layouts.
 ## Why it exists
 
 Every platform has its own layout format: Windows a DLL, usually made from an MSKLC `.klc` file; macOS a
-`.keylayout` file; Linux XKB symbols and Compose files; Android a key character map or an input-method app; iOS a
+`.keylayout` file; Linux XKB symbols and Compose files; Android a key character map or an input method; iOS a
 keyboard extension; Keyman its own keyboard source. Each can express things the others cannot, and a layout made
 for one is hard to move to another.
 
@@ -114,8 +114,8 @@ changelog: [Status and changelog](./status).
 | [Windows builds](./windows), [Windows installation](./windows-install) | how a file becomes a Windows layout DLL and how it is installed |
 | [macOS builds](./macos) | how a file becomes a macOS layout bundle |
 | [Linux (XKB) builds](./xkb) | how a file becomes an XKB layout and a Compose file |
-| [Android physical keyboards](./android), [Android on-screen keyboard](./androidime) | how a file becomes a key character map APK, or an input-method APK |
-| [iOS builds](./ios) | how a file becomes an app with one keyboard extension |
+| [Android physical keyboards](./android), [Android on-screen keyboard](./androidime) | how a file becomes a key character map, or an input method, as sources for your own app |
+| [iOS builds](./ios) | how a file becomes the sources of one keyboard extension for your own app |
 | [The touch runtime file](./touch-runtime) | the compiled on-screen keyboard both the Android and the iOS keyboard read |
 | [ChromeOS builds](./chromeos) | how a file becomes an input-method extension |
 | [Keyman builds](./keyman) | how a file becomes a Keyman package |

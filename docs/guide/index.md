@@ -9,8 +9,8 @@ YAKBD comes as two programs. **`yakbd`** is the command-line tool that converts,
 and build. Both are free (MIT-0) and run on Windows, macOS and Linux.
 
 Every computer can build for every target: a Linux PC builds a Windows installer, a Windows PC builds a macOS
-layout bundle or an Android APK. Two steps need more: an iOS keyboard project is built on a Mac with Xcode, and a
-Keyman package needs Keyman's compiler `kmc`. You install the layout on the device that types with it.
+layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
+one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. You install the layout on the device that types with it.
 
 ## The yakbd tool
 
@@ -83,10 +83,11 @@ Everything is a preview: commands, options and the format may still change befor
 - **ChromeOS**: the extensions are typed through a stand-in for ChromeOS's input-method interface in a container.
   Not tested yet: a Chromebook.
 - **Android**: physical-keyboard layouts are installed, selected and typed with in the Android 15 and 16 emulator
-  (API 35, 36). Android 14 lists the layout but never applied it: treat it as not working. The on-screen keyboard's
+  (API 35, 36), built as APKs before yakbd wrote sources for your own app; the check now builds a test app around
+  the sources. Android 14 lists the layout but never applied it: treat it as not working. The on-screen keyboard's
   emulator results are not yet recorded. Not tested yet: real phones and tablets.
-- **iOS**: the generated projects are built unsigned on GitHub's Mac runners and the keyboard is typed with by taps
-  in the iOS simulator. Not tested by the project: installs on a device, TestFlight, the App Store.
+- **iOS**: the same keyboard sources, then inside a generated app, were built unsigned on GitHub's Mac runners and
+  typed with by taps in the iOS simulator; the check now builds a test app around the sources. Not tested by the project: installs on a device, TestFlight, the App Store.
 - **Keyman**: packages install, are selected and type with Keyman for Linux 18; touch layouts type in KeymanWeb.
   Not tested yet: Keyman for Windows, macOS, Android and iOS.
 

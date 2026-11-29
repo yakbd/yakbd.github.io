@@ -54,13 +54,13 @@ yakbd compile -target chromeos -o out my-layout.kbl.json   # writes out/<engineI
 
 ```sh [Android]
 yakbd validate -target android my-layout.kbl.json
-yakbd compile -target android -key mykey.pem my-layout.kbl.json   # the physical-keyboard APK
-yakbd compile -target androidime -runtime runtime.apk -key mykey.pem my-layout.kbl.json   # the on-screen keyboard APK
+yakbd compile -target android my-layout.kbl.json      # <id>-android/: the .kcm and its resources for your app
+yakbd compile -target androidime my-layout.kbl.json   # <id>-androidime/: the on-screen keyboard's sources
 ```
 
 ```sh [iOS]
 yakbd validate -target ios my-layout.kbl.json
-yakbd compile -target ios -runtime <runtime folder> my-layout.kbl.json   # writes an Xcode project folder
+yakbd compile -target ios my-layout.kbl.json   # <slug>-ios/: the keyboard extension's sources
 ```
 
 ```sh [Keyman]
@@ -70,9 +70,9 @@ yakbd compile -target keyman -o out my-layout.kbl.json   # the .kmp, when Keyman
 
 :::
 
-Any computer builds for any platform, with two steps that need more: the iOS project is then built on a Mac with
-Xcode, and a Keyman package needs Keyman's compiler `kmc`. The Android on-screen keyboard and the iOS keyboard are
-built from a prebuilt YAKBD keyboard runtime, named with `-runtime`. Choices the file does not make follow simple
+Any computer builds for any platform. Android and iOS keyboards are not apps: each target writes the keyboard's
+sources and resources with a README naming what to paste into your own app (an iOS one is built on a Mac with
+Xcode); a Keyman package needs Keyman's compiler `kmc`. Choices the file does not make follow simple
 default rules, and the report
 lists each one. When a default is not what you want, write the choice into the file: `yakbd pin` writes every
 default into it, ready to edit (see [Targets](/cli/targets)).
@@ -88,16 +88,17 @@ default into it, ready to edit (see [Targets](/cli/targets)).
   keyboard settings (GNOME, KDE Plasma, sway or X11). More in the [Linux guide](./linux).
 - **ChromeOS**: load the folder unpacked in `chrome://extensions` (Developer mode), then add the input method in
   the ChromeOS keyboard settings. More in the [ChromeOS guide](./chromeos).
-- **Android**: `adb install` the APK, or open it on the device. Choose the physical-keyboard layout in the
-  physical keyboard's settings, or switch the on-screen keyboard on in the on-screen keyboard settings. More in the
+- **Android**: copy the folder into your app module and paste the manifest entry its README shows, then build and
+  install your app. Choose the physical-keyboard layout in the physical keyboard's settings, or switch the
+  on-screen keyboard on in the on-screen keyboard settings. More in the
   [Android guide](./android).
-- **iOS**: open the project in Xcode on a Mac and run it in the simulator, or on your own iPhone or iPad with your
-  Apple account, then add the keyboard in Settings, General, Keyboard. More in the [iOS guide](./ios).
+- **iOS**: in Xcode on a Mac, add a Custom Keyboard Extension target to your app and drop in the folder's
+  `Keyboard/` files; run it in the simulator, or on your own iPhone or iPad with your Apple account, then add the
+  keyboard in Settings, General, Keyboard. More in the [iOS guide](./ios).
 - **Keyman**: open the `.kmp` with Keyman, or `km-package-install` it on Linux. More in the [Keyman guide](./keyman).
 
-YAKBD publishes nothing signed, and it signs nothing for you. Android installs only signed APKs, so an Android build
-is signed with your own key (`-key`; without one, a test key made for that build). Installing on an iPhone or iPad
-needs your own Apple account: a free Apple ID for your own devices, a paid Apple Developer Program membership for
+YAKBD publishes nothing signed, and it signs nothing for you: your Android or iOS app, its ids, version and signing
+are yours. Installing on an iPhone or iPad needs your own Apple account: a free Apple ID for your own devices, a paid Apple Developer Program membership for
 TestFlight and the App Store.
 
 ## Next

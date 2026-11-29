@@ -19,8 +19,8 @@ const platforms = [
   { name: "macOS", state: "today", href: "/guide/macos", text: "A .keylayout file in a layout bundle, and a zip with install steps. Reads and writes .keylayout." },
   { name: "Linux", state: "today", href: "/guide/linux", text: "XKB symbols and Compose files with an install script for your own user, for Wayland and X11." },
   { name: "ChromeOS", state: "today", href: "/guide/chromeos", text: "An input-method extension for physical keyboards, to load unpacked or publish in the Chrome Web Store yourself." },
-  { name: "Android", state: "today", href: "/guide/android", text: "One APK per layout for physical keyboards, and an on-screen keyboard app. Both signed with your own key." },
-  { name: "iOS", state: "today", href: "/guide/ios", text: "An Xcode project for an app with one on-screen keyboard. Built on a Mac; a device install needs your Apple account." },
+  { name: "Android", state: "today", href: "/guide/android", text: "A physical-keyboard layout and an on-screen keyboard, each as sources and resources for your own app." },
+  { name: "iOS", state: "today", href: "/guide/ios", text: "The sources of an on-screen keyboard extension, to add to your own app in Xcode on a Mac." },
   { name: "Keyman", state: "today", href: "/guide/keyman", text: "A Keyman package built with Keyman's compiler, with touch layers too. Reads and writes .kmn and touch layouts." },
 ];
 
@@ -122,7 +122,7 @@ const docs = [
             <li>A <strong>macOS</strong> layout bundle</li>
             <li>A <strong>Linux</strong> XKB layout with an install script</li>
             <li>A <strong>ChromeOS</strong> input-method extension</li>
-            <li><strong>Android</strong> APKs, an <strong>iOS</strong> keyboard app project</li>
+            <li><strong>Android</strong> and <strong>iOS</strong> keyboard sources for your own app</li>
             <li>A <strong>Keyman</strong> package</li>
             <li>A <strong>report</strong> of every loss and every default used</li>
           </ul>
@@ -134,8 +134,8 @@ const docs = [
       <h2 id="platforms-title">Platforms</h2>
       <p class="section-lead">
         One file builds for every platform yakbd knows, on any computer: a Linux PC builds a Windows installer, a
-        Windows PC a macOS bundle or an Android APK. Two steps need more: an iOS project is built on a Mac with Xcode,
-        and a Keyman package with Keyman's compiler.
+        Windows PC a macOS bundle. Android and iOS keyboards come as sources that you build into your own app, an iOS
+        one on a Mac with Xcode; a Keyman package needs Keyman's compiler.
       </p>
       <ul class="platform-grid">
         <li v-for="p in platforms" :key="p.name" :class="['platform', p.state]">
