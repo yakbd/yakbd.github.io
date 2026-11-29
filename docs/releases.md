@@ -9,6 +9,15 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## 0.3.0-preview.2 (2026-11-29): GitHub Actions workflow, new setup look
+
+yakbd 0.3.0-preview.2, format 0.3 (preview).
+
+- **GitHub Actions**: the reusable workflow `build-layouts.yml` builds all your layouts for several targets in one
+  cheap job on `ubuntu-slim`. [GitHub Actions](/cli/github-actions)
+- **Setup wizard**: `yakbd-cli-setup.exe` (and the editor's setup made with it) has a Windows 11 look: Segoe UI
+  Variable, a white page and a command band.
+
 ## Editor 0.3.0-preview.1 (2026-11-29): Qt Widgets, touch layouts, all eight targets
 
 YAKBD Editor 0.3.0-preview.1, with yakbd 0.3.0-preview.1 inside.
