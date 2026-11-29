@@ -149,6 +149,7 @@ export default defineConfig({
           items: [
             { text: "JSON Schema 0.1", link: "https://yakbd.github.io/kbl-spec/schema/0.1/kbl.schema.json" },
             { text: "JSON Schema 0.2", link: "https://yakbd.github.io/kbl-spec/schema/0.2/kbl.schema.json" },
+            { text: "JSON Schema 0.3", link: "https://yakbd.github.io/kbl-spec/schema/0.3/kbl.schema.json" },
             { text: "Examples", link: "https://github.com/yakbd/kbl-spec/tree/main/examples" },
             { text: "kbl-spec", link: "https://github.com/yakbd/kbl-spec" },
           ],

@@ -82,12 +82,13 @@ Everything is a preview: commands, options and the format may still change befor
   sway, KWin and mutter in containers. Not tested yet: a full GNOME Shell session, IBus, real keyboards.
 - **ChromeOS**: the extensions are typed through a stand-in for ChromeOS's input-method interface in a container.
   Not tested yet: a Chromebook.
-- **Android**: physical-keyboard layouts are installed, selected and typed with in the Android 15 and 16 emulator
-  (API 35, 36), built as APKs before yakbd wrote sources for your own app; the check now builds a test app around
-  the sources. Android 14 lists the layout but never applied it: treat it as not working. The on-screen keyboard's
-  emulator results are not yet recorded. Not tested yet: real phones and tablets.
-- **iOS**: the same keyboard sources, then inside a generated app, were built unsigned on GitHub's Mac runners and
-  typed with by taps in the iOS simulator; the check now builds a test app around the sources. Not tested by the project: installs on a device, TestFlight, the App Store.
+- **Android**: the sources yakbd writes, built into a test app, are installed, selected and typed with in the
+  Android 15 and 16 emulator (API 35, 36): physical-keyboard layouts by key codes, the on-screen keyboard by taps,
+  long press, multi-tap, flicks and physical keys. Android 14 lists a physical-keyboard layout but never applied
+  it: treat it as not working. Not tested yet: real phones and tablets.
+- **iOS**: the keyboard sources yakbd writes, built unsigned into a test app on GitHub's Mac runners, are installed,
+  enabled and typed with by taps, long press, multi-tap and flicks in the iOS 26.5 simulator. Not tested by the
+  project: installs on a device, TestFlight, the App Store.
 - **Keyman**: packages install, are selected and type with Keyman for Linux 18; touch layouts type in KeymanWeb.
   Not tested yet: Keyman for Windows, macOS, Android and iOS.
 

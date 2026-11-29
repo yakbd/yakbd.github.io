@@ -81,6 +81,7 @@ The JSON Schema (draft 2020-12) of each version is published at its own address,
 
 - 0.1: `https://yakbd.github.io/kbl-spec/schema/0.1/kbl.schema.json`
 - 0.2: `https://yakbd.github.io/kbl-spec/schema/0.2/kbl.schema.json`
+- 0.3: `https://yakbd.github.io/kbl-spec/schema/0.3/kbl.schema.json`
 - `https://yakbd.github.io/kbl-spec/schema/latest/kbl.schema.json` serves the newest version and moves with each
   new minor version, so name a versioned address in a file's `$schema`.
 

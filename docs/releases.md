@@ -9,6 +9,25 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## 0.3.0-preview.1 (2026-11-29): ChromeOS, Android, iOS and Keyman
+
+yakbd 0.3.0-preview.1, format 0.3 (preview). The YAKBD Editor stays at 0.2.0-preview.1; it gets the new
+platforms with its next release.
+
+- **ChromeOS**: `yakbd compile -target chromeos` builds an input-method extension for physical keyboards, to load
+  unpacked or publish yourself. [ChromeOS guide](/guide/chromeos)
+- **Android**: `-target android` writes a key character map and its resources for physical keyboards,
+  `-target androidime` the sources of an on-screen keyboard; each goes into your own app, with a README naming the
+  manifest entry to paste. `.kcm` files convert to and from `.kbl.json`. [Android guide](/guide/android)
+- **iOS**: `-target ios` writes the sources of a keyboard extension to add to your own app in Xcode on a Mac;
+  a device install needs your own Apple account. [iOS guide](/guide/ios)
+- **Keyman**: `-target keyman` builds a `.kmp` package with Keyman's compiler `kmc`; layouts with touch layers
+  also get a KeymanWeb keyboard. `.kmn` sources and touch layouts convert to and from `.kbl.json`.
+  [Keyman guide](/guide/keyman)
+- **kbdgen bundles** (Divvun) convert to and from `.kbl.json`. [kbdgen bundles](/cli/kbdgen)
+- **Format 0.3** adds the five targets (Android and iOS without app fields: the app is yours) and touch layers
+  (rows, key sizes, long-press, multi-tap, flicks); 0.1 and 0.2 files are unchanged. [The format](/spec/)
+
 ## 0.2.0-preview.1 (2026-11-28): macOS and Linux
 
 yakbd and the YAKBD Editor 0.2.0-preview.1, format 0.2 (preview). The editor downloads are now
