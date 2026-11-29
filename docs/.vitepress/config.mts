@@ -164,6 +164,7 @@ export default defineConfig({
             page("cli/targets.md"),
             page("cli/report-file.md"),
             page("cli/kbdgen.md"),
+            page("cli/github-actions.md"),
           ],
         },
         {

@@ -21,6 +21,7 @@ docs/cli/installer-cli.md
 docs/cli/cldr.md
 docs/cli/dll-import.md
 docs/cli/kbdgen.md
+docs/cli/github-actions.md
 docs/cli/release.md
 docs/editor/targets.md
 docs/editor/touch.md
