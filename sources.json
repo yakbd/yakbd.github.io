@@ -2,7 +2,7 @@
   "$comment": "Reference pages of this site come from these repositories at these exact commits (scripts/fetch-docs.mjs). To update one, change it in its repository, then change the commit here. Guide pages written for this site live in docs/ instead; AGENTS.md says which is which.",
   "repos": {
     "yakbd-cli": "ef4cf44905efedc1215028664b0b81432a5a5f85",
-    "kbl-spec": "2057a3f2d312d24802f112e23797cc5ebdc68ff6",
+    "kbl-spec": "33c5a7fd6a371592ef96430ce4130f3d3a685e69",
     ".github": "93340057ec033fe4a96db00a4a9a484d21f6c8cb",
     "yakbd-gui": "195ed4a782936ed4931b40954c6cc14f6803bd0e"
   },
@@ -34,6 +34,7 @@
     { "repo": "yakbd-gui", "path": "docs/building.md", "out": "editor/building.md", "title": "Building the editor", "description": "Building the YAKBD Editor from source." },
     { "repo": "yakbd-gui", "path": "VERIFIED.md", "out": "editor/verified.md", "title": "What is verified", "description": "What has been tested in the YAKBD Editor, on which systems." },
     { "repo": "yakbd-gui", "path": "docs/code-signing-policy.md", "out": "editor/code-signing-policy.md", "title": "Not code-signed", "description": "Why YAKBD Editor releases are not code-signed and how to check a download instead." },
+    { "repo": "kbl-spec", "path": "RECIPES.md", "out": "spec/recipes.md", "title": "Recipes for models", "description": "For language models and agents that edit .kbl.json files: the pages to read first, editing an existing layout, upgrading a 0.1-0.3 file, and checking the result." },
     { "repo": "kbl-spec", "path": "SPEC.md", "out": "spec/format.md", "title": "Specification", "description": "The normative specification of the .kbl.json keyboard-layout format, version 0.4: every member, the loss kinds and the validation rules." },
     { "repo": "kbl-spec", "path": "reference/index.md", "out": "spec/reference/index.md", "title": "Reference", "description": "The tree of every member of a .kbl.json file, each linked to its reference entry." },
     { "repo": "kbl-spec", "path": "reference/metadata.md", "out": "spec/reference/metadata.md", "title": "metadata reference", "description": "Reference of metadata: id, name, version, license and the other descriptive members, with examples." },

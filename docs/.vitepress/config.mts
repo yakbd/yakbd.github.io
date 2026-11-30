@@ -84,6 +84,7 @@ const sidebar: DefaultTheme.Sidebar = {
         page("spec/format.md"),
         page("spec/compatibility.md"),
         { text: "Using the docs with AI tools", link: "/spec/ai-tools" },
+        page("spec/recipes.md"),
         page("spec/status.md"),
         page("spec/decisions.md"),
       ],

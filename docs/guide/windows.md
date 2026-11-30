@@ -21,10 +21,27 @@ yakbd pin my-layout.kbl.json pinned.kbl.json   # every Windows default written i
 ```
 
 What the file does not state (the DLL name, Windows key codes, Caps Lock per key and more) follows the default
-rules in [Windows builds](/spec/windows), and the report lists each one. The Windows language id
-(`targets.windows.registration.langId`, for example `0438` for Faroese; the [list of known values](/spec/reference/known-values#windowslangid-windows-langids)
-names them all) may be left out: the installer then installs the layout for the keyboard language the user has
-switched to when starting it, and says so. Only a bare DLL (`yakbd compile`) needs it.
+rules in [Windows builds](/spec/windows), and the report lists each one.
+
+## Choosing the language id (langId)
+
+Windows files every keyboard layout under a language: Settings and the input switcher show it there. The file names
+that language in `targets.windows.registration.langId`, a Windows language id (LANGID) of four hex digits, for
+example `0438` for Faroese or `0406` for Danish.
+
+- **Pick it** from the [list of known values](/spec/reference/known-values#windowslangid-windows-langids), which
+  names every LANGID with its language and region. Search the list for the language (`Faroese`) or its tag
+  (`fo-FO`). It is usually the language of `metadata.id`, but only you know who the layout is for: a layout made
+  from a Danish one can be meant for Faroese.
+- **Or leave it out.** An installer (`yakbd installer`) then installs the layout for the keyboard language you have
+  switched to when you start it, and says which one. Run it with `LANGID=0438` to choose another. Only a bare DLL
+  (`yakbd compile -target windows`) needs `langId`, and fails with `windows.langIdMissing` without it.
+- A language Windows has no LANGID for is `0C00`, together with `registration.localeName`
+  ([reference](/spec/reference/targets-windows#targetswindowsregistrationlangid)).
+
+`metadata.id` matters too: Windows takes the layout's language name and locale name from it, and the installer
+its product code. Write it as a real language tag such as `fo-t-k0-extended`, not `und`
+([reference](/spec/reference/metadata#metadataid)).
 
 ## Install
 

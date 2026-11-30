@@ -66,6 +66,7 @@ const frontmatter = (text) => {
   return data;
 };
 
+const tokens = async (dist, file) => Math.round((await stat(join(dist, file))).size / 4000);
 const size = async (dist, file) => `${Math.round((await stat(join(dist, file))).size / 1000).toLocaleString("en")} kB`;
 
 export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
@@ -107,21 +108,51 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     return `- [${text}](${mdUrl(link)})${d ? `: ${d}` : ""}`;
   };
 
-  const seen = new Set(["/spec/", "/spec/format", "/spec/reference/", "/spec/compatibility", "/spec/ai-tools"]);
+  const seen = new Set(["/spec/", "/spec/recipes", "/spec/format", "/spec/reference/", "/spec/compatibility", "/spec/ai-tools"]);
+
+  // The pages a model reads before it edits a layout (the list of /spec/recipes), with their size in tokens
+  // (bytes / 4, a rough estimate).
+  const mdFile = (link) => mdUrl(link).slice(site.length + 1);
+  const startHere = [
+    ["Recipes for models", "/spec/recipes", "what to read, ask and check"],
+    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file"],
+    ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright"],
+    ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
+    ["deadKeys", "/spec/reference/dead-keys", "dead keys"],
+    ["positions and forms", "/spec/reference/positions-forms", "the physical keys"],
+    ["Windows builds", "/spec/windows", "§6 and §8: what one key and one dead key can type on Windows"],
+    ["Windows guide", "/guide/windows", "building, and choosing `langId`"],
+    ["Known values", "/spec/reference/known-values", "the Windows LANGIDs, to choose `langId`"],
+  ];
+  const startLines = [];
+  let startTotal = 0;
+  for (const [text, link, what] of startHere) {
+    const t = await tokens(dist, mdFile(link));
+    startTotal += t;
+    startLines.push(`- [${text}](${mdUrl(link)}): ${what} (≈${t}k tokens)`);
+  }
+  startTotal += Math.round(15 / 4); // this file, about 15 kB
   const out = [
     "# YAKBD",
     "",
     "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.4); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, and the YAKBD Editor edits it on the desktop.",
     "",
-    "Every page of this site is also served as Markdown: add `.md` to its address (`/spec/reference/keys` → `/spec/reference/keys.md`, a folder address `/spec/reference/` → `/spec/reference/index.md`); the links below already point there. To write, check or explain a `.kbl.json` file, start with the format files in the first section: the specification (`/spec/format`) is normative, the reference pages are generated from the schema and every example in them is checked against it. `yakbd validate` checks a file completely, including the rules a JSON Schema cannot express.",
+    "Every page of this site is also served as Markdown: add `.md` to its address (`/spec/reference/keys` → `/spec/reference/keys.md`, a folder address `/spec/reference/` → `/spec/reference/index.md`); the links below already point there. To change a `.kbl.json` file, read the pages under \"Start here to edit a layout\" first; for the format itself see the next section: the specification (`/spec/format`) is normative, the reference pages are generated from the schema and every example in them is checked against it. `yakbd validate -target <target> <file>` checks that a file builds for that target (`windows`, `macos`, `xkb`, …); a plain `yakbd validate <file>` checks the format only (the schema and the rules a schema cannot express), so a file it passes can still fail every build. A Windows layout DLL needs `targets.windows.registration.langId`: take it from the known values for the language the user names, or ask; never guess it.",
+    "",
+    "## Start here to edit a layout",
+    "",
+    `Read these pages, in this order, before you change a \`.kbl.json\` file (together with this file about ${startTotal}k tokens). The one-file documentation below is far larger: use it when you can search it.`,
+    "",
+    ...startLines,
     "",
     "## Format (.kbl.json)",
     "",
-    `- [Complete format documentation](${site}/spec/llms-full.txt): the specification, the reference of every member with all its examples, the build rules of each target and the compatibility rules, in one Markdown file (${await size(dist, "spec/llms-full.txt")})`,
-    `- [Short format documentation](${site}/spec/llms-small.txt): the specification without its two long tables and every member with one example (${await size(dist, "spec/llms-small.txt")})`,
+    `- [Complete format documentation](${site}/spec/llms-full.txt): the recipes for models, the specification, the reference of every member with all its examples, the build rules of each target and the compatibility rules, in one Markdown file (${await size(dist, "spec/llms-full.txt")}, ≈${await tokens(dist, "spec/llms-full.txt")}k tokens: more than many context windows hold; for agents that can search a file)`,
+    `- [Short format documentation](${site}/spec/llms-small.txt): the recipes for models, the specification without its two long tables, the Windows encoding limits and every member with one example; it leaves out the other build rules of the targets (${await size(dist, "spec/llms-small.txt")}, ≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
     `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same content as one JSON document: sections, every field with its JSON Schema pointer, type, default and examples, the example files and the loss kinds (${await size(dist, "spec/kbl-docs.json")})`,
     `- [JSON Schema of the JSON documentation](${site}/spec/kbl-docs.schema.json): for reading kbl-docs.json in code`,
     `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): draft 2020-12; checks the structure of a file; also its \`$id\``,
+    await entry("Recipes for models", "/spec/recipes"),
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),
     await entry("Reference", "/spec/reference/"),

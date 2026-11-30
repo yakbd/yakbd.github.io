@@ -15,6 +15,7 @@ docs/guide/keyman.md
 docs/guide/updates.md
 docs/guide/code-signing-policy.md
 docs/cli/index.md
+docs/spec/recipes.md
 docs/cli/targets.md
 docs/cli/report-file.md
 docs/cli/installer.md

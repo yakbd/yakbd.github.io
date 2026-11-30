@@ -12,15 +12,19 @@ commit, and every `.kbl.json` example in them is checked against the schema.
 ## Start here: `/llms.txt`
 
 [`https://yakbd.github.io/llms.txt`](/llms.txt) is the index of the site in the [llms.txt](https://llmstxt.org/)
-format: a short summary, then every page with one line on what it holds. Its first section lists the files about the
-format. Give an agent this one address and it can find the rest.
+format: a short summary, then every page with one line on what it holds. Its first section, "Start here to edit a
+layout", lists the few pages a model reads before it changes a file, with their size in tokens; the next one lists
+the files about the format. Give an agent this one address and it can find the rest.
+
+[Recipes for models](./recipes) is the page those lists start with: what to read, what to ask the person (which
+targets, which language), and how to check the result.
 
 ## The format in one file
 
 | file | what it holds | use it when |
 |---|---|---|
-| [`/spec/llms-full.txt`](/spec/llms-full.txt) | the specification, the [reference](./reference/) of every member with all its examples, the build rules of each target and the compatibility rules, as one Markdown file; each part starts with its title and the address of its page | the model has a large context and should know every rule |
-| [`/spec/llms-small.txt`](/spec/llms-small.txt) | the specification without its two long tables, and every member with its type, rules and one example | the context is small, or as a first read |
+| [`/spec/llms-full.txt`](/spec/llms-full.txt) | the recipes for models, the specification, the [reference](./reference/) of every member with all its examples, the build rules of each target and the compatibility rules, as one Markdown file; each part starts with its title and the address of its page | the agent can search a file, or the model's context holds about 260k tokens |
+| [`/spec/llms-small.txt`](/spec/llms-small.txt) | the recipes for models, the specification without its two long tables, the Windows encoding limits, and every member with its type, rules and one example; not the other build rules of the targets | the context is small, or as a first read |
 | [`/spec/kbl-docs.json`](/spec/kbl-docs.json) | the same content as one JSON document (below) | a program or an agent looks things up instead of reading |
 | [`/spec/kbl-docs.schema.json`](/spec/kbl-docs.schema.json) | the JSON Schema of `kbl-docs.json` | you parse the bundle in code |
 | [`kbl.schema.json`](https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json) | the JSON Schema of a `.kbl.json` 0.4 file (draft 2020-12) | an editor or a validator checks a file's structure |
@@ -87,12 +91,16 @@ YAKBD runs no MCP server of its own: the site is static, and the files above are
 
 ## Checking what a model wrote
 
-A model can write a file that looks right and is not. Check every generated `.kbl.json` file:
+A model can write a file that looks right and is not. Check every generated `.kbl.json` file for each target
+you build:
 
 ```sh
-yakbd validate my-layout.kbl.json
+yakbd validate -target windows my-layout.kbl.json
+yakbd validate -target macos my-layout.kbl.json
 ```
 
-`yakbd validate` checks the schema and the rules a schema cannot express
-([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)). The report names each
-problem with its path in the file, which is the text to give back to the model.
+With `-target`, `yakbd validate` runs that target's build rules without writing anything, so it reports what
+`yakbd compile` would stop on. Without `-target` it checks the format only: the schema and the rules a schema
+cannot express ([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)); a file can
+pass that and still fail every build. The report names each problem with its path in the file, which is the text to
+give back to the model. The `tests` in a file are run by yakbd from 0.5.0; earlier versions do not run them.
