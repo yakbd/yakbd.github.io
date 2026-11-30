@@ -25,7 +25,7 @@ the CLI alone for the command line, scripts and CI. Both come from their latest 
 | Windows x86 (32-bit) | — | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | As above; the editor needs 64-bit Windows. |
 | macOS 14.4 or later (Intel and Apple silicon) | [`yakbd-gui.dmg`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui.dmg) | [`yakbd-macos.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-macos.tar.gz) | Editor: drag **YAKBD Editor** to Applications; it is not code-signed, so open it once, then click **Open Anyway** in **System Settings › Privacy & Security**. CLI: unpack and put `yakbd` on your PATH. |
 | Linux x86-64 | [`yakbd-gui-x86_64.AppImage`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-x86_64.AppImage) (glibc 2.35 or later) | [`yakbd-linux-amd64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-amd64.tar.gz) | Editor: make it executable and run it; it needs FUSE 2, or run it with `--appimage-extract-and-run`. CLI: unpack and put `yakbd` on your PATH. |
-| Linux ARM64 | — | [`yakbd-linux-arm64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-arm64.tar.gz) | Unpack and put `yakbd` on your PATH. |
+| Linux ARM64 | [`yakbd-gui-aarch64.AppImage`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-aarch64.AppImage) (glibc 2.38 or later: Ubuntu 24.04, Debian 13 and newer) | [`yakbd-linux-arm64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-arm64.tar.gz) | As for x86-64. |
 
 Each CLI archive holds `yakbd`, `LICENSE` and `NOTICE`. With Go 1.26 or later you can build the CLI yourself instead:
 
