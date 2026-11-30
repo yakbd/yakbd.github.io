@@ -1,5 +1,6 @@
 ---
 title: Quick start
+description: "Get a .kbl.json file from the layout you have, check it and build it for each platform, in a few commands."
 ---
 
 # Quick start

@@ -1,0 +1,160 @@
+// Finishes the files for AI tools after `vitepress build` (called from buildEnd in docs/.vitepress/config.mts).
+// vitepress-plugin-llms writes a Markdown copy of every page (`<route>.md`, `<folder>.md` for a folder's index page)
+// and /llms-full.txt. This script:
+// - makes every link in those files absolute (https://yakbd.github.io/...), so it still works out of context;
+// - also serves each folder's index page at `<folder>/index.md` (the address the format files use);
+// - writes /llms.txt (https://llmstxt.org/) from the sidebar: the format files first, then every page with its
+//   description, the history pages under "Optional".
+// scripts/check-links.mjs then checks every yakbd.github.io address in these files.
+import { copyFile, readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { join, posix } from "node:path";
+
+export const site = "https://yakbd.github.io";
+
+async function* walk(dir, rel = "") {
+  for (const e of await readdir(join(dir, rel), { withFileTypes: true })) {
+    const r = rel ? `${rel}/${e.name}` : e.name;
+    if (e.isDirectory()) yield* walk(dir, r);
+    else yield r;
+  }
+}
+
+// The page route of a Markdown copy: "spec/reference.md" -> "/spec/reference/" when that is a folder's index page.
+function routeOf(dist, md) {
+  const base = md.slice(0, -3);
+  if (base === "index") return "/";
+  return existsSync(join(dist, base, "index.html")) ? `/${base}/` : `/${base}`;
+}
+
+// Links outside code: inline `](href)` and reference definitions `[x]: href`.
+function absolutize(markdown, route) {
+  let fence = null;
+  const abs = (href) => {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//") || href.startsWith("#")) return href;
+    return new URL(href, site + route).href;
+  };
+  return markdown
+    .split("\n")
+    .map((line) => {
+      const f = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (f) {
+        if (!fence) fence = f[1];
+        else if (f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+        return line;
+      }
+      if (fence) return line;
+      line = line.replace(/^(\s{0,3}\[[^\]]+\]:\s*)(\S+)/, (_, a, h) => a + abs(h));
+      // skip code spans: split on backtick runs and rewrite only the text between them
+      return line
+        .split(/(`+[^`]*`+)/)
+        .map((part, i) =>
+          i % 2 ? part : part.replace(/\]\((<?)([^)\s>]+)(>?)((?:\s+"[^"]*")?)\)/g, (_, lt, h, gt, t) => `](${lt}${abs(h)}${gt}${t})`),
+        )
+        .join("");
+    })
+    .join("\n");
+}
+
+const frontmatter = (text) => {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  const data = {};
+  for (const line of m?.[1].split(/\r?\n/) ?? []) {
+    const kv = line.match(/^(\w+):\s*(.*)$/);
+    if (kv) data[kv[1]] = kv[2].startsWith('"') ? JSON.parse(kv[2]) : kv[2];
+  }
+  return data;
+};
+
+const size = async (dist, file) => `${Math.round((await stat(join(dist, file))).size / 1000).toLocaleString("en")} kB`;
+
+export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
+  // 1. Markdown copies: absolute links; folder index pages also at <folder>/index.md.
+  const copies = [];
+  for await (const file of walk(dist)) if (file.endsWith(".md")) copies.push(file);
+  for (const file of copies) {
+    const route = routeOf(dist, file);
+    const text = await readFile(join(dist, file), "utf8");
+    await writeFile(join(dist, file), absolutize(text, route));
+    if (route.endsWith("/") && route !== "/") await copyFile(join(dist, file), join(dist, route.slice(1), "index.md"));
+  }
+
+  // 2. /llms-full.txt: one document per page, each starting with front matter whose first line is "url: <its .md copy>".
+  const fullPath = join(dist, "llms-full.txt");
+  const full = await readFile(fullPath, "utf8");
+  const parts = full.split(/^(?=---\nurl: )/m).map((doc) => {
+    const url = doc.match(/^---\nurl: (\S+)\n/)?.[1];
+    if (!url) throw new Error(`llms-full.txt: a part without its url: ${doc.slice(0, 80)}`);
+    return absolutize(doc, routeOf(dist, url.slice(site.length + 1)));
+  });
+  await writeFile(fullPath, parts.join(""));
+
+  // 3. /llms.txt
+  const mdUrl = (link) => {
+    const path = link.split("#")[0];
+    if (path === "/") return `${site}/index.md`;
+    return path.endsWith("/") ? `${site}${path}index.md` : `${site}${path}.md`;
+  };
+  const description = async (link) => {
+    const path = link.split("#")[0].replace(/^\//, "");
+    for (const f of [path.endsWith("/") || path === "" ? `${path}index.md` : `${path}.md`, `${path}/index.md`]) {
+      if (existsSync(join(srcDir, f))) return frontmatter(await readFile(join(srcDir, f), "utf8")).description;
+    }
+    throw new Error(`llms.txt: no page for sidebar link ${link}`);
+  };
+  const entry = async (text, link) => {
+    const d = await description(link);
+    return `- [${text}](${mdUrl(link)})${d ? `: ${d}` : ""}`;
+  };
+
+  const seen = new Set(["/spec/", "/spec/format", "/spec/reference/", "/spec/compatibility", "/spec/ai-tools"]);
+  const out = [
+    "# YAKBD",
+    "",
+    "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.4); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, and the YAKBD Editor edits it on the desktop.",
+    "",
+    "Every page of this site is also served as Markdown: add `.md` to its address (`/spec/reference/keys` → `/spec/reference/keys.md`, a folder address `/spec/reference/` → `/spec/reference/index.md`); the links below already point there. To write, check or explain a `.kbl.json` file, start with the format files in the first section: the specification (`/spec/format`) is normative, the reference pages are generated from the schema and every example in them is checked against it. `yakbd validate` checks a file completely, including the rules a JSON Schema cannot express.",
+    "",
+    "## Format (.kbl.json)",
+    "",
+    `- [Complete format documentation](${site}/spec/llms-full.txt): the specification, the reference of every member with all its examples, the build rules of each target and the compatibility rules, in one Markdown file (${await size(dist, "spec/llms-full.txt")})`,
+    `- [Short format documentation](${site}/spec/llms-small.txt): the specification without its two long tables and every member with one example (${await size(dist, "spec/llms-small.txt")})`,
+    `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same content as one JSON document: sections, every field with its JSON Schema pointer, type, default and examples, the example files and the loss kinds (${await size(dist, "spec/kbl-docs.json")})`,
+    `- [JSON Schema of the JSON documentation](${site}/spec/kbl-docs.schema.json): for reading kbl-docs.json in code`,
+    `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): draft 2020-12; checks the structure of a file; also its \`$id\``,
+    await entry("The .kbl.json format", "/spec/"),
+    await entry("Specification", "/spec/format"),
+    await entry("Reference", "/spec/reference/"),
+    await entry("Compatibility", "/spec/compatibility"),
+    await entry("Using the docs with AI tools", "/spec/ai-tools"),
+  ];
+  const optional = [];
+  for (const { text: navText, link: navLink } of nav) {
+    const key = Object.keys(sidebar).find((k) => navLink.startsWith(k));
+    if (!key) continue;
+    for (const group of sidebar[key]) {
+      const lines = [];
+      for (const item of group.items) {
+        if (!item.link.startsWith("/") || item.link.includes("#")) continue;
+        const link = item.link;
+        if (seen.has(link)) continue;
+        seen.add(link);
+        const line = await entry(item.text, link);
+        (history.includes(link) ? optional : lines).push(line);
+      }
+      if (!lines.length) continue;
+      const title = group.text === navText ? navText : `${navText}: ${group.text}`;
+      out.push("", `## ${title}`, "", ...lines);
+    }
+  }
+  out.push(
+    "",
+    "## Optional",
+    "",
+    ...optional,
+    `- [The whole site in one file](${site}/llms-full.txt): every page above except the history pages (${await size(dist, "llms-full.txt")})`,
+    "- [Source repositories](https://github.com/yakbd): kbl-spec (format), yakbd-cli (tool), yakbd-gui (editor), yakbd.github.io (this site)",
+    "",
+  );
+  await writeFile(join(dist, "llms.txt"), out.join("\n"));
+}

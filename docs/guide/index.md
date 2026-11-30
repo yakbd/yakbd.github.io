@@ -1,5 +1,6 @@
 ---
 title: Install
+description: "Download and install the yakbd tool and the YAKBD Editor on Windows, macOS or Linux."
 ---
 
 # Install
@@ -57,6 +58,11 @@ installed. Their switches (`/quiet`, `ADDLOCAL`, `REMOVE`, `ADDTOPATH`) are in
 [Installer command line](/cli/installer-cli). To build the editor yourself, see
 [Building the editor](/editor/building).
 
+## Updates
+
+yakbd, the editor and the setup wizards tell you when a newer release exists; they never download or install
+anything themselves. [Update checks](./updates) says what is requested, what is sent and how to turn it off.
+
 ## Checking a download
 
 Every release has a `SHA256SUMS` file and a build provenance attestation for each file. With the GitHub CLI:
@@ -71,7 +77,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-Everything is a preview: commands, options and the format may still change before 1.0.
+YAKBD is at version 0.4: commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR

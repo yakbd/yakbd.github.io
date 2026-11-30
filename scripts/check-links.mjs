@@ -68,6 +68,39 @@ for (const [file, { links }] of pages) {
     else if (t.frag && !page.ids.has(t.frag)) errors.push(`${file}: no #${t.frag} on ${t.file} (${href})`);
   }
 }
+// The files for AI tools (scripts/llms.mjs, the Markdown copies, the format files from kbl-spec) name pages by full
+// address: each https://yakbd.github.io/ address in them must be a file of this build, with its #fragment on the page.
+// Addresses under /kbl-spec/ are the specification repository's own site (checked with --external).
+const llmFiles = [];
+async function* walkAll(dir) {
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) yield* walkAll(p);
+    else if (/\.(md|txt)$/.test(e.name) || e.name === "kbl-docs.json") yield p;
+  }
+}
+for await (const file of walkAll(dist)) llmFiles.push(file);
+if (!llmFiles.some((f) => f.endsWith(`${join("dist", "llms.txt")}`))) errors.push("no llms.txt in the build");
+let llmLinks = 0;
+for (const file of llmFiles) {
+  const text = await readFile(file, "utf8");
+  const rel = relative(dist, file).split("\\").join("/");
+  for (const [url] of text.matchAll(/https:\/\/yakbd\.github\.io\/[^\s)\]"'`<>\\]*/g)) {
+    const u = url.replace(/[.,;:]+$/, "");
+    const [path, frag = ""] = u.slice("https://yakbd.github.io".length).split("#");
+    if (path.startsWith("/kbl-spec/")) continue;
+    llmLinks++;
+    let f = path.slice(1);
+    if (f === "" || f.endsWith("/")) f += "index.html";
+    else if (!posix.extname(f)) f += ".html";
+    if (!existsSync(join(dist, f))) {
+      errors.push(`${rel}: no file for ${u}`);
+      continue;
+    }
+    if (frag && f.endsWith(".html") && !pages.get(f)?.ids.has(decodeURIComponent(frag))) errors.push(`${rel}: no #${frag} on ${f} (${u})`);
+  }
+}
+console.log(`${llmFiles.length} files for AI tools, ${llmLinks} site addresses in them`);
 console.log(`${pages.size} pages, ${[...pages.values()].reduce((n, p) => n + p.links.length, 0)} links, ${externals.size} external URLs`);
 
 if (external) {

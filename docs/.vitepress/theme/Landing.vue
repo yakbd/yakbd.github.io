@@ -52,7 +52,7 @@ const docs = [
           <a class="btn primary" :href="withBase('/guide/')">Install</a>
           <a class="btn" :href="withBase('/guide/quick-start')">Quick start</a>
         </div>
-        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · preview</p>
+        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · version 0.4</p>
       </div>
 
       <figure class="keyfig" aria-labelledby="keyfig-caption">
@@ -200,7 +200,7 @@ const docs = [
     </section>
 
     <section class="status" aria-labelledby="status-title">
-      <h2 id="status-title">A preview</h2>
+      <h2 id="status-title">Before 1.0</h2>
       <p>
         Commands, options and the format may still change before 1.0. Windows layouts are tested in Windows 10 and 11
         virtual machines, macOS bundles on GitHub's Mac runners, Linux layouts under X11, weston, sway, KWin and mutter
