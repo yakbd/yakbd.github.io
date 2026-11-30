@@ -22,7 +22,9 @@ yakbd pin my-layout.kbl.json pinned.kbl.json   # every Windows default written i
 
 What the file does not state (the DLL name, Windows key codes, Caps Lock per key and more) follows the default
 rules in [Windows builds](/spec/windows), and the report lists each one. The Windows language id
-(`targets.windows.registration.langId`, for example `0409`) has no default: the file must name it.
+(`targets.windows.registration.langId`, for example `0438` for Faroese; the [list of known values](/spec/reference/known-values#windowslangid-windows-langids)
+names them all) may be left out: the installer then installs the layout for the keyboard language the user has
+switched to when starting it, and says so. Only a bare DLL (`yakbd compile`) needs it.
 
 ## Install
 

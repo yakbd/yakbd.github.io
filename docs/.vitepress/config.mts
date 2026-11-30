@@ -109,6 +109,7 @@ const sidebar: DefaultTheme.Sidebar = {
         page("spec/reference/extensions.md", "extensions, cldrSpecial"),
         page("spec/reference/types.md"),
         page("spec/reference/examples.md"),
+        page("spec/reference/known-values.md"),
       ],
     },
     {

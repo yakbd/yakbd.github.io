@@ -58,6 +58,10 @@ inside the copies is a full address.
   invalid ones show common mistakes, with a note on why they fail.
 - `examples`: the complete example files, with the paths each one covers.
 - `lossKinds`: every kind of loss a build can report, with its family, default severity and meaning.
+- `knownValues`: the lists of known values (Windows LANGIDs, virtual keys, keyboard types), each value with an
+  English label; `fields[].knownValues` names the list of a field. A list gives names only: the schema decides what
+  is valid. The same lists, keyed by schema pointer, are
+  [`kbl.known-values.json`](https://yakbd.github.io/kbl-spec/schema/0.4/kbl.known-values.json) beside the schema.
 
 For example, to print what the specification says about `keys.*.output` and its examples, with Node.js 22:
 
