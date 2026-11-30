@@ -13,18 +13,21 @@ Every computer can build for every target: a Linux PC builds a Windows installer
 layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
 one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. You install the layout on the device that types with it.
 
-## The yakbd tool
+## Download
 
-From the [latest release](https://github.com/yakbd/yakbd-cli/releases/latest):
+The editor includes the CLI (`yakbd`), so you need only one of the two: the editor to edit and build layouts on the desktop,
+the CLI alone for the command line, scripts and CI. Both come from their latest release
+([editor](https://github.com/yakbd/yakbd-gui/releases/latest), [CLI](https://github.com/yakbd/yakbd-cli/releases/latest)).
 
-| your computer | download | then |
-|---|---|---|
-| Windows (x64, x86, ARM64) | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | Run it. It installs `yakbd.exe` for your PC into `Program Files\YAKBD\CLI` and can put it on the PATH. Unattended: `yakbd-cli-setup.exe /quiet /norestart` from an elevated prompt. |
-| macOS (Intel and Apple silicon) | `yakbd-…-macos.tar.gz` | Unpack it and put `yakbd` on your PATH (one universal binary). |
-| Linux x86-64 | `yakbd-…-linux-amd64.tar.gz` | Unpack it and put `yakbd` on your PATH. |
-| Linux ARM64 | `yakbd-…-linux-arm64.tar.gz` | Unpack it and put `yakbd` on your PATH. |
+| your computer | Editor | CLI | then |
+|---|---|---|---|
+| Windows x64, ARM64 | [`yakbd-gui-setup.exe`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-setup.exe) | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | Run it. It installs into `Program Files\YAKBD` and can put `yakbd` on the PATH. Unattended: `/quiet /norestart` from an elevated prompt. |
+| Windows x86 (32-bit) | — | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | As above; the editor needs 64-bit Windows. |
+| macOS 14.4 or later (Intel and Apple silicon) | [`yakbd-gui.dmg`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui.dmg) | [`yakbd-macos.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-macos.tar.gz) | Editor: drag **YAKBD Editor** to Applications; it is not code-signed, so open it once, then click **Open Anyway** in **System Settings › Privacy & Security**. CLI: unpack and put `yakbd` on your PATH. |
+| Linux x86-64 | [`yakbd-gui-x86_64.AppImage`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-x86_64.AppImage) (glibc 2.35 or later) | [`yakbd-linux-amd64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-amd64.tar.gz) | Editor: make it executable and run it; it needs FUSE 2, or run it with `--appimage-extract-and-run`. CLI: unpack and put `yakbd` on your PATH. |
+| Linux ARM64 | — | [`yakbd-linux-arm64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-arm64.tar.gz) | Unpack and put `yakbd` on your PATH. |
 
-Each archive holds `yakbd`, `LICENSE` and `NOTICE`. With Go 1.26 or later you can build it yourself instead:
+Each CLI archive holds `yakbd`, `LICENSE` and `NOTICE`. With Go 1.26 or later you can build the CLI yourself instead:
 
 ```sh
 go install github.com/yakbd/yakbd-cli/cmd/yakbd@latest
@@ -32,16 +35,6 @@ go install github.com/yakbd/yakbd-cli/cmd/yakbd@latest
 
 Releases are not code-signed, so Windows may warn about an installer: [Windows security prompts](./windows-security-prompts)
 explains each prompt. Uninstall from **Settings › Apps › Installed apps**, entry **YAKBD**.
-
-## The editor
-
-From the [latest editor release](https://github.com/yakbd/yakbd-gui/releases/latest):
-
-| your computer | download | then |
-|---|---|---|
-| Windows (x64, ARM64) | [`yakbd-gui-setup.exe`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-setup.exe) | Installs the editor and the `yakbd` tool together into `Program Files\YAKBD`. On 32-bit Windows only the tool can be installed. |
-| macOS 14.4 or later | [`yakbd-gui.dmg`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui.dmg) | Drag **YAKBD Editor** to Applications. The app is not code-signed, so macOS blocks it the first time: open it once, then click **Open Anyway** in **System Settings › Privacy & Security**. |
-| Linux x86-64 (glibc 2.35 or later) | [`yakbd-gui-x86_64.AppImage`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-x86_64.AppImage) | Make it executable and run it. It needs FUSE 2, or run it with `--appimage-extract-and-run`. |
 
 On a minimal Linux system the AppImage may miss a few libraries every desktop has. On Debian or Ubuntu:
 

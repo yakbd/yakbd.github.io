@@ -10,7 +10,7 @@ as a keyboard, layer by layer, and lets you change what each key types, the dead
 choices of each platform. Checking, converting and building are done by the [`yakbd` tool](/guide/), which ships
 inside the editor: the editor never makes a platform decision itself.
 
-[Download the editor](/guide/#the-editor) · [Latest release](https://github.com/yakbd/yakbd-gui/releases/latest)
+[Download the editor](/guide/#download) · [Latest release](https://github.com/yakbd/yakbd-gui/releases/latest)
 
 <figure class="shot">
   <img class="only-light" src="/images/editor-light.png" alt="The YAKBD Editor: a layout on a keyboard picture, the key panel and the problems list">

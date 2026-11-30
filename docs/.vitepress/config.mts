@@ -63,7 +63,7 @@ const sidebar: DefaultTheme.Sidebar = {
       text: "Editor",
       items: [
         { text: "YAKBD Editor", link: "/editor/" },
-        { text: "Install", link: "/guide/#the-editor" },
+        { text: "Install", link: "/guide/#download" },
         page("editor/targets.md"),
         page("editor/touch.md"),
         page("editor/building.md"),
