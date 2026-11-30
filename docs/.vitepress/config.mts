@@ -238,6 +238,8 @@ export default defineConfig({
       llmstxt({
         domain: "https://yakbd.github.io",
         generateLLMsTxt: false,
+        // Fetched pages name placeholders such as <special> in plain text: keep every character of the source.
+        stripHTML: false,
         ignoreFilesPerOutput: { llmsFullTxt: history.map((h) => `${h.slice(1)}.md`) },
       }),
     ],

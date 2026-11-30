@@ -79,12 +79,13 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     if (route.endsWith("/") && route !== "/") await copyFile(join(dist, file), join(dist, route.slice(1), "index.md"));
   }
 
-  // 2. /llms-full.txt: one document per page, each starting with "---\nurl: <its .md copy>\n---".
+  // 2. /llms-full.txt: one document per page, each starting with front matter whose first line is "url: <its .md copy>".
   const fullPath = join(dist, "llms-full.txt");
   const full = await readFile(fullPath, "utf8");
   const parts = full.split(/^(?=---\nurl: )/m).map((doc) => {
-    const url = doc.match(/^---\nurl: (\S+)\n---/)?.[1];
-    return url ? absolutize(doc, routeOf(dist, url.slice(site.length + 1))) : doc;
+    const url = doc.match(/^---\nurl: (\S+)\n/)?.[1];
+    if (!url) throw new Error(`llms-full.txt: a part without its url: ${doc.slice(0, 80)}`);
+    return absolutize(doc, routeOf(dist, url.slice(site.length + 1)));
   });
   await writeFile(fullPath, parts.join(""));
 
@@ -118,7 +119,8 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     "",
     `- [Complete format documentation](${site}/spec/llms-full.txt): the specification, the reference of every member with all its examples, the build rules of each target and the compatibility rules, in one Markdown file (${await size(dist, "spec/llms-full.txt")})`,
     `- [Short format documentation](${site}/spec/llms-small.txt): the specification without its two long tables and every member with one example (${await size(dist, "spec/llms-small.txt")})`,
-    `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same content as one JSON document: sections, every field with its JSON Schema pointer, type, default and examples, the example files and the loss kinds (${await size(dist, "spec/kbl-docs.json")}); its JSON Schema: ${site}/spec/kbl-docs.schema.json`,
+    `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same content as one JSON document: sections, every field with its JSON Schema pointer, type, default and examples, the example files and the loss kinds (${await size(dist, "spec/kbl-docs.json")})`,
+    `- [JSON Schema of the JSON documentation](${site}/spec/kbl-docs.schema.json): for reading kbl-docs.json in code`,
     `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): draft 2020-12; checks the structure of a file; also its \`$id\``,
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),

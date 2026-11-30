@@ -75,8 +75,7 @@ fetch("https://yakbd.github.io/spec/kbl-docs.json").then((r) => r.json()).then((
 - **Any agent that can fetch a URL** (Claude Code, Cursor, Copilot, …): give it `https://yakbd.github.io/llms.txt`,
   or put `https://yakbd.github.io/spec/llms-full.txt` into its context for work on `.kbl.json` files.
 - **[GitMCP](https://github.com/idosal/git-mcp)** turns a GitHub repository into an MCP server without an install:
-  `https://gitmcp.io/yakbd/kbl-spec` serves the specification's repository (its `SPEC.md`, `reference/` and `llm/`
-  files) to an MCP client.
+  `https://gitmcp.io/yakbd/kbl-spec` serves the specification's repository to an MCP client.
 - **[Context7](https://context7.com/)** can index a library from an `llms.txt`, `llms-full.txt` or `llms-small.txt`
   address; `https://yakbd.github.io/spec/llms-full.txt` is the one to give it for the format.
 
