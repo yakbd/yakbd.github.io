@@ -1,5 +1,6 @@
 ---
 title: The .kbl.json format
+description: "Overview of the .kbl.json keyboard-layout format, version 0.4: why it exists, an example, how to validate a file, and the documents."
 ---
 
 # The .kbl.json format
@@ -38,8 +39,8 @@ shortened (`…` marks what is left out):
 
 ```json
 {
-  "$schema": "https://yakbd.github.io/kbl-spec/schema/0.1/kbl.schema.json",
-  "kbl": "0.1",
+  "$schema": "https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json",
+  "kbl": "0.4",
   "metadata": {
     "id": "en-t-k0-kblmin",
     "name": "Minimal QWERTY (example)",
@@ -72,21 +73,28 @@ shortened (`…` marks what is left out):
 - `targets.windows` holds only the Windows language id. Everything else a Windows build needs comes from the
   [Windows default rules](./windows), and the build reports each default it used.
 
-More [examples](https://github.com/yakbd/kbl-spec/tree/main/examples) show AltGr and dead keys, a layout imported
-from CLDR, most Windows features, the macOS Option layer and Linux Caps Lock handling.
+More [example files](./reference/examples) show AltGr and dead keys, a layout imported from CLDR, most Windows
+features, the macOS Option layer, Linux Caps Lock handling and touch layouts; each [reference](./reference/) page
+has one more, with the lines it is about marked.
+
+## Every member
+
+The [reference](./reference/) has one entry for every member of a file: its type, whether it is required, its
+default, the values it allows, what it means, and examples. It is generated from the schema's source, and every
+example in it is checked against the schema in the specification's tests. The [specification](./format) remains the
+normative text: where the two differ, the specification wins.
 
 ## Validating a file
 
-The JSON Schema (draft 2020-12) of each version is published at its own address, which is also its `$id`:
+The JSON Schema (draft 2020-12) of version 0.4 is published at its own address, which is also its `$id` and the
+value of `$schema` in a 0.4 file:
 
-- 0.1: `https://yakbd.github.io/kbl-spec/schema/0.1/kbl.schema.json`
-- 0.2: `https://yakbd.github.io/kbl-spec/schema/0.2/kbl.schema.json`
-- 0.3: `https://yakbd.github.io/kbl-spec/schema/0.3/kbl.schema.json`
+- `https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json`
 - `https://yakbd.github.io/kbl-spec/schema/latest/kbl.schema.json` serves the newest version and moves with each
-  new minor version, so name a versioned address in a file's `$schema`.
+  new minor version, so name the versioned address in a file's `$schema`.
 
-Each version's schema is also attached, with a `SHA256SUMS` file, to that version's release of the specification
-(the newest: [kbl-spec releases](https://github.com/yakbd/kbl-spec/releases/latest)). To self-host it, serve the
+The schema is also attached, with a `SHA256SUMS` file and the [files for AI tools](./ai-tools), to the
+specification's [release](https://github.com/yakbd/kbl-spec/releases/latest). To self-host it, serve the
 file unchanged: its `$id` stays the canonical address.
 
 Any draft 2020-12 validator works, for example:
@@ -101,12 +109,14 @@ and `yakbd validate` checks them all.
 
 ## Versions
 
-- **0.1** (preview) holds the platform-neutral layout and the Windows target.
-- **0.2** (preview) adds the macOS target (`targets.macos`) and the Linux target (`targets.xkb`) and changes nothing
-  in 0.1: a 0.1 file means the same in 0.2, and tools write 0.2 only for a file that uses something new.
-- **0.3** (preview) adds the Android targets (`targets.android` for physical keyboards, `targets.androidime` for
-  the on-screen keyboard), `targets.ios`, `targets.chromeos` and `targets.keyman`, and touch layers: rows of keys
-  with their sizes, long-press choices, multi-tap and flicks, per device class. It changes nothing in 0.1 or 0.2.
+The format is **0.4**: the platform-neutral layout with touch layers, and the targets Windows, macOS, Linux (XKB),
+Android (physical and on-screen keyboards), iOS, ChromeOS and Keyman. The value of `kbl` changes only when the
+format changes, not with each release of yakbd or the editor.
+
+0.4 replaces the earlier previews 0.1 to 0.3, which are withdrawn: yakbd 0.4 and the editor read only 0.4 files. An
+older file becomes a 0.4 file by changing `"kbl"` to `"0.4"` and `"$schema"` to the 0.4 address above; it then
+means what it meant before, apart from a few checks that 0.4 makes stricter, listed in
+[Compatibility](./compatibility#04-is-a-reset).
 
 What stays stable and how changes are announced: [Compatibility](./compatibility). What is tested and the
 changelog: [Status and changelog](./status).
@@ -116,6 +126,7 @@ changelog: [Status and changelog](./status).
 | document | what it covers |
 |---|---|
 | [Specification](./format) | every field and what it means, the loss kinds, the validation rules |
+| [Reference](./reference/) | every member with its type, default, allowed values and examples, generated from the schema |
 | [Windows builds](./windows), [Windows installation](./windows-install) | how a file becomes a Windows layout DLL and how it is installed |
 | [macOS builds](./macos) | how a file becomes a macOS layout bundle |
 | [Linux (XKB) builds](./xkb) | how a file becomes an XKB layout and a Compose file |
@@ -126,3 +137,4 @@ changelog: [Status and changelog](./status).
 | Coverage: [CLDR](./coverage/cldr-keyboard3), [Windows](./coverage/windows), [macOS](./coverage/macos), [XKB](./coverage/xkb), [Android .kcm](./coverage/kcm), [ChromeOS](./coverage/chromeos), [Keyman .kmn](./coverage/kmn), [Keyman touch layouts](./coverage/keymantouch), [kbdgen](./coverage/kbdgen) | every part of each format and where it goes in `.kbl.json` |
 | [Design decisions](./decisions) | the decisions behind the format, numbered, each with its reason |
 | [Compatibility](./compatibility) | what 0.x promises |
+| [Using the docs with AI tools](./ai-tools) | the whole format documentation as one Markdown file or one JSON file, for language models |

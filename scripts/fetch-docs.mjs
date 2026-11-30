@@ -85,15 +85,11 @@ for (const p of sources.pages) {
   const page = [
     "---",
     `title: ${JSON.stringify(p.title)}`,
+    ...(p.description ? [`description: ${JSON.stringify(p.description)}`] : []),
     `source: ${JSON.stringify({ repo: `${org}/${p.repo}`, path: p.path, commit, url: blob(p.repo, p.path) })}`,
     "---",
     "",
-    // The pages are plain Markdown: nothing in them is a Vue template.
-    "::: v-pre",
-    "",
     rewrite(text, p.repo, p.path).trimEnd(),
-    "",
-    ":::",
     "",
   ].join("\n");
   const out = posix.join(root, "docs", p.out);

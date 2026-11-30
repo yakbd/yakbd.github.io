@@ -1,5 +1,6 @@
 ---
 title: YAKBD Editor
+description: "The YAKBD Editor: a desktop editor for .kbl.json layout files that shows the layout as a keyboard; checking and building are done by yakbd inside it."
 ---
 
 # YAKBD Editor
@@ -37,6 +38,29 @@ inside the editor: the editor never makes a platform decision itself.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
   installer, the macOS zip, the Linux archive, or the other targets' sources and packages.
 - Undo and redo for every edit, recent files, light and dark appearance.
+- **Updates**: the editor tells you when a newer release exists and opens its download page; it never downloads or
+  installs anything itself. [Update checks](#update-checks)
+
+## Update checks
+
+Once a day, when it starts, the editor asks the `yakbd` tool beside it whether a newer editor release exists
+(`yakbd version -check`, which fetches the small `release.json` of the newest release from GitHub; nothing about you
+or your layouts is sent). When there is one, a bar above the layout says so:
+
+<figure class="shot">
+  <img class="only-light" src="/images/editor-update-light.png" alt="The bar above the layout: YAKBD Editor 0.4.1 is available, with Download and Dismiss">
+  <img class="only-dark" src="/images/editor-update-dark.png" alt="The update bar in dark appearance">
+</figure>
+
+- **Download** opens the release page in your browser; download and install the new version as you did this one.
+- **Dismiss** hides the bar; that version is not announced again.
+- **Help › Check for Updates…** checks at once and shows the answer in the same bar: a newer version, "up to date",
+  or why the check failed (for example no network).
+- **Preferences › Updates › Check for updates automatically** (on by default) turns the daily check off.
+  Administrators and packagers can set its default for everyone: [Update checks](/guide/updates) has the address
+  that is asked, what is sent, and the system-wide setting for each platform.
+
+Development and rehearsal builds do not check by themselves.
 
 ## Platforms
 

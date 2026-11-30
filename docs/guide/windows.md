@@ -1,5 +1,6 @@
 ---
 title: Windows
+description: "Build a native Windows keyboard layout DLL and its installer from a .kbl.json file, on any computer."
 ---
 
 # Windows
