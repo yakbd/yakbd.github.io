@@ -27,7 +27,9 @@ inside the editor: the editor never makes a platform decision itself.
   the ISO or ANSI Enter key as the layout's form has it), one layer at a time. Dead keys, keys that fall back to the
   layer without Caps Lock, and keys that type nothing are marked; a legend under the keyboard says what the dark
   modifier keys mean. **Show all keys** also shows the keys the layout does not use yet (F13–F24 above F1–F12, and
-  others), so you can give them output without editing JSON. Arrow keys move between keys, Enter edits.
+  others), so you can give them output without editing JSON. The volume keys sit above Print Screen–Pause and the
+  number pad's extra keys on a line above the pad; other keys (media, browser, launch, system, international, scan
+  codes without a key name) follow below the keyboard in groups. Arrow keys move between keys, Enter edits.
 - **Key panel**: what the key does in the current layer (text, code points, dead key, nothing), its scan code and
   name, and every layer at a glance. An empty Code points field shows an example (`e.g. U+0060`).
 - **Character picker**: the symbols button after the **Text** and **Code points** labels (also a touch key's Output

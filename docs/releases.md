@@ -10,6 +10,23 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.6.1, YAKBD Editor 0.6.1, format 0.4.5 (2026-12-01): Num Lock and Pause names, a tidier keyboard picture
+
+A fix of the Windows key names; the format is unchanged (0.4.5 corrects how key names map to the Windows tables).
+The editor bundles yakbd 0.6.1.
+
+- **Num Lock and Pause get their own names.** Windows names the Num Lock key from its extended key-name table and
+  the Pause key from the plain one, both at scan code 45. Importing a layout DLL or `.klc` gave `NumLock` the name
+  "Pause" and added a position `scE045` named "Num Lock"; now `NumLock` gets "Num Lock", `Pause` gets "Pause", and
+  no `scE045` appears. Built DLLs keep both names where Windows looks for them.
+  [Reading layout DLLs](/cli/dll-import), [Coverage: Windows](/spec/coverage/windows)
+- **Files imported before.** A file that names both `NumLock` and `scE045` no longer builds for Windows: the error
+  `kbl.keyNameShared` says to put Num Lock's name on `NumLock`, Pause's name on `Pause` and remove `scE045` (or
+  import the DLL again). [The report file](/cli/report-file)
+- **Keyboard page**: with Show all keys, the volume keys sit above Print Screen–Pause and the number pad's extra
+  keys on a line above the pad; the remaining keys follow below the keyboard in groups (media, browser, launch,
+  system, international, scan codes). [YAKBD Editor](/editor/)
+
 ## yakbd 0.6.0, YAKBD Editor 0.6.0, format 0.4.4 (2026-12-01): updates in one click, a full-size keyboard, a character picker
 
 The format is unchanged (0.4.4 adds a tool warning only); the editor bundles yakbd 0.6.0.
