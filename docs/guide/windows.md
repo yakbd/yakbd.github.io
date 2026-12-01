@@ -50,6 +50,10 @@ adds it to the input list of the user who runs it, upgrades an older version in 
 **Settings › Apps › Installed apps**. It takes `msiexec`'s switches and exit codes, so deployment tools can run it
 unattended: [Installer command line](/cli/installer-cli). What it changes on the PC: [Windows installers](/cli/installer).
 
+Switch to the layout with Windows key + Space or the input indicator on the taskbar. If it is not offered there, or is
+shown only with the language's name, restart Windows: Windows 11 does that to a second layout installed while you are
+signed in. For the same reason, restart Windows after removing a layout before you install it again or another one.
+
 The installers are not code-signed, so SmartScreen or Smart App Control may stop them:
 [Windows security prompts](./windows-security-prompts).
 

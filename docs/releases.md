@@ -10,6 +10,20 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.5.1, YAKBD Editor 0.5.1, format 0.4.2 (2026-11-30): reinstalling a Windows layout
+
+A fix of the Windows layout installers; the format is unchanged (0.4.2 adds installer rules only), and the editor
+bundles yakbd 0.5.1.
+
+- **Installing a layout again after removing it** no longer reuses the removed layout's registration until Windows
+  restarts. Windows keeps a removed layout's key tables while you are signed in, and a new or edited layout that got
+  the same registration typed with the old tables.
+- **Restart Windows if a new layout is not offered.** On Windows 11, a second layout installed while you are signed
+  in (another one, or a new version after removing the first) is shown with the language's name only and skipped by
+  Windows key + Space until Windows restarts; the installer cannot detect this. Its end message now says to restart in
+  that case, and the uninstaller says to restart before installing again.
+  [Windows installers](/cli/installer)
+
 ## yakbd 0.5.0, YAKBD Editor 0.5.0, format 0.4.1 (2026-11-30): known values, langId optional, tests that run
 
 The format stays 0.4 (`"kbl": "0.4"`, the same schema file): 0.4.1 adds data and documentation, and every 0.4 file
