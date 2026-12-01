@@ -23,10 +23,20 @@ inside the editor: the editor never makes a platform decision itself.
   layout, with the report of what the conversion changed.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
   lines of the edited value, in the file's own formatting.
-- **Keyboard**: the layout on a keyboard picture, one layer at a time. Dead keys, keys that fall back to the layer
-  without Caps Lock, and keys that type nothing are marked. Arrow keys move between keys, Enter edits.
+- **Keyboard**: the layout on a full-size keyboard picture (function row, navigation keys, arrows and number pad;
+  the ISO or ANSI Enter key as the layout's form has it), one layer at a time. Dead keys, keys that fall back to the
+  layer without Caps Lock, and keys that type nothing are marked; a legend under the keyboard says what the dark
+  modifier keys mean. **Show all keys** also shows the keys the layout does not use yet (F13–F24 above F1–F12, and
+  others), so you can give them output without editing JSON. Arrow keys move between keys, Enter edits.
 - **Key panel**: what the key does in the current layer (text, code points, dead key, nothing), its scan code and
-  name, and every layer at a glance.
+  name, and every layer at a glance. An empty Code points field shows an example (`e.g. U+0060`).
+- **Character picker**: the symbols button after the **Text** and **Code points** labels (also a touch key's Output
+  and a dead key's Stands for and composition fields) opens a small window of its own. Search by Unicode name words
+  (tilde, vulgar fraction one sixth), by code point (U+0060, 0x60, 60) or paste a character; combining marks show on
+  a dotted circle. Enter, double-click or Insert adds it to the field that had the focus last, for the key selected
+  then (Code points: U+XXXX appended; Text: the character), one undo step each. Recent picks come first; Esc closes;
+  the window keeps its size and place. Names: Unicode 18.0.0 (as yakbd); controls, private use and unassigned code
+  points only by typing U+.
 - **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
@@ -34,25 +44,46 @@ inside the editor: the editor never makes a platform decision itself.
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
 - **JSON**: any part of the file as JSON, for what the forms do not cover.
 - **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
-  defaulted choice links to the field it concerns. **Pin Defaults** writes those choices into the file.
+  defaulted choice links to the field it concerns. **Pin Defaults** writes those choices into the file. When the
+  selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
+  for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType").
+- **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
+  Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
+  file stays valid; clearing the last value of an optional object removes the object.
+- **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
+  `installer.supplies` in Problems. The installer chooses the language on the PC, so Build Installer is not blocked;
+  a bare DLL (Build) still needs the LANGID.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
-  installer, the macOS zip, the Linux archive, or the other targets' sources and packages.
+  installer, the macOS zip, the Linux archive, or the other targets' sources and packages. Each save dialog for
+  built files starts in the folder you last used for it, the first time in your Downloads folder (never in the
+  editor's own folder).
 - Undo and redo for every edit, recent files, light and dark appearance.
-- **Updates**: the editor tells you when a newer release exists and opens its download page; it never downloads or
-  installs anything itself. [Update checks](#update-checks)
+- **Updates**: the editor tells you when a newer release exists and, when you ask, downloads it into your Downloads
+  folder and starts its setup. [Update checks](#update-checks)
 
 ## Update checks
 
 Once a day, when it starts, the editor asks the `yakbd` tool beside it whether a newer editor release exists
 (`yakbd version -check`, which fetches the small `release.json` of the newest release from GitHub; nothing about you
-or your layouts is sent). When there is one, a bar above the layout says so:
+or your layouts is sent). Downloading the update is the `yakbd` tool's work too (`yakbd version -check -download`);
+the editor itself uses no network. When there is a newer release, a bar above the layout says so:
 
 <figure class="shot">
-  <img class="only-light" src="/images/editor-update-light.png" alt="The bar above the layout: YAKBD Editor 0.4.1 is available, with Download and Dismiss">
+  <img class="only-light" src="/images/editor-update-light.png" alt="The bar above the layout: a newer YAKBD Editor is available, with Download and install and Dismiss">
   <img class="only-dark" src="/images/editor-update-dark.png" alt="The update bar in dark appearance">
 </figure>
 
-- **Download** opens the release page in your browser; download and install the new version as you did this one.
+- **Download and install** downloads the new version into your Downloads folder (the bar shows the progress; Cancel
+  stops it). The file is checked against the release's `release.json` before it gets its name, and a file of the same
+  name is never overwritten. Then:
+  - **Install now** (Windows, macOS) asks you to save unsaved changes, starts the setup (Windows) or opens the disk
+    image (macOS: drag the editor to Applications), and closes the editor, so no restart is needed afterwards. If
+    YAKBD Editor still runs when the setup is about to change files, the setup asks you to close it (Retry, Cancel).
+  - **Start the new version** (Linux AppImage) starts the new AppImage and closes this one; the old file stays, delete
+    it when the new one works. An editor that does not run as an AppImage shows **Download**, which opens the release
+    page.
+  - **Show in folder** opens your Downloads folder.
+  - If the download fails, the bar says why, with **Open release page**.
 - **Dismiss** hides the bar; that version is not announced again.
 - **Help › Check for Updates…** checks at once and shows the answer in the same bar: a newer version, "up to date",
   or why the check failed (for example no network).

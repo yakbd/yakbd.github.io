@@ -10,6 +10,31 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.6.0, YAKBD Editor 0.6.0, format 0.4.4 (2026-12-01): updates in one click, a full-size keyboard, a character picker
+
+The format is unchanged (0.4.4 adds a tool warning only); the editor bundles yakbd 0.6.0.
+
+- **Download and install.** The editor's update bar downloads the new version into your Downloads folder, checked
+  against the release's `release.json`, and offers **Install now** (Windows, macOS) or **Start the new version**
+  (Linux AppImage). The Windows setup asks you to close YAKBD Editor (Retry, Cancel) instead of needing a restart
+  afterwards. [YAKBD Editor](/editor/#update-checks), [Update checks](/guide/updates)
+- **yakbd** `version -check -download DIR` downloads the newer release's file for this computer. The YAKBD installers
+  ask to close programs that use their files (a silent run with the editor open ends with 1603, nothing changed) and
+  never replace a file at the next restart. [Commands](/cli/), [Installer command line](/cli/installer-cli)
+- **A warning for what the installer supplies.** Building a Windows installer, or `validate -target windows`, of a
+  file without `registration.langId` warns (`installer.supplies`) that the installer will choose the language on the
+  PC; a bare DLL still needs it. The editor shows it in Problems and does not block Build Installer.
+- **`keyboardType` stays valid.** Picking a Windows keyboard type in the editor now also writes `subType` 0, and
+  clearing it removes the object. A file that has only a type (or an empty `keyboardType`) gets a **Fix** button in
+  Problems: "Add subType 0" or "Remove the empty keyboardType".
+- **Save dialogs start in Downloads.** The editor's dialogs for built files start in the folder last used for them,
+  the first time in Downloads, never in the editor's own folder.
+- **Keyboard page**: a full-size keyboard (function row, navigation keys, arrows, number pad; ISO or ANSI Enter),
+  **Show all keys** for the keys a layout does not use yet (F13–F24 and others), evenly spaced layer tabs and a legend
+  for the modifier keys.
+- **Character picker** for Text and Code points: search by Unicode name, code point or a pasted character, in a small
+  window of its own. [YAKBD Editor](/editor/)
+
 ## yakbd 0.5.2, YAKBD Editor 0.5.2, format 0.4.3 (2026-12-01): removing a Windows layout no longer blocks the editor's admin setting
 
 A fix of the Windows layout installers; the format is unchanged (0.4.3 adds an installer rule and Windows test

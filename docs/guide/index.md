@@ -53,8 +53,9 @@ installed. Their switches (`/quiet`, `ADDLOCAL`, `REMOVE`, `ADDTOPATH`) are in
 
 ## Updates
 
-yakbd, the editor and the setup wizards tell you when a newer release exists; they never download or install
-anything themselves. [Update checks](./updates) says what is requested, what is sent and how to turn it off.
+yakbd, the editor and the setup wizards tell you when a newer release exists. The editor downloads the new version
+into your Downloads folder and starts its setup when you click **Download and install** (the `yakbd` tool does the
+download); nothing is downloaded without that click. [Update checks](./updates) says what is requested, what is sent and how to turn it off.
 
 ## Checking a download
 
