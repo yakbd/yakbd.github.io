@@ -10,6 +10,12 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.6.2, YAKBD Editor 0.6.2 (2026-12-01): one-click repair of old key names
+
+- Files imported by yakbd 0.6.0 or earlier (names on `NumLock` and `scE045`) are repaired by the **Fix** button in
+  the editor's Problems panel: the names move to `NumLock` and `Pause` and `scE045` goes, as one undo step.
+  [YAKBD Editor](/editor/), [The report file](/cli/report-file)
+
 ## yakbd 0.6.1, YAKBD Editor 0.6.1, format 0.4.5 (2026-12-01): Num Lock and Pause names, a tidier keyboard picture
 
 A fix of the Windows key names; the format is unchanged (0.4.5 corrects how key names map to the Windows tables).

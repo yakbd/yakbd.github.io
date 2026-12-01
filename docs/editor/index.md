@@ -48,7 +48,8 @@ inside the editor: the editor never makes a platform decision itself.
 - **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
   defaulted choice links to the field it concerns. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
-  for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType").
+  for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
+  own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
   file stays valid; clearing the last value of an optional object removes the object.
