@@ -10,6 +10,21 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.5.2, YAKBD Editor 0.5.2, format 0.4.3 (2026-12-01): removing a Windows layout no longer blocks the editor's admin setting
+
+A fix of the Windows layout installers; the format is unchanged (0.4.3 adds an installer rule and Windows test
+results only), and the editor bundles yakbd 0.5.2.
+
+- **The record of removed layouts has its own registry key.** Since 0.5.1 an uninstall remembers the layouts it
+  removed until Windows restarts. It kept that record below `HKLM\SOFTWARE\YAKBD`, and on a PC without that key
+  Windows created it as temporary too, so an administrator could not create the editor's system-wide setting
+  `HKLM\Software\YAKBD\YAKBD Editor` ([Update checks](/guide/updates)) until the next restart. The record now lives in
+  `HKLM\SOFTWARE\YAKBD-Removed`, which holds nothing else and is gone after a restart. Layout installers written by
+  yakbd 0.5.1 still use the old place when they uninstall, and do not see the new one when they install: write them
+  again with 0.5.2. A 0.5.2 installer also reads the old place, so removing a 0.5.1 layout and installing a 0.5.2 one
+  before a restart still gets a new registration.
+  [Windows installers](/cli/installer)
+
 ## yakbd 0.5.1, YAKBD Editor 0.5.1, format 0.4.2 (2026-11-30): reinstalling a Windows layout
 
 A fix of the Windows layout installers; the format is unchanged (0.4.2 adds installer rules only), and the editor
