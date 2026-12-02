@@ -110,28 +110,31 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
 
   const seen = new Set(["/spec/", "/spec/recipes", "/spec/format", "/spec/reference/", "/spec/compatibility", "/spec/ai-tools"]);
 
-  // The pages a model reads before it edits a layout (the list of /spec/recipes), with their size in tokens
-  // (bytes / 4, a rough estimate).
+  // The pages a model reads before it edits a layout (the list of /spec/recipes, with its "skip when" notes), with
+  // their size in tokens (bytes / 4, a rough estimate).
   const mdFile = (link) => mdUrl(link).slice(site.length + 1);
   const startHere = [
-    ["Recipes for models", "/spec/recipes", "what to read, ask and check"],
-    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file"],
+    ["Recipes for models", "/spec/recipes", "what to read, ask and check; layer matching and Caps Lock fallback in brief"],
+    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file", "the file says `\"kbl\": \"0.4\"`"],
     ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright"],
     ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
-    ["deadKeys", "/spec/reference/dead-keys", "dead keys"],
-    ["positions and forms", "/spec/reference/positions-forms", "the physical keys"],
-    ["Windows builds", "/spec/windows", "§6 and §8: what one key and one dead key can type on Windows"],
-    ["Windows guide", "/guide/windows", "building, and choosing `langId`"],
-    ["Known values", "/spec/reference/known-values", "the Windows LANGIDs, to choose `langId`"],
+    ["deadKeys", "/spec/reference/dead-keys", "dead keys", "you add or change no dead key"],
+    ["positions and forms", "/spec/reference/positions-forms", "the physical keys", "you add no physical key"],
+    ["Windows builds", "/spec/windows", "§4, §6, §7 and §8: states and columns, what one key and one dead key can type, tables and pins on Windows", "the layout is not built for Windows"],
+    ["Windows guide", "/guide/windows", "building, and choosing `langId`", "the file keeps its `langId` or none is wanted"],
+    ["Known values", "/spec/reference/known-values", "the Windows LANGIDs, to choose `langId`", "the file keeps its `langId` or none is wanted"],
   ];
   const startLines = [];
   let startTotal = 0;
-  for (const [text, link, what] of startHere) {
+  let startNeeded = 0;
+  for (const [text, link, what, skip] of startHere) {
     const t = await tokens(dist, mdFile(link));
     startTotal += t;
-    startLines.push(`- [${text}](${mdUrl(link)}): ${what} (≈${t}k tokens)`);
+    if (!skip) startNeeded += t;
+    startLines.push(`- [${text}](${mdUrl(link)}): ${what} (≈${t}k tokens${skip ? `; skip when ${skip}` : ""})`);
   }
   startTotal += Math.round(15 / 4); // this file, about 15 kB
+  startNeeded += Math.round(15 / 4);
   const out = [
     "# YAKBD",
     "",
@@ -141,7 +144,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     "",
     "## Start here to edit a layout",
     "",
-    `Read these pages, in this order, before you change a \`.kbl.json\` file (together with this file about ${startTotal}k tokens). The one-file documentation below is far larger: use it when you can search it.`,
+    `Read these pages, in this order, before you change a \`.kbl.json\` file (together with this file about ${startTotal}k tokens). A small edit skips the pages whose "skip when" applies; the others are about ${startNeeded}k tokens. The one-file documentation below is far larger: use it when you can search it.`,
     "",
     ...startLines,
     "",
