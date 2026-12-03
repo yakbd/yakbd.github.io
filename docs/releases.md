@@ -10,6 +10,24 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.7.2, YAKBD Editor 0.7.2, format 0.4.8 (2026-12-03): clearer langId warning, output folders, ISO CLDR export
+
+The schema is unchanged (0.4.8 is text only); the editor bundles yakbd 0.7.2.
+
+- **Leaving the language out reads as a choice.** `installer.supplies` now says plainly that a Windows layout without
+  `registration.langId` is fine (the installer uses the keyboard language active when it runs) and offers a LANGID
+  only to fix the layout to one language or for a bare DLL. [Windows installer](/cli/installer)
+- **`-o` can name a folder.** An existing folder gets the default file name (the installer writes
+  `<dllName>-setup.exe` into it); an output that is a folder otherwise fails with one line before the report.
+  [Commands](/cli/)
+- **CLDR export of ISO layouts.** A CLDR XML export without `hardware.formId` names the form the bound keys need
+  (`iso` when `IntlBackslash` is bound), as the Keyman LDML build does, so an ISO layout needs no form for it.
+  [CLDR keyboards](/cli/cldr)
+- **Format text 0.4.8**: when `windows.altGrConflict` fires, exactly, and Ctrl+Alt twins in the AltGr layer are the
+  intended pattern; a form is optional and changes no Windows, macOS or Linux build; the recipes find keys by what
+  the base layer types; notes on yakbd before 0.7 sit in one Compatibility section. [Recipes for models](/spec/recipes)
+- **For language models**: `/llms.txt` lists each page once and is about a fifth shorter. [AI tools](/spec/ai-tools)
+
 ## yakbd 0.7.1, YAKBD Editor 0.7.1, format 0.4.7 (2026-12-03): a free DLL name before the installer
 
 The schema is unchanged (0.4.7 adds the rule below to the Windows mapping); the editor bundles yakbd 0.7.1.
