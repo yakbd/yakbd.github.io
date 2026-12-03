@@ -58,8 +58,8 @@ inside the editor: the editor never makes a platform decision itself.
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
   file stays valid; clearing the last value of an optional object removes the object.
 - **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
-  `installer.supplies` in Problems. The installer chooses the language on the PC, so Build Installer is not blocked;
-  a bare DLL (Build) still needs the LANGID.
+  `installer.supplies` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
+  PC, so Build Installer is not blocked; set it to fix the layout to one language. A bare DLL (Build) needs it.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
   installer, the macOS zip, the Linux archive, or the other targets' sources and packages. Each save dialog for
   built files starts in the folder you last used for it, the first time in your Downloads folder (never in the

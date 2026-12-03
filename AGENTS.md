@@ -42,7 +42,7 @@ on every build. A footer on each fetched page names its source and commit.
 `vitepress-plugin-llms` (exact version in `package.json`) writes a Markdown copy of every page at `<route>.md`
 (a folder's index page at `<folder>.md`; `scripts/llms.mjs` copies it to `<folder>/index.md`, the address the kbl-spec
 files use) and `/llms-full.txt` (without the history pages listed in `history` in `config.mts`). `scripts/llms.mjs`
-writes `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) from `nav` and `sidebar`: the format files first, then each
+writes `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) from `nav` and `sidebar`, each page once: the Start-here pages and the format files first, then each
 sidebar group as a section, each link with the page's front-matter `description` (fetched pages: `description` in
 `sources.json`). A new page therefore needs a `description`. The page `/spec/ai-tools` describes all of it for readers.
 
