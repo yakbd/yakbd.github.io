@@ -10,6 +10,17 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.4.9 (2026-12-03): Windows DLL names, AltGr on the number pad
+
+Text only; the schema, yakbd 0.7.2 and the editor are unchanged.
+
+- **Layout DLL names Windows ships** are listed on [Known values](/spec/reference/known-values#layout-dll-names-windows-ships),
+  for choosing a new `targets.windows.dllName` (yakbd reports a taken name as `installer.dllNameTaken`).
+- **AltGr on the number pad**: what AltGr and Shift+AltGr type on the operator keys and the Num Lock keys, and what
+  the `multiVk` flag does. [Windows builds](/spec/windows)
+- **AltGr twins**: the recipes and the `hardware` example say when an AltGr layer also lists `["ctrl", "alt"]`;
+  the reference pages show each example of a field once. [Recipes for models](/spec/recipes)
+
 ## yakbd 0.7.2, YAKBD Editor 0.7.2, format 0.4.8 (2026-12-03): clearer langId warning, output folders, ISO CLDR export
 
 The schema is unchanged (0.4.8 is text only); the editor bundles yakbd 0.7.2.

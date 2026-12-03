@@ -2,7 +2,7 @@
   "$comment": "Reference pages of this site come from these repositories at these exact commits (scripts/fetch-docs.mjs). To update one, change it in its repository, then change the commit here. Guide pages written for this site live in docs/ instead; AGENTS.md says which is which.",
   "repos": {
     "yakbd-cli": "7b67e340dd105e71b51e29ca6da906ec9474ab54",
-    "kbl-spec": "1dc77df8e61539796d541c72c997c887d2d9294d",
+    "kbl-spec": "db58817f56bea37b1de5e7525e9a90e7e907e335",
     ".github": "93340057ec033fe4a96db00a4a9a484d21f6c8cb",
     "yakbd-gui": "751ca5e83b206f4d5b51ece5cb498e176e022620"
   },
@@ -53,7 +53,7 @@
     { "repo": "kbl-spec", "path": "reference/extensions.md", "out": "spec/reference/extensions.md", "title": "extensions and cldrSpecial reference", "description": "Reference of extensions and cldrSpecial: data kept for other tools, with examples." },
     { "repo": "kbl-spec", "path": "reference/types.md", "out": "spec/reference/types.md", "title": "Shared types", "description": "The shared value types of the format (ids, scan codes, versions, modifier sets), with examples." },
     { "repo": "kbl-spec", "path": "reference/examples.md", "out": "spec/reference/examples.md", "title": "Example files", "description": "Complete, valid example .kbl.json files, each with what it shows." },
-    { "repo": "kbl-spec", "path": "reference/known-values.md", "out": "spec/reference/known-values.md", "title": "Known values", "description": "The lists of known values with their names: Windows LANGIDs, virtual keys and keyboard types." },
+    { "repo": "kbl-spec", "path": "reference/known-values.md", "out": "spec/reference/known-values.md", "title": "Known values", "description": "The lists of known values with their names: Windows LANGIDs, virtual keys and keyboard types, and the layout DLL names Windows ships." },
     { "repo": "kbl-spec", "path": "reference/targets-windows.md", "out": "spec/reference/targets-windows.md", "title": "targets.windows reference", "description": "Reference of targets.windows: the choices of a Windows layout DLL and its installer, with examples." },
     { "repo": "kbl-spec", "path": "reference/targets-klc.md", "out": "spec/reference/targets-klc.md", "title": "targets.klc reference", "description": "Reference of targets.klc: the choices of an MSKLC .klc export, with examples." },
     { "repo": "kbl-spec", "path": "reference/targets-cldr.md", "out": "spec/reference/targets-cldr.md", "title": "targets.cldr reference", "description": "Reference of targets.cldr: the choices of a CLDR Keyboard 3.0 export, with examples." },
