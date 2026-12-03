@@ -52,7 +52,8 @@ inside the editor: the editor never makes a platform decision itself.
   notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
   for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
-  own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`).
+  own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`, or
+  "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
   file stays valid; clearing the last value of an optional object removes the object.

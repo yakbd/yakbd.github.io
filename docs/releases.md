@@ -10,6 +10,16 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.7.1, YAKBD Editor 0.7.1, format 0.4.7 (2026-12-03): a free DLL name before the installer
+
+The schema is unchanged (0.4.7 adds the rule below to the Windows mapping); the editor bundles yakbd 0.7.1.
+
+- Catches a DLL name Windows already uses (e.g. `kbdda` after importing a Windows layout) before you build the
+  installer, and suggests a free one: `validate -target windows` and `installer` report `installer.dllNameTaken` as
+  an error, `compile` as a warning, and a `dllName` equal to the imported DLL or `.klc` file's name warns. In the
+  editor, **Fix: Set dllName** applies the suggested name.
+  [Windows installer](/cli/installer), [The report file](/cli/report-file)
+
 ## yakbd 0.7.0, YAKBD Editor 0.7.0, format 0.4.6 (2026-12-03): imported layouts that take new layers
 
 The schema is unchanged (0.4.6 changes how pinned Windows choices take new layers); the editor bundles yakbd 0.7.0.
