@@ -10,6 +10,25 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.7.0, YAKBD Editor 0.7.0, format 0.4.6 (2026-12-03): imported layouts that take new layers
+
+The schema is unchanged (0.4.6 changes how pinned Windows choices take new layers); the editor bundles yakbd 0.7.0.
+
+- **Imports pin only what they need.** `yakbd convert` of a DLL or `.klc` keeps only the Windows pins its default
+  rules would not reproduce, and the pins that stay grow with your layers: a new Shift+AltGr or Caps Lock AltGr layer
+  gets its own column, a wider row its own table. Adding AltGr letters to a Windows layout needs no pin edits, and a
+  file that built before builds the same DLL. [Reading layout DLLs](/cli/dll-import), [Windows builds](/spec/windows)
+- **Quieter diagnostics.** Import and validate warnings ask only for what you must supply (the language id and
+  `metadata.id`), and the note `dll.registration` says where the language came from. A number-pad Shift output equal
+  to the one without Shift is no longer `windows.numpadShiftUnreachable`. A stray or missing command-line argument
+  gives one error line, then the usage. [The report file](/cli/report-file), [Commands](/cli/)
+- **Editor**: after opening a `.dll`, `.klc` or CLDR file, the conversion's warnings and losses stay in Problems,
+  Losses and All (`import` in the new From column) until you save. Problems lists errors and warnings, wraps long
+  messages and keeps the height you drag it to. **Show all keys** sits beside the layer tabs; positions known only
+  by scan code that type nothing appear only with it; number-pad keys read "Num 7". [YAKBD Editor](/editor/)
+- **For language models**: `/llms.txt` says which Start-here pages a small edit can skip, and the recipes summarise
+  layer matching and the Caps Lock fallback. [Recipes for models](/spec/recipes)
+
 ## yakbd 0.6.2, YAKBD Editor 0.6.2 (2026-12-01): one-click repair of old key names
 
 - Files imported by yakbd 0.6.0 or earlier (names on `NumLock` and `scE045`) are repaired by the **Fix** button in

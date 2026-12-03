@@ -20,16 +20,18 @@ inside the editor: the editor never makes a platform decision itself.
 ## What it does
 
 - **Open** `.kbl.json` files. MSKLC `.klc` files, CLDR keyboard XML and Windows layout DLLs open as a new, unsaved
-  layout, with the report of what the conversion changed.
+  layout, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
+  (marked `import` in the From column) until you save.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
   lines of the edited value, in the file's own formatting.
 - **Keyboard**: the layout on a full-size keyboard picture (function row, navigation keys, arrows and number pad;
   the ISO or ANSI Enter key as the layout's form has it), one layer at a time. Dead keys, keys that fall back to the
   layer without Caps Lock, and keys that type nothing are marked; a legend under the keyboard says what the dark
-  modifier keys mean. **Show all keys** also shows the keys the layout does not use yet (F13–F24 above F1–F12, and
+  modifier keys mean. **Show all keys** (beside the layer tabs) also shows the keys the layout does not use yet (F13–F24 above F1–F12, and
   others), so you can give them output without editing JSON. The volume keys sit above Print Screen–Pause and the
   number pad's extra keys on a line above the pad; other keys (media, browser, launch, system, international, scan
-  codes without a key name) follow below the keyboard in groups. Arrow keys move between keys, Enter edits.
+  codes without a key name) follow below the keyboard in groups. A position known only by its scan code that types
+  nothing shows only with Show all keys. Arrow keys move between keys, Enter edits.
 - **Key panel**: what the key does in the current layer (text, code points, dead key, nothing), its scan code and
   name, and every layer at a glance. An empty Code points field shows an example (`e.g. U+0060`).
 - **Character picker**: the symbols button after the **Text** and **Code points** labels (also a touch key's Output
@@ -46,7 +48,8 @@ inside the editor: the editor never makes a platform decision itself.
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
 - **JSON**: any part of the file as JSON, for what the forms do not cover.
 - **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
-  defaulted choice links to the field it concerns. **Pin Defaults** writes those choices into the file. When the
+  defaulted choice links to the field it concerns. The Problems tab lists errors and warnings (yakbd's information
+  notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
   for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
   own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`).
