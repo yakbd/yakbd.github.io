@@ -103,4 +103,4 @@ With `-target`, `yakbd validate` runs that target's build rules without writing 
 `yakbd compile` would stop on. Without `-target` it checks the format only: the schema and the rules a schema
 cannot express ([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)); a file can
 pass that and still fail every build. The report names each problem with its path in the file, which is the text to
-give back to the model. The `tests` in a file are run by yakbd from 0.5.0; earlier versions do not run them.
+give back to the model. `yakbd validate` also runs the `tests` in a file.

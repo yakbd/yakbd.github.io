@@ -103,19 +103,27 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     }
     throw new Error(`llms.txt: no page for sidebar link ${link}`);
   };
+  // The section titles say "reference", "builds" and "coverage" already: drop that boilerplate from the lines.
+  const short = (d) =>
+    d
+      ?.replace(/^Reference of [^:]+: /, "")
+      .replace(/, with examples\.$/, ".")
+      .replace(/^Normative rules for building a \.kbl\.json file into /, "rules for the build into ")
+      .replace(/^Every part of (.+) and where it goes in \.kbl\.json\.$/, "$1: where each part goes.");
   const entry = async (text, link) => {
-    const d = await description(link);
+    const d = short(await description(link));
     return `- [${text}](${mdUrl(link)})${d ? `: ${d}` : ""}`;
   };
 
-  const seen = new Set(["/spec/", "/spec/recipes", "/spec/format", "/spec/reference/", "/spec/compatibility", "/spec/ai-tools"]);
+  // Each page is listed once: the Start-here pages and the Format section's pages are not repeated below.
+  const seen = new Set(["/spec/", "/spec/format", "/spec/reference/", "/spec/ai-tools"]);
 
   // The pages a model reads before it edits a layout (the list of /spec/recipes, with its "skip when" notes), with
   // their size in tokens (bytes / 4, a rough estimate).
   const mdFile = (link) => mdUrl(link).slice(site.length + 1);
   const startHere = [
     ["Recipes for models", "/spec/recipes", "what to read, ask and check; layer matching and Caps Lock fallback in brief"],
-    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file", "the file says `\"kbl\": \"0.4\"`"],
+    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file; older yakbd versions", "the file says `\"kbl\": \"0.4\"`"],
     ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright"],
     ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
     ["deadKeys", "/spec/reference/dead-keys", "dead keys", "you add or change no dead key"],
@@ -128,6 +136,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   let startTotal = 0;
   let startNeeded = 0;
   for (const [text, link, what, skip] of startHere) {
+    seen.add(link);
     const t = await tokens(dist, mdFile(link));
     startTotal += t;
     if (!skip) startNeeded += t;
@@ -140,26 +149,23 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     "",
     "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.4); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, and the YAKBD Editor edits it on the desktop.",
     "",
-    "Every page of this site is also served as Markdown: add `.md` to its address (`/spec/reference/keys` → `/spec/reference/keys.md`, a folder address `/spec/reference/` → `/spec/reference/index.md`); the links below already point there. To change a `.kbl.json` file, read the pages under \"Start here to edit a layout\" first; for the format itself see the next section: the specification (`/spec/format`) is normative, the reference pages are generated from the schema and every example in them is checked against it. `yakbd validate -target <target> <file>` checks that a file builds for that target (`windows`, `macos`, `xkb`, …); a plain `yakbd validate <file>` checks the format only (the schema and the rules a schema cannot express) and, from yakbd 0.5.0, runs the file's `tests`; a file it passes can still fail every build. A Windows layout DLL needs `targets.windows.registration.langId`: take it from the known values for the language the user names, or ask; never guess it. A Windows installer (yakbd 0.5.0 and later) does not: without it, it installs for the keyboard language active when it runs.",
+    "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`); the links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`; `yakbd validate -target <target> <file>` also checks that it builds for that target.",
     "",
     "## Start here to edit a layout",
     "",
-    `Read these pages, in this order, before you change a \`.kbl.json\` file (together with this file about ${startTotal}k tokens). A small edit skips the pages whose "skip when" applies; the others are about ${startNeeded}k tokens. The one-file documentation below is far larger: use it when you can search it.`,
+    `Read these pages in this order before you change a \`.kbl.json\` file: about ${startTotal}k tokens with this file, ${startNeeded}k when every "skip when" applies.`,
     "",
     ...startLines,
     "",
     "## Format (.kbl.json)",
     "",
-    `- [Complete format documentation](${site}/spec/llms-full.txt): the recipes for models, the specification, the reference of every member with all its examples, the build rules of each target and the compatibility rules, in one Markdown file (${await size(dist, "spec/llms-full.txt")}, ≈${await tokens(dist, "spec/llms-full.txt")}k tokens: more than many context windows hold; for agents that can search a file)`,
-    `- [Short format documentation](${site}/spec/llms-small.txt): the recipes for models, the specification without its two long tables, the Windows encoding limits and every member with one example; it leaves out the other build rules of the targets (${await size(dist, "spec/llms-small.txt")}, ≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
-    `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same content as one JSON document: sections, every field with its JSON Schema pointer, type, default and examples, the example files and the loss kinds (${await size(dist, "spec/kbl-docs.json")})`,
-    `- [JSON Schema of the JSON documentation](${site}/spec/kbl-docs.schema.json): for reading kbl-docs.json in code`,
-    `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): draft 2020-12; checks the structure of a file; also its \`$id\``,
-    await entry("Recipes for models", "/spec/recipes"),
+    `- [Complete format documentation](${site}/spec/llms-full.txt): recipes, specification, every member with all examples, every target's build rules, in one file (≈${await tokens(dist, "spec/llms-full.txt")}k tokens; for agents that can search a file)`,
+    `- [Short format documentation](${site}/spec/llms-small.txt): recipes, specification, every member with one example, Windows encoding limits (≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
+    `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same as one JSON document, every field with its schema pointer (${await size(dist, "spec/kbl-docs.json")}); its schema: [kbl-docs.schema.json](${site}/spec/kbl-docs.schema.json)`,
+    `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): checks the structure of a file; also its \`$id\``,
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),
     await entry("Reference", "/spec/reference/"),
-    await entry("Compatibility", "/spec/compatibility"),
     await entry("Using the docs with AI tools", "/spec/ai-tools"),
   ];
   const optional = [];

@@ -35,7 +35,9 @@ example `0438` for Faroese or `0406` for Danish.
   from a Danish one can be meant for Faroese.
 - **Or leave it out.** An installer (`yakbd installer`) then installs the layout for the keyboard language you have
   switched to when you start it, and says which one. Run it with `LANGID=0438` to choose another. Only a bare DLL
-  (`yakbd compile -target windows`) needs `langId`, and fails with `windows.langIdMissing` without it.
+  (`yakbd compile -target windows`) needs `langId`, and fails with `windows.langIdMissing` without it. Leaving
+  it out is a supported choice: `validate -target windows` and `installer` say so in the warning
+  `installer.supplies`, which needs no fix.
 - A language Windows has no LANGID for is `0C00`, together with `registration.localeName`
   ([reference](/spec/reference/targets-windows#targetswindowsregistrationlangid)).
 
