@@ -10,9 +10,10 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
-## Format 0.4.9 (2026-12-03): Windows DLL names, AltGr on the number pad
+## Format 0.4.10 and 0.4.9 (2026-12-03): Windows DLL names, AltGr on the number pad
 
-Text only; the schema, yakbd 0.7.2 and the editor are unchanged.
+Text only; the schema, yakbd 0.7.2 and the editor are unchanged. 0.4.10 corrects one claim of 0.4.9: what
+Shift+AltGr types on `NumpadMultiply` is not measured yet.
 
 - **Layout DLL names Windows ships** are listed on [Known values](/spec/reference/known-values#layout-dll-names-windows-ships),
   for choosing a new `targets.windows.dllName` (yakbd reports a taken name as `installer.dllNameTaken`).
