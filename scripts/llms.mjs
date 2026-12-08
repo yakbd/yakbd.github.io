@@ -129,7 +129,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     ["deadKeys", "/spec/reference/dead-keys", "dead keys", "you add or change no dead key"],
     ["positions and forms", "/spec/reference/positions-forms", "the physical keys", "you add no physical key"],
     ["Windows builds", "/spec/windows", "§4, §6, §7 and §8: states and columns, what one key and one dead key can type, tables and pins on Windows", "the layout is not built for Windows"],
-    ["Windows guide", "/guide/windows", "building, and choosing `langId`", "the file keeps its `langId` or none is wanted"],
+    ["Windows guide", "/guide/windows", "building, choosing `langId`, the name Windows shows and the taskbar indicator", "the file keeps its `langId` or none is wanted, and its name and icon stay"],
     ["Known values", "/spec/reference/known-values", "the Windows LANGIDs, to choose `langId`, and the layout DLL names Windows ships, to choose a new `dllName`", "the file keeps its `langId` and `dllName`, or the layout is not built for Windows"],
   ];
   const startLines = [];

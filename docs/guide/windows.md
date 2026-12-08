@@ -59,6 +59,31 @@ signed in. For the same reason, restart Windows after removing a layout before y
 The installers are not code-signed, so SmartScreen or Smart App Control may stop them:
 [Windows security prompts](./windows-security-prompts).
 
+## The layout's name
+
+Windows shows the layout's name in the input switcher (Windows key + Space), the indicator's list and Settings. That
+name is the one in the DLL, `targets.windows.strings.layoutName`, which is `metadata.name` unless the file pins
+another ([reference](/spec/reference/targets-windows#targetswindowsstringslayoutname)). The registry value
+`registration.layoutText` is only a fallback that Windows shows when it cannot find the name in the DLL: changing it
+does not rename the layout.
+
+To rename a layout, change `metadata.name` (and a pinned `strings.layoutName`) and install the new version. The new
+name shows once Windows loads the new DLL. If the installer says a restart is needed, because the old DLL was in use,
+the old name stays until then: choose **Restart**, not Shut down.
+
+## The taskbar indicator
+
+For a layout of your own, the input indicator on the taskbar shows the abbreviation of the language it is installed
+under, such as `ENG` for English or `FAO` for Faroese. The second line that Windows adds under it for its own layouts
+(`US`, `UK`, `INTL`, `DA`) comes from a fixed Windows table of the layouts Windows ships. It cannot be set for another
+layout, by its name, its language or anything else in the file.
+
+The one way to change what the indicator shows is an icon of the layout's own, `targets.windows.indicatorIcon`
+(format 0.5): a small square that replaces the abbreviation, shown after signing out and in. How to make one and its
+limits: [indicator icon](/spec/windows#22-indicator-icon-05), [installing it](/spec/windows-install#72-indicator-icon-indicatoricon-05),
+and in the editor, [Taskbar icon](/editor/targets#taskbar-icon-windows). What was measured:
+[Windows builds §2.3](/spec/windows#23-the-name-and-the-indicator-text-informative).
+
 ## More
 
 - [Moving from MSKLC](./migrating-from-msklc): from a `.klc` file to an installed layout, without ever losing a

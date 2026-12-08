@@ -45,7 +45,9 @@ inside the editor: the editor never makes a platform decision itself.
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
-  others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
+  others), made from the format's JSON Schema. An empty field leaves the choice to the default rule. On Windows the
+  layout's name in the input switcher and Settings is `metadata.name` (or a pinned `strings.layoutName`), not
+  `registration.layoutText`, which is only a fallback ([The layout's name](/guide/windows#the-layouts-name)).
 - **Taskbar icon** (Windows Target page): choose or drop a `.png` or `.ico`, and the layout gets its own icon in the
   taskbar's input indicator and the Windows key + Space list instead of the language abbreviation. yakbd turns a
   PNG into an `.ico` with every size Windows uses; its warnings (not square, too small, sizes missing) show in the
