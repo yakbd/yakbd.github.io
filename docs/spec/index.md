@@ -1,6 +1,6 @@
 ---
 title: The .kbl.json format
-description: "Overview of the .kbl.json keyboard-layout format, version 0.4: why it exists, an example, how to validate a file, and the documents."
+description: "Overview of the .kbl.json keyboard-layout format, version 0.5: why it exists, an example, how to validate a file, and the documents."
 ---
 
 # The .kbl.json format
@@ -86,10 +86,11 @@ normative text: where the two differ, the specification wins.
 
 ## Validating a file
 
-The JSON Schema (draft 2020-12) of version 0.4 is published at its own address, which is also its `$id` and the
-value of `$schema` in a 0.4 file:
+The JSON Schema (draft 2020-12) of each version is published at its own address, which is also its `$id` and the
+value of `$schema` in a file of that version:
 
-- `https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json`
+- `https://yakbd.github.io/kbl-spec/schema/0.5/kbl.schema.json` (0.5)
+- `https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json` (0.4)
 - `https://yakbd.github.io/kbl-spec/schema/latest/kbl.schema.json` serves the newest version and moves with each
   new minor version, so name the versioned address in a file's `$schema`.
 
@@ -109,11 +110,16 @@ and `yakbd validate` checks them all.
 
 ## Versions
 
-The format is **0.4**: the platform-neutral layout with touch layers, and the targets Windows, macOS, Linux (XKB),
-Android (physical and on-screen keyboards), iOS, ChromeOS and Keyman. The value of `kbl` changes only when the
+The format is **0.5**, which is 0.4 with one more member: `targets.windows.indicatorIcon`, a Windows layout's own
+icon in the taskbar's input indicator ([Windows builds](./windows#22-indicator-icon-05)). 0.4 is the platform-neutral
+layout with touch layers, and the targets Windows, macOS, Linux (XKB), Android (physical and on-screen keyboards),
+iOS, ChromeOS and Keyman. The value of `kbl` changes only when the
 format changes, not with each release of yakbd or the editor.
 
-0.4 replaces the earlier previews 0.1 to 0.3, which are withdrawn: yakbd 0.4 and the editor read only 0.4 files. An
+A 0.4 file stays valid as it is and becomes a 0.5 file by changing `"kbl"` to `"0.5"` and `"$schema"` to the 0.5
+address above; a file that uses no 0.5 member may stay 0.4. yakbd 0.8.0 and the editor 0.9.0 read both.
+
+0.4 replaces the earlier previews 0.1 to 0.3, which are withdrawn: yakbd and the editor do not read them. An
 older file becomes a 0.4 file by changing `"kbl"` to `"0.4"` and `"$schema"` to the 0.4 address above; it then
 means what it meant before, apart from a few checks that 0.4 makes stricter, listed in
 [Compatibility](./compatibility#04-is-a-reset).

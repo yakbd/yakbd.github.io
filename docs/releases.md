@@ -10,6 +10,25 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.5, yakbd 0.8.0, YAKBD Editor 0.9.0 (2026-12-08): a taskbar icon for Windows layouts
+
+The editor bundles yakbd 0.8.0. A 0.4 file stays valid as it is; only a file with the new member needs 0.5.
+
+- **Format 0.5** adds one member, `targets.windows.indicatorIcon`: a Windows layout's own icon in the taskbar's
+  input indicator and the Windows key + Space list, instead of the language abbreviation. It holds a `.ico`
+  (base64); placement `dll` (the default) builds it into the layout DLL, `file` installs it as its own `.ico`.
+  Microsoft does not document the registration, so the icon is best effort and shows after signing out and in. A
+  0.4 file becomes a 0.5 file by changing `kbl` and `$schema`. [Windows builds](/spec/windows#22-indicator-icon-05),
+  [Windows installation](/spec/windows-install#72-indicator-icon-indicatoricon-05)
+- **yakbd 0.8.0** reads, writes and validates 0.5 beside 0.4. `yakbd icon <image.png|image.ico>` turns a PNG into an
+  `.ico` with the sizes Windows uses (16 to 80 px) or checks an `.ico`; `-into <file.kbl.json>` puts it into a
+  layout (and raises a 0.4 file to 0.5). The installer registers the icon for the installing user, and with the
+  sign-in option for new users too; its end message says the icon shows after signing out and in.
+  [Commands](/cli/#icon), [Windows installers](/cli/installer)
+- **YAKBD Editor 0.9.0**: the Windows Target page has a **Taskbar icon** section: choose or drop a `.png` or `.ico`,
+  see warnings and a preview at 100–200 % on a light and a dark taskbar, choose the placement, **Save icon as…** or
+  **Remove**. The editor opens and saves 0.4 and 0.5 files. [Targets in the editor](/editor/targets#taskbar-icon-windows)
+
 ## YAKBD Editor 0.8.0 (2026-12-08): the mouse wheel leaves values alone, a better JSON page
 
 The editor still bundles yakbd 0.7.2; the format is unchanged.

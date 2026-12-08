@@ -1,10 +1,10 @@
 {
   "$comment": "Reference pages of this site come from these repositories at these exact commits (scripts/fetch-docs.mjs). To update one, change it in its repository, then change the commit here. Guide pages written for this site live in docs/ instead; AGENTS.md says which is which.",
   "repos": {
-    "yakbd-cli": "7b67e340dd105e71b51e29ca6da906ec9474ab54",
-    "kbl-spec": "e0c51fdeea7a8a7df225234ae3e9a480f696f840",
+    "yakbd-cli": "8f7418fe8dbeab48f6a30ba66c7a7e063008b156",
+    "kbl-spec": "217599bf7df2876ab962d0c4579bde8b70793f08",
     ".github": "93340057ec033fe4a96db00a4a9a484d21f6c8cb",
-    "yakbd-gui": "9753bc2f6f5d27266310dda030c6cc67203636b2"
+    "yakbd-gui": "bf8a75715345b53a958d8c04b42a54fd8ddaed05"
   },
   "renamed": { "kbl-gui": "yakbd-gui" },
   "pages": [
@@ -36,7 +36,7 @@
     { "repo": "yakbd-gui", "path": "VERIFIED.md", "out": "editor/verified.md", "title": "What is verified", "description": "What has been tested in the YAKBD Editor, on which systems." },
     { "repo": "yakbd-gui", "path": "docs/code-signing-policy.md", "out": "editor/code-signing-policy.md", "title": "Not code-signed", "description": "Why YAKBD Editor releases are not code-signed and how to check a download instead." },
     { "repo": "kbl-spec", "path": "RECIPES.md", "out": "spec/recipes.md", "title": "Recipes for models", "description": "For language models and agents that edit .kbl.json files: the pages to read first, editing an existing layout, upgrading a 0.1-0.3 file, and checking the result." },
-    { "repo": "kbl-spec", "path": "SPEC.md", "out": "spec/format.md", "title": "Specification", "description": "The normative specification of the .kbl.json keyboard-layout format, version 0.4: every member, the loss kinds and the validation rules." },
+    { "repo": "kbl-spec", "path": "SPEC.md", "out": "spec/format.md", "title": "Specification", "description": "The normative specification of the .kbl.json keyboard-layout format, version 0.5: every member, the loss kinds and the validation rules." },
     { "repo": "kbl-spec", "path": "reference/index.md", "out": "spec/reference/index.md", "title": "Reference", "description": "The tree of every member of a .kbl.json file, each linked to its reference entry." },
     { "repo": "kbl-spec", "path": "reference/metadata.md", "out": "spec/reference/metadata.md", "title": "metadata reference", "description": "Reference of metadata: id, name, version, license and the other descriptive members, with examples." },
     { "repo": "kbl-spec", "path": "reference/settings.md", "out": "spec/reference/settings.md", "title": "settings reference", "description": "Reference of settings: layout-wide behaviour such as Caps Lock, with examples." },

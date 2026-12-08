@@ -46,6 +46,15 @@ inside the editor: the editor never makes a platform decision itself.
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
+- **Taskbar icon** (Windows Target page): choose or drop a `.png` or `.ico`, and the layout gets its own icon in the
+  taskbar's input indicator and the Windows key + Space list instead of the language abbreviation. yakbd turns a
+  PNG into an `.ico` with every size Windows uses; its warnings (not square, too small, sizes missing) show in the
+  section and in Problems. A preview shows the icon at 100–200 % on a light and a dark taskbar. Placement: in the
+  layout DLL (default) or as a separate `.ico` that can be replaced without a restart; **Save icon as…** and
+  **Remove**. The icon shows for the installing user after signing out and in; Microsoft does not document this, so
+  it is best effort ([Windows builds](/spec/windows#22-indicator-icon-05),
+  [Windows installation](/spec/windows-install#72-indicator-icon-indicatoricon-05)). Setting it on a 0.4 file makes
+  the file 0.5. [Targets in the editor](./targets#taskbar-icon-windows)
 - **JSON**: any part of the file as JSON, for what the forms do not cover. The address may be dotted
   (`hardware.layers.0`) or a JSON Pointer with or without the leading `/`. Indentation follows the nesting and is not
   text (Copy gives indented JSON); Enter at the end of a member adds the missing comma. Changes not yet applied are
