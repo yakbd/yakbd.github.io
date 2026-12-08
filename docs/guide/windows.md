@@ -48,9 +48,10 @@ its product code. Write it as a real language tag such as `fo-t-k0-extended`, no
 ## Install
 
 Run the installer on the PC that types with the layout. It installs the right DLL for the PC, registers the layout,
-adds it to the input list of the user who runs it, upgrades an older version in place, and is listed under
-**Settings › Apps › Installed apps**. It takes `msiexec`'s switches and exit codes, so deployment tools can run it
-unattended: [Installer command line](/cli/installer-cli). What it changes on the PC: [Windows installers](/cli/installer).
+adds it to the input list of the user who runs it, upgrades an older version in place (also while the layout is in
+use, without a restart; changed keys type after you sign out and in), and is listed under **Settings › Apps ›
+Installed apps**. It takes `msiexec`'s switches and exit codes, so deployment tools can run it unattended:
+[Installer command line](/cli/installer-cli). What it changes on the PC: [Windows installers](/cli/installer).
 
 Switch to the layout with Windows key + Space or the input indicator on the taskbar. If it is not offered there, or is
 shown only with the language's name, restart Windows: Windows 11 does that to a second layout installed while you are
@@ -65,11 +66,14 @@ Windows shows the layout's name in the input switcher (Windows key + Space), the
 name is the one in the DLL, `targets.windows.strings.layoutName`, which is `metadata.name` unless the file pins
 another ([reference](/spec/reference/targets-windows#targetswindowsstringslayoutname)). The registry value
 `registration.layoutText` is only a fallback that Windows shows when it cannot find the name in the DLL: changing it
-does not rename the layout.
+does not rename the layout. When the two differ, `yakbd validate -target windows` and `yakbd installer` warn
+`installer.layoutTextNotShown`: give both the name you want.
 
-To rename a layout, change `metadata.name` (and a pinned `strings.layoutName`) and install the new version. The new
-name shows once Windows loads the new DLL. If the installer says a restart is needed, because the old DLL was in use,
-the old name stays until then: choose **Restart**, not Shut down.
+To rename a layout, change `metadata.name` (and a pinned `strings.layoutName`) and install the new version over the
+old one. The new name shows at once, also while the layout is in use: the installer puts the new DLL in place and
+restarts the text input process. Changed keys type only after you sign out and in again. Only if the installer says
+a restart is needed (it could not replace the DLL) does the old name stay until then: choose **Restart**, not Shut
+down.
 
 ## The taskbar indicator
 

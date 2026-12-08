@@ -10,6 +10,21 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## yakbd 0.8.1, YAKBD Editor 0.9.1, format 0.5.1 (2026-12-08): upgrading a layout in use without a restart
+
+The editor bundles yakbd 0.8.1. The format is unchanged (0.5.1 is text only; the schema is byte for byte 0.5.0's).
+
+- **yakbd 0.8.1**: a layout installer that upgrades a layout in use no longer needs a restart: it renames the loaded
+  DLL aside, puts the new one in its place and restarts the text input process, so the new name shows at once.
+  Changed keys type after you sign out and in. A restart (exit code 3010) is asked for only when the DLL cannot be
+  renamed, and the note then says to choose Restart, not Shut down. `validate -target windows` and `installer` warn
+  `installer.layoutTextNotShown` when `registration.layoutText` differs from the name Windows shows.
+  [Windows installers](/cli/installer), [The layout's name](/guide/windows#the-layouts-name)
+- **Format 0.5.1**: the Windows texts say which name Windows shows (the DLL's, `strings.layoutName`; `layoutText`
+  only as a fallback), what the taskbar indicator shows, and what an upgrade over a layout in use does.
+  [Windows builds](/spec/windows#23-the-name-and-the-indicator-text-informative)
+- **YAKBD Editor 0.9.1** bundles yakbd 0.8.1; nothing else changed.
+
 ## Format 0.5, yakbd 0.8.0, YAKBD Editor 0.9.0 (2026-12-08): a taskbar icon for Windows layouts
 
 The editor bundles yakbd 0.8.0. A 0.4 file stays valid as it is; only a file with the new member needs 0.5.
