@@ -66,6 +66,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Install", link: "/guide/#download" },
         page("editor/targets.md"),
         page("editor/touch.md"),
+        page("editor/json-page.md"),
         page("editor/building.md"),
         page("editor/verified.md"),
         page("editor/code-signing-policy.md"),

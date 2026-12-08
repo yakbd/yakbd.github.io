@@ -46,7 +46,11 @@ inside the editor: the editor never makes a platform decision itself.
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule.
-- **JSON**: any part of the file as JSON, for what the forms do not cover.
+- **JSON**: any part of the file as JSON, for what the forms do not cover. The address may be dotted
+  (`hardware.layers.0`) or a JSON Pointer with or without the leading `/`. Indentation follows the nesting and is not
+  text (Copy gives indented JSON); Enter at the end of a member adds the missing comma. Changes not yet applied are
+  marked: added lines green (`+`), changed values yellow (`~`) with the old value struck through, removed lines red
+  and struck through (`−`), until Apply or Revert. [The JSON page](./json-page)
 - **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
   defaulted choice links to the field it concerns. The Problems tab lists errors and warnings (yakbd's information
   notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
@@ -65,6 +69,8 @@ inside the editor: the editor never makes a platform decision itself.
   built files starts in the folder you last used for it, the first time in your Downloads folder (never in the
   editor's own folder).
 - Undo and redo for every edit, recent files, light and dark appearance.
+- The mouse wheel never changes a value: over a dropdown, number box, slider or tab row it scrolls the page under
+  the pointer (an open dropdown list still scrolls).
 - **Updates**: the editor tells you when a newer release exists and, when you ask, downloads it into your Downloads
   folder and starts its setup. [Update checks](#update-checks)
 

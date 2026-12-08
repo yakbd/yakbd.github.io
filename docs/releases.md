@@ -10,6 +10,20 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## YAKBD Editor 0.8.0 (2026-12-08): the mouse wheel leaves values alone, a better JSON page
+
+The editor still bundles yakbd 0.7.2; the format is unchanged.
+
+- **The mouse wheel never changes a value.** Turning the wheel over a dropdown, number box, slider or tab row no
+  longer changes it: the page under the pointer scrolls instead. An open dropdown list still scrolls.
+  [YAKBD Editor](/editor/)
+- **The JSON page** takes addresses with or without the leading `/` and dotted ones (`hardware.layers.0`), and shows
+  the dotted form. Indentation follows the nesting as you type and is no longer text: it cannot be selected or typed
+  into, Home goes to the first character, Copy gives indented JSON and Paste drops pasted indentation. Enter at the
+  end of a member adds the missing comma. Changes not yet applied are marked: added lines green (`+`), changed
+  values yellow (`~`) with the old value struck through, removed lines red and struck through (`−`), until Apply or
+  Revert. [The JSON page](/editor/json-page)
+
 ## Format 0.4.10 and 0.4.9 (2026-12-03): Windows DLL names, AltGr on the number pad
 
 Text only; the schema, yakbd 0.7.2 and the editor are unchanged. 0.4.10 corrects one claim of 0.4.9: what

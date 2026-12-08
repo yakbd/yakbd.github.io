@@ -4,7 +4,7 @@
     "yakbd-cli": "7b67e340dd105e71b51e29ca6da906ec9474ab54",
     "kbl-spec": "e0c51fdeea7a8a7df225234ae3e9a480f696f840",
     ".github": "93340057ec033fe4a96db00a4a9a484d21f6c8cb",
-    "yakbd-gui": "751ca5e83b206f4d5b51ece5cb498e176e022620"
+    "yakbd-gui": "9753bc2f6f5d27266310dda030c6cc67203636b2"
   },
   "renamed": { "kbl-gui": "yakbd-gui" },
   "pages": [
@@ -30,6 +30,7 @@
     { "repo": "yakbd-cli", "path": "docs/github-actions.md", "out": "cli/github-actions.md", "title": "GitHub Actions", "description": "The reusable GitHub Actions workflow that builds your layouts for several targets." },
     { "repo": "yakbd-cli", "path": "docs/release.md", "out": "cli/release.md", "title": "Releases and checking a download", "description": "How yakbd releases are built, and how to check a download (SHA256SUMS, attestations)." },
     { "repo": "yakbd-gui", "path": "docs/targets.md", "out": "editor/targets.md", "title": "Targets in the editor", "description": "Choosing and configuring build targets in the YAKBD Editor." },
+    { "repo": "yakbd-gui", "path": "docs/json-page.md", "out": "editor/json-page.md", "title": "The JSON page", "description": "Editing any part of a layout as JSON in the editor: addresses, drawn indentation, the comma on Enter and how changes not yet applied are marked." },
     { "repo": "yakbd-gui", "path": "docs/touch.md", "out": "editor/touch.md", "title": "The Touch Layout page", "description": "Editing on-screen keyboards (rows, keys, long press, flicks) on the editor's Touch Layout page." },
     { "repo": "yakbd-gui", "path": "docs/building.md", "out": "editor/building.md", "title": "Building the editor", "description": "Building the YAKBD Editor from source." },
     { "repo": "yakbd-gui", "path": "VERIFIED.md", "out": "editor/verified.md", "title": "What is verified", "description": "What has been tested in the YAKBD Editor, on which systems." },
