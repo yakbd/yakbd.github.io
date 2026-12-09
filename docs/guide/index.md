@@ -21,7 +21,7 @@ the CLI alone for the command line, scripts and CI. Both come from their latest 
 
 | your computer | Editor | CLI | then |
 |---|---|---|---|
-| Windows x64, ARM64 | [`yakbd-gui-setup.exe`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-setup.exe) | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | Run it. It installs into `Program Files\YAKBD` and can put `yakbd` on the PATH. Unattended: `/quiet /norestart` from an elevated prompt. |
+| Windows x64, ARM64 | [`yakbd-gui-setup.exe`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-setup.exe) | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | Run it. It installs into `Program Files\YAKBD`; the CLI setup puts `yakbd` on the PATH, the editor's does not ([Running yakbd on Windows](./windows#running-yakbd-on-windows)). Unattended: `/quiet /norestart` from an elevated prompt. |
 | Windows x86 (32-bit) | — | [`yakbd-cli-setup.exe`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-cli-setup.exe) | As above; the editor needs 64-bit Windows. |
 | macOS 14.4 or later (Intel and Apple silicon) | [`yakbd-gui.dmg`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui.dmg) | [`yakbd-macos.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-macos.tar.gz) | Editor: drag **YAKBD Editor** to Applications; it is not code-signed, so open it once, then click **Open Anyway** in **System Settings › Privacy & Security**. CLI: unpack and put `yakbd` on your PATH. |
 | Linux x86-64 | [`yakbd-gui-x86_64.AppImage`](https://github.com/yakbd/yakbd-gui/releases/latest/download/yakbd-gui-x86_64.AppImage) (glibc 2.35 or later) | [`yakbd-linux-amd64.tar.gz`](https://github.com/yakbd/yakbd-cli/releases/latest/download/yakbd-linux-amd64.tar.gz) | Editor: make it executable and run it; it needs FUSE 2, or run it with `--appimage-extract-and-run`. CLI: unpack and put `yakbd` on your PATH. |
@@ -71,7 +71,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-YAKBD is at version 0.4: commands, options and the format may still change before 1.0.
+YAKBD is at yakbd 0.9 and format 0.6: commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR

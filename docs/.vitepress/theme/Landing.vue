@@ -52,7 +52,7 @@ const docs = [
           <a class="btn primary" :href="withBase('/guide/')">Install</a>
           <a class="btn" :href="withBase('/guide/quick-start')">Quick start</a>
         </div>
-        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.5</p>
+        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.6</p>
       </div>
 
       <figure class="keyfig" aria-labelledby="keyfig-caption">

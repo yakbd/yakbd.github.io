@@ -23,6 +23,19 @@ yakbd pin my-layout.kbl.json pinned.kbl.json   # every Windows default written i
 What the file does not state (the DLL name, Windows key codes, Caps Lock per key and more) follows the default
 rules in [Windows builds](/spec/windows), and the report lists each one.
 
+### Running yakbd on Windows
+
+Both setups put `yakbd.exe` in `C:\Program Files\YAKBD\CLI`. `yakbd-cli-setup.exe` also puts that folder on the
+PATH; `yakbd-gui-setup.exe` does not, and a CLI setup run afterwards keeps that choice unless it is run with
+`ADDTOPATH=1` ([Installer command line](/cli/installer-cli)). A new terminal then finds `yakbd`. Without the PATH
+entry, give the full path; in PowerShell a quoted path needs `&` in front:
+
+```powershell
+& "C:\Program Files\YAKBD\CLI\yakbd.exe" validate -target windows my-layout.kbl.json
+```
+
+In Command Prompt the quoted path alone works: `"C:\Program Files\YAKBD\CLI\yakbd.exe" validate ...`.
+
 ## Choosing the language id (langId)
 
 Windows files every keyboard layout under a language: Settings and the input switcher show it there. The file names
@@ -38,6 +51,11 @@ example `0438` for Faroese or `0406` for Danish.
   (`yakbd compile -target windows`) needs `langId`, and fails with `windows.langIdMissing` without it. Leaving
   it out is a supported choice: `validate -target windows` and `installer` say so in the warning
   `installer.supplies`, which needs no fix.
+- **A layout read from a DLL** (`yakbd convert kbdus.dll ...` on the PC where it is installed) gets the LANGID Windows
+  registers it under. When Windows registers the DLL under several languages (`kbdus.dll` under seven), nothing is
+  taken and the warning lists them; set the one you mean in the file, or convert with `-langid XXXX`, or with
+  `-langid auto`, which takes the lowest one whose name is a plain layout name ("US", `0409`)
+  ([Recovering a layout](/guide/recover-a-layout)).
 - A language Windows has no LANGID for is `0C00`, together with `registration.localeName`
   ([reference](/spec/reference/targets-windows#targetswindowsregistrationlangid)).
 
@@ -83,7 +101,7 @@ under, such as `ENG` for English or `FAO` for Faroese. The second line that Wind
 layout, by its name, its language or anything else in the file.
 
 The one way to change what the indicator shows is an icon of the layout's own, `targets.windows.indicatorIcon`
-(format 0.5): a small square that replaces the abbreviation, shown after signing out and in. How to make one and its
+(format 0.5 and later): a small square that replaces the abbreviation, shown after signing out and in. How to make one and its
 limits: [indicator icon](/spec/windows#22-indicator-icon-05), [installing it](/spec/windows-install#72-indicator-icon-indicatoricon-05),
 and in the editor, [Taskbar icon](/editor/targets#taskbar-icon-windows). What was measured:
 [Windows builds §2.3](/spec/windows#23-the-name-and-the-indicator-text-informative).

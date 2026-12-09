@@ -10,6 +10,28 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.6, yakbd 0.9.0, YAKBD Editor 0.9.2 (2026-12-09): .klc from a DLL import, -langid auto
+
+The editor bundles yakbd 0.9.0. A 0.4 or 0.5 file stays valid as it is; only an `onLoss` that names the new kind
+needs 0.6.
+
+- **Format 0.6** adds one loss kind, `klc.importPinsDropped` (warning): a `.klc` export of a layout imported from a
+  DLL is written instead of refused. A `.klc` file holds neither `useTableA: false` nor the pinned order of the
+  tables, so MSKLC adds its default keys and orders the tables itself; the keys of the source type as before.
+  [Loss kinds](/spec/format#173-loss-kinds), [Compatibility](/spec/compatibility)
+- **yakbd 0.9.0** reads, writes and validates 0.6 beside 0.5 and 0.4, and reports `klc.importPinsDropped` for files
+  of every version. `convert` takes `-accept KINDS`. `convert -langid auto`: for a DLL that Windows registers
+  under several languages (`kbdus.dll` under seven), the lowest registration with a plain layout name (`0409` "US");
+  without it the warning lists them, and the report file holds them in `detail.registry.candidates`.
+  `installer.dllNameTaken` suggests a name from the layout's `-t-k0-` name or from the imported DLL's name
+  (`kbdus1`) instead of the old language id. [Recovering a layout](/guide/recover-a-layout),
+  [Commands](/cli/#convert)
+- **Docs**: the recipes summarise the Windows build rules (a shorter reading list); tests state `locks` per
+  keystroke; what leaving out the Ctrl+Alt twins means; `langId` comes from the language the person names; how to
+  run `yakbd.exe` on Windows when it is not on the PATH. [Recipes](/spec/recipes),
+  [Running yakbd on Windows](/guide/windows#running-yakbd-on-windows)
+- **YAKBD Editor 0.9.2** bundles yakbd 0.9.0 and opens, edits and saves 0.6 files.
+
 ## yakbd 0.8.1, YAKBD Editor 0.9.1, format 0.5.1 (2026-12-08): upgrading a layout in use without a restart
 
 The editor bundles yakbd 0.8.1. The format is unchanged (0.5.1 is text only; the schema is byte for byte 0.5.0's).

@@ -122,15 +122,14 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   // their size in tokens (bytes / 4, a rough estimate).
   const mdFile = (link) => mdUrl(link).slice(site.length + 1);
   const startHere = [
-    ["Recipes for models", "/spec/recipes", "what to read, ask and check; layer matching and Caps Lock fallback in brief"],
-    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file; older yakbd versions", "the file says `\"kbl\": \"0.4\"`"],
-    ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright"],
+    ["Recipes for models", "/spec/recipes", "what to read, ask and check; layer matching, Caps Lock fallback and the Windows build rules in brief"],
+    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file; older yakbd versions", "the file says `\"kbl\": \"0.4\"`, `\"0.5\"` or `\"0.6\"`"],
+    ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright", "steps 6 and 8 of the recipe answer what you change"],
     ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
     ["deadKeys", "/spec/reference/dead-keys", "dead keys", "you add or change no dead key"],
     ["positions and forms", "/spec/reference/positions-forms", "the physical keys", "you add no physical key"],
-    ["Windows builds", "/spec/windows", "§4, §6, §7 and §8: states and columns, what one key and one dead key can type, tables and pins on Windows", "the layout is not built for Windows"],
     ["Windows guide", "/guide/windows", "building, choosing `langId`, the name Windows shows and the taskbar indicator", "the file keeps its `langId` or none is wanted, and its name and icon stay"],
-    ["Known values", "/spec/reference/known-values", "the Windows LANGIDs, to choose `langId`, and the layout DLL names Windows ships, to choose a new `dllName`", "the file keeps its `langId` and `dllName`, or the layout is not built for Windows"],
+    ["Known values", "/spec/reference/known-values", "the Windows LANGIDs and the layout DLL names Windows ships; search it for the language or the name, do not read it whole", "the file keeps its `langId` and `dllName`, or the layout is not built for Windows"],
   ];
   const startLines = [];
   let startTotal = 0;
@@ -147,7 +146,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   const out = [
     "# YAKBD",
     "",
-    "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.4); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, and the YAKBD Editor edits it on the desktop.",
+    "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.6); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, and the YAKBD Editor edits it on the desktop.",
     "",
     "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`); the links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`; `yakbd validate -target <target> <file>` also checks that it builds for that target.",
     "",
@@ -162,7 +161,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     `- [Complete format documentation](${site}/spec/llms-full.txt): recipes, specification, every member with all examples, every target's build rules, in one file (≈${await tokens(dist, "spec/llms-full.txt")}k tokens; for agents that can search a file)`,
     `- [Short format documentation](${site}/spec/llms-small.txt): recipes, specification, every member with one example, Windows encoding limits (≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
     `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same as one JSON document, every field with its schema pointer (${await size(dist, "spec/kbl-docs.json")}); its schema: [kbl-docs.schema.json](${site}/spec/kbl-docs.schema.json)`,
-    `- [JSON Schema 0.4](${site}/kbl-spec/schema/0.4/kbl.schema.json): checks the structure of a file; also its \`$id\``,
+    `- [JSON Schema 0.6](${site}/kbl-spec/schema/0.6/kbl.schema.json): checks the structure of a 0.6 file; also its \`$id\` (0.5 and 0.4 at the same address with their version)`,
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),
     await entry("Reference", "/spec/reference/"),
