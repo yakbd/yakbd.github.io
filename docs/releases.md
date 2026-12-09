@@ -90,7 +90,7 @@ Shift+AltGr types on `NumpadMultiply` is not measured yet.
 - **AltGr on the number pad**: what AltGr and Shift+AltGr type on the operator keys and the Num Lock keys, and what
   the `multiVk` flag does. [Windows builds](/spec/windows)
 - **AltGr twins**: the recipes and the `hardware` example say when an AltGr layer also lists `["ctrl", "alt"]`;
-  the reference pages show each example of a field once. [Recipes for models](/spec/recipes)
+  the reference pages show each example of a field once. [Editing recipes](/spec/recipes)
 
 ## yakbd 0.7.2, YAKBD Editor 0.7.2, format 0.4.8 (2026-12-03): clearer langId warning, output folders, ISO CLDR export
 
@@ -107,8 +107,8 @@ The schema is unchanged (0.4.8 is text only); the editor bundles yakbd 0.7.2.
   [CLDR keyboards](/cli/cldr)
 - **Format text 0.4.8**: when `windows.altGrConflict` fires, exactly, and Ctrl+Alt twins in the AltGr layer are the
   intended pattern; a form is optional and changes no Windows, macOS or Linux build; the recipes find keys by what
-  the base layer types; notes on yakbd before 0.7 sit in one Compatibility section. [Recipes for models](/spec/recipes)
-- **For language models**: `/llms.txt` lists each page once and is about a fifth shorter. [AI tools](/spec/ai-tools)
+  the base layer types; notes on yakbd before 0.7 sit in one Compatibility section. [Editing recipes](/spec/recipes)
+- **Plain files**: `/llms.txt` lists each page once and is about a fifth shorter. [The documentation as plain files](/spec/ai-tools)
 
 ## yakbd 0.7.1, YAKBD Editor 0.7.1, format 0.4.7 (2026-12-03): a free DLL name before the installer
 
@@ -136,8 +136,8 @@ The schema is unchanged (0.4.6 changes how pinned Windows choices take new layer
   Losses and All (`import` in the new From column) until you save. Problems lists errors and warnings, wraps long
   messages and keeps the height you drag it to. **Show all keys** sits beside the layer tabs; positions known only
   by scan code that type nothing appear only with it; number-pad keys read "Num 7". [YAKBD Editor](/editor/)
-- **For language models**: `/llms.txt` says which Start-here pages a small edit can skip, and the recipes summarise
-  layer matching and the Caps Lock fallback. [Recipes for models](/spec/recipes)
+- **Plain files**: `/llms.txt` says which Start-here pages a small edit can skip, and the recipes summarise
+  layer matching and the Caps Lock fallback. [Editing recipes](/spec/recipes)
 
 ## yakbd 0.6.2, YAKBD Editor 0.6.2 (2026-12-01): one-click repair of old key names
 
@@ -235,8 +235,8 @@ keeps its meaning.
 - **Linux ARM64 editor.** `yakbd-gui-aarch64.AppImage` (glibc 2.38 or later). [Install](/guide/)
 - **Editor look.** The navigation pane follows a switch between light and dark, the layer tabs are compact and
   the "Layer" label before them is gone.
-- **Recipes for language models**: the pages to read first and how to edit an existing layout.
-  [Recipes](/spec/recipes)
+- **Editing recipes**: the pages to read first and how to edit an existing layout.
+  [Editing recipes](/spec/recipes)
 
 ## 0.4.0 (2026-11-30): a fresh start, update checks, the format reference
 
@@ -252,5 +252,5 @@ gets its own version numbers: a fix of yakbd can be 0.4.1 without a new editor o
   [Update checks](/guide/updates)
 - **The format reference.** Every member of a `.kbl.json` file has its own entry with its type, default, allowed
   values and examples, each checked against the schema. [Reference](/spec/reference/)
-- **Docs for AI tools.** [`/llms.txt`](/llms.txt), the whole format documentation as one Markdown file or one JSON
-  file, and a Markdown copy of every page. [Using the docs with AI tools](/spec/ai-tools)
+- **The documentation as plain files.** [`/llms.txt`](/llms.txt), the whole format documentation as one Markdown
+  file or one JSON file, and a Markdown copy of every page. [The documentation as plain files](/spec/ai-tools)

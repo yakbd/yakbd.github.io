@@ -112,8 +112,8 @@ the editor itself uses no network. When there is a newer release, a bar above th
 - **Help › Check for Updates…** checks at once and shows the answer in the same bar: a newer version, "up to date",
   or why the check failed (for example no network).
 - **Preferences › Updates › Check for updates automatically** (on by default) turns the daily check off.
-  Administrators and packagers can set its default for everyone: [Update checks](/guide/updates) has the address
-  that is asked, what is sent, and the system-wide setting for each platform.
+  Its default for every user of the computer is a system-wide setting: [Update checks](/guide/updates) has the
+  address that is asked, what is sent, and the system-wide setting for each platform.
 
 Development and rehearsal builds do not check by themselves.
 

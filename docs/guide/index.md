@@ -15,8 +15,8 @@ one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. Yo
 
 ## Download
 
-The editor includes the CLI (`yakbd`), so you need only one of the two: the editor to edit and build layouts on the desktop,
-the CLI alone for the command line, scripts and CI. Both come from their latest release
+The editor includes the CLI (`yakbd`), so you need only one of the two: the editor edits and builds layouts on the desktop;
+the CLI alone runs the same commands in a terminal. Both come from their latest release
 ([editor](https://github.com/yakbd/yakbd-gui/releases/latest), [CLI](https://github.com/yakbd/yakbd-cli/releases/latest)).
 
 | your computer | Editor | CLI | then |

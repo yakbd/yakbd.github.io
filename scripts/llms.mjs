@@ -118,11 +118,11 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   // Each page is listed once: the Start-here pages and the Format section's pages are not repeated below.
   const seen = new Set(["/spec/", "/spec/format", "/spec/reference/", "/spec/ai-tools"]);
 
-  // The pages a model reads before it edits a layout (the list of /spec/recipes, with its "skip when" notes), with
+  // The pages to read before editing a layout (the list of /spec/recipes, with its "skip when" notes), with
   // their size in tokens (bytes / 4, a rough estimate).
   const mdFile = (link) => mdUrl(link).slice(site.length + 1);
   const startHere = [
-    ["Recipes for models", "/spec/recipes", "what to read, ask and check; layer matching, Caps Lock fallback and the Windows build rules in brief"],
+    ["Editing recipes", "/spec/recipes", "what to read, ask and check; layer matching, Caps Lock fallback and the Windows build rules in brief"],
     ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file; older yakbd versions", "the file says `\"kbl\": \"0.4\"`, `\"0.5\"` or `\"0.6\"`"],
     ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright", "steps 6 and 8 of the recipe answer what you change"],
     ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
@@ -158,14 +158,14 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     "",
     "## Format (.kbl.json)",
     "",
-    `- [Complete format documentation](${site}/spec/llms-full.txt): recipes, specification, every member with all examples, every target's build rules, in one file (≈${await tokens(dist, "spec/llms-full.txt")}k tokens; for agents that can search a file)`,
+    `- [Complete format documentation](${site}/spec/llms-full.txt): recipes, specification, every member with all examples, every target's build rules, in one file (≈${await tokens(dist, "spec/llms-full.txt")}k tokens)`,
     `- [Short format documentation](${site}/spec/llms-small.txt): recipes, specification, every member with one example, Windows encoding limits (≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
     `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same as one JSON document, every field with its schema pointer (${await size(dist, "spec/kbl-docs.json")}); its schema: [kbl-docs.schema.json](${site}/spec/kbl-docs.schema.json)`,
     `- [JSON Schema 0.6](${site}/kbl-spec/schema/0.6/kbl.schema.json): checks the structure of a 0.6 file; also its \`$id\` (0.5 and 0.4 at the same address with their version)`,
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),
     await entry("Reference", "/spec/reference/"),
-    await entry("Using the docs with AI tools", "/spec/ai-tools"),
+    await entry("The documentation as plain files", "/spec/ai-tools"),
   ];
   const optional = [];
   for (const { text: navText, link: navLink } of nav) {

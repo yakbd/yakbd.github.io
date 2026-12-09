@@ -24,7 +24,7 @@ file name, how Caps Lock behaves on each key.
 A `.kbl.json` file describes one concrete layout. Its main part is platform-neutral and holds everything a CLDR
 Keyboard 3.0 file holds: the format is a superset of it. Next to it, one section per platform (`targets.windows`,
 `targets.macos`, `targets.xkb`, `targets.android`, `targets.ios` and the others) holds the choices only that platform's build needs. Where a section is silent, a
-small set of documented default rules decides, so a program needs only the file and the specification.
+small set of documented default rules decides, so the file and the specification determine every build.
 
 - **Losses are reported.** When a format or platform cannot hold part of a layout, the tool lists exactly what was
   dropped or changed, by kind of loss. The file says per kind whether that is an error, a warning or fine (`onLoss`).
@@ -95,19 +95,14 @@ value of `$schema` in a file of that version:
 - `https://yakbd.github.io/kbl-spec/schema/latest/kbl.schema.json` serves the newest version and moves with each
   new minor version, so name the versioned address in a file's `$schema`.
 
-The schema is also attached, with a `SHA256SUMS` file and the [files for AI tools](./ai-tools), to the
+The schema is also attached, with a `SHA256SUMS` file and the [documentation as plain files](./ai-tools), to the
 specification's [release](https://github.com/yakbd/kbl-spec/releases/latest). To self-host it, serve the
 file unchanged: its `$id` stays the canonical address.
 
-Any draft 2020-12 validator works, for example:
-
-```sh
-npx ajv-cli@5.0.0 validate --spec=draft2020 -s kbl.schema.json -d my-layout.kbl.json
-```
-
-The schema checks the structure. Rules that relate parts of a file to each other (a key that names a dead key needs
-that dead key in the same file) are in [Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema),
-and `yakbd validate` checks them all.
+`yakbd validate my-layout.kbl.json` checks the schema and every rule beyond it
+([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)). The schema checks the
+structure; those rules relate parts of a file to each other (a key that names a dead key needs that dead key in the
+same file).
 
 ## Versions
 
@@ -146,4 +141,4 @@ changelog: [Status and changelog](./status).
 | Coverage: [CLDR](./coverage/cldr-keyboard3), [Windows](./coverage/windows), [macOS](./coverage/macos), [XKB](./coverage/xkb), [Android .kcm](./coverage/kcm), [ChromeOS](./coverage/chromeos), [Keyman .kmn](./coverage/kmn), [Keyman touch layouts](./coverage/keymantouch), [kbdgen](./coverage/kbdgen) | every part of each format and where it goes in `.kbl.json` |
 | [Design decisions](./decisions) | the decisions behind the format, numbered, each with its reason |
 | [Compatibility](./compatibility) | what 0.x promises |
-| [Using the docs with AI tools](./ai-tools) | the whole format documentation as one Markdown file or one JSON file, for language models |
+| [The documentation as plain files](./ai-tools) | the whole format documentation as one Markdown file or one JSON file |

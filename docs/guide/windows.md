@@ -68,7 +68,7 @@ its product code. Write it as a real language tag such as `fo-t-k0-extended`, no
 Run the installer on the PC that types with the layout. It installs the right DLL for the PC, registers the layout,
 adds it to the input list of the user who runs it, upgrades an older version in place (also while the layout is in
 use, without a restart; changed keys type after you sign out and in), and is listed under **Settings › Apps ›
-Installed apps**. It takes `msiexec`'s switches and exit codes, so deployment tools can run it unattended:
+Installed apps**. It takes `msiexec`'s switches and exit codes (`/quiet`, `/norestart`, …):
 [Installer command line](/cli/installer-cli). What it changes on the PC: [Windows installers](/cli/installer).
 
 Switch to the layout with Windows key + Space or the input indicator on the taskbar. If it is not offered there, or is

@@ -30,7 +30,7 @@ const docs = [
   { href: "/guide/migrating-from-msklc", title: "Moving from MSKLC", text: "From a .klc file to an installed layout, without ever losing a working one." },
   { href: "/editor/", title: "YAKBD Editor", text: "Edit a layout key by key, check it and build it, on any desktop." },
   { href: "/spec/", title: "The .kbl.json format", text: "What a layout file holds, with an example, and how to validate one." },
-  { href: "/cli/", title: "CLI reference", text: "Every command, the targets, and the report file for programs." },
+  { href: "/cli/", title: "CLI reference", text: "Every command, the targets, and the JSON report file." },
 ];
 </script>
 
@@ -89,7 +89,7 @@ const docs = [
       <h2 id="flow-title">One file in the middle</h2>
       <p class="section-lead">
         yakbd reads the layouts you already have into one <code>.kbl.json</code> file, and builds a native layout
-        for each target from that file. You can edit the file, keep it in version control, and convert it back.
+        for each target from that file. The file can be edited and converted back.
       </p>
       <ol class="flow-grid">
         <li class="col">
@@ -163,7 +163,7 @@ const docs = [
           <div>
             <dt>One installer for every Windows PC.</dt>
             <dd>It upgrades in place, is listed under "Installed apps", and takes <code>msiexec</code>'s switches
-            and exit codes, so deployment tools can run it.</dd>
+            and exit codes.</dd>
           </div>
           <div>
             <dt>Every loss is reported.</dt>
