@@ -47,10 +47,11 @@ example `0438` for Faroese or `0406` for Danish.
   (`fo-FO`). It is usually the language of `metadata.id`, but only you know who the layout is for: a layout made
   from a Danish one can be meant for Faroese.
 - **Or leave it out.** An installer (`yakbd installer`) then installs the layout for the keyboard language you have
-  switched to when you start it, and says which one. Run it with `LANGID=0438` to choose another. `installer` says so in
-  the warning `installer.supplies`. A bare DLL (`yakbd compile -target windows`) needs `langId`: without it
-  `compile` and `validate -target windows` report the error `windows.langIdMissing`.
-  `"windows.langIdMissing": "warning"` in `targets.windows.onLoss.kinds` turns that into a warning.
+  switched to when you start it, and says which one. Run it with `LANGID=0438` to choose another. Only a bare DLL
+  (`yakbd compile -target windows`) needs `langId`, and fails with `windows.langIdMissing` without it. Leaving
+  it out is a supported choice: `installer` says so in the warning `installer.supplies`, and `validate -target windows`
+  in the warning `windows.langIdMissing`; neither needs a fix. `"windows.langIdMissing": "error"` in
+  `targets.windows.onLoss.kinds` makes `validate` fail without `langId`, as `compile` does.
 - **A layout read from a DLL** (`yakbd convert kbdus.dll ...` on the PC where it is installed) gets the LANGID Windows
   registers it under. When Windows registers the DLL under several languages (`kbdus.dll` under seven), nothing is
   taken and the warning lists them; set the one you mean in the file, or convert with `-langid XXXX`, or with

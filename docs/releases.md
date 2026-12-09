@@ -10,6 +10,16 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.7.1, yakbd 0.10.1, YAKBD Editor 0.10.1 (2026-12-09): the Windows language is a warning
+
+The editor bundles yakbd 0.10.1. The 0.7 schema is unchanged; files stay as they are.
+
+- **`windows.langIdMissing` is a warning by default.** `validate -target windows` and the editor's checks pass a
+  file without `targets.windows.registration.langId` with that warning: a bare DLL needs `langId`, and an installer
+  takes the language when it is installed. `compile -target windows` still fails without `langId` and names it.
+  `"windows.langIdMissing": "error"` in `targets.windows.onLoss.kinds` makes `validate` fail as `compile` does.
+  [Windows](/guide/windows)
+
 ## Format 0.7, yakbd 0.10.0, YAKBD Editor 0.10.0 (2026-12-09): every refusal has a way through the file
 
 The editor bundles yakbd 0.10.0. A 0.4, 0.5 or 0.6 file stays valid as it is; only an `onLoss` that names a new
@@ -32,9 +42,9 @@ kind, or a value past a new maximum, needs 0.7.
   (a long-press default not in its list, a multi-tap of the key itself, a binding on a modifier key, a touch layer
   set without its base layer, row heights that do not match the rows) are fatal, and the message names the fix.
   [Compatibility](/spec/compatibility)
-- **yakbd 0.10.0** reads, writes and validates 0.7 beside 0.6, 0.5 and 0.4. `validate -target windows` now checks as
-  `compile` does: without `targets.windows.registration.langId` it reports the error `windows.langIdMissing`
-  (`installer` still builds without it). [Windows](/guide/windows)
+- **yakbd 0.10.0** reads, writes and validates 0.7 beside 0.6, 0.5 and 0.4. `validate -target windows` checked as
+  `compile` does: without `targets.windows.registration.langId` it reported the error `windows.langIdMissing`
+  (a warning from 0.10.1). [Windows](/guide/windows)
 - **YAKBD Editor 0.10.0** bundles yakbd 0.10.0 and opens, edits and saves 0.7 files; a failed build names the tool's
   reason in the status bar.
 
