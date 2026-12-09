@@ -71,7 +71,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-YAKBD is at yakbd 0.9 and format 0.6: commands, options and the format may still change before 1.0.
+YAKBD is at yakbd 0.10 and format 0.7: commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR

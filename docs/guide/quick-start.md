@@ -71,6 +71,11 @@ yakbd compile -target keyman -o out my-layout.kbl.json   # the .kmp, when Keyman
 
 :::
 
+For Windows, without `targets.windows.registration.langId` (a file not read from a `.klc` file or a DLL),
+`validate -target windows` reports the error `windows.langIdMissing`, as `compile` does; `installer` builds and
+installs for the keyboard language active when it runs. Set `langId` ([Windows](/guide/windows)) or
+`"windows.langIdMissing": "warning"` in `targets.windows.onLoss.kinds`.
+
 Any computer builds for any platform. Android and iOS keyboards are not apps: each target writes the keyboard's
 sources and resources with a README naming what to paste into your own app (an iOS one is built on a Mac with
 Xcode); a Keyman package needs Keyman's compiler `kmc`. Choices the file does not make follow simple

@@ -10,6 +10,34 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.7, yakbd 0.10.0, YAKBD Editor 0.10.0 (2026-12-09): every refusal has a way through the file
+
+The editor bundles yakbd 0.10.0. A 0.4, 0.5 or 0.6 file stays valid as it is; only an `onLoss` that names a new
+kind, or a value past a new maximum, needs 0.7.
+
+- **Every refusal has a way through the file.** An error of a non-fatal kind now builds once the file's `onLoss`
+  (or `targets.<target>.onLoss`) sets that kind to `"warning"` or `"accept"`; the message ends with
+  "in the file: …" and the report entry carries it in `detail.inFile`. `-accept` works as before, on top of the
+  file. Accepted, a build writes a stated output: standard keys only on macOS, a name-only XKB section, an Android
+  overlay `.kcm` with no keys, a ChromeOS extension without key handlers, Keyman route kmn, a touch layout derived
+  from the hardware layers; a Windows dead character that cannot be one unit types its spacing text, columns past
+  the fifteenth are left out, a duplicate key code leaves the position out. A failure always has an error entry in
+  the report. [Loss kinds](/spec/format#173-loss-kinds), [The report file](/cli/report-file)
+- **Imports always write the file**, with every loss in the report as a warning: `.klc` lines MSKLC only warns about,
+  DLL modifiers that are dropped, a second CLDR hardware layer set, CLDR ids over 64 characters, kbdgen entries
+  outside yakbd's YAML subset. [Moving from MSKLC](/guide/migrating-from-msklc), [CLDR keyboards](/cli/cldr)
+- **Format 0.7** adds the loss kinds `windows.keyNameShared`, `windows.stringKeyDuplicate`, `androidime.nameInvalid`,
+  `cldr.controlKeyLeftOut`, `cldr.layerSetDropped`, `cldr.idShortened`, `cldr.valueDropped`, `kbdgen.entrySkipped`,
+  the default rule `keymanDefault.touchFromHardware` and maxima for six integers. Self-contradictions in a file
+  (a long-press default not in its list, a multi-tap of the key itself, a binding on a modifier key, a touch layer
+  set without its base layer, row heights that do not match the rows) are fatal, and the message names the fix.
+  [Compatibility](/spec/compatibility)
+- **yakbd 0.10.0** reads, writes and validates 0.7 beside 0.6, 0.5 and 0.4. `validate -target windows` now checks as
+  `compile` does: without `targets.windows.registration.langId` it reports the error `windows.langIdMissing`
+  (`installer` still builds without it). [Windows](/guide/windows)
+- **YAKBD Editor 0.10.0** bundles yakbd 0.10.0 and opens, edits and saves 0.7 files; a failed build names the tool's
+  reason in the status bar.
+
 ## Format 0.6, yakbd 0.9.0, YAKBD Editor 0.9.2 (2026-12-09): .klc from a DLL import, -langid auto
 
 The editor bundles yakbd 0.9.0. A 0.4 or 0.5 file stays valid as it is; only an `onLoss` that names the new kind

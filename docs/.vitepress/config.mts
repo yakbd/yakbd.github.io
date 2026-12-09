@@ -161,7 +161,7 @@ const sidebar: DefaultTheme.Sidebar = {
     {
       text: "On GitHub",
       items: [
-        { text: "JSON Schema 0.6", link: "https://yakbd.github.io/kbl-spec/schema/0.6/kbl.schema.json" },
+        { text: "JSON Schema 0.7", link: "https://yakbd.github.io/kbl-spec/schema/0.7/kbl.schema.json" },
         { text: "JSON Schema 0.5", link: "https://yakbd.github.io/kbl-spec/schema/0.5/kbl.schema.json" },
         { text: "JSON Schema 0.4", link: "https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json" },
         { text: "Examples", link: "https://github.com/yakbd/kbl-spec/tree/main/examples" },
