@@ -4,7 +4,7 @@
     "yakbd-cli": "8b51f88d9bf2f7c972b9271f55bebafb8e1db5b2",
     "kbl-spec": "2a3eaec981e0dc0c38c68468d5f5cd99f4fc7293",
     ".github": "b901684509cc82e14018dfb6f794f2962045fee1",
-    "yakbd-gui": "f69051f26cdddbe18e4353c3afae7ea0f1aa66f9"
+    "yakbd-gui": "9f154ddc3cbc08c682a58d48f0a3e3a13980d317"
   },
   "renamed": { "kbl-gui": "yakbd-gui" },
   "pages": [
