@@ -53,8 +53,8 @@ added one by one, each with its own page of settings. Checking, converting and b
   points only by typing U+.
 - **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
-- **QMK, Kanata**: `targets.qmk`, `targets.kanata` and the host table `hostLayout`. **Fill from info.json…**
-  takes the board's keys from a QMK `info.json`, **Fill from a layout file…** the host table from the computer's
+- **QMK**, **Kanata** and **Host Layout** pages: QMK and Kanata when the file adds them, Host Layout (the table
+  `hostLayout`) when the file has it or adds QMK, VIA, Vial or Kanata. **Fill from info.json…** on the QMK page takes the board's keys from a QMK `info.json`, **Fill from a layout file…** the host table from the computer's
   layout file (`.klc`, DLL, `.keylayout`, XKB), each as one undo step. **File › Export** writes VIA, Vial, `.dof` and
   akl.gg files, each one the file adds. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-kanata-and-the-host-layout)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
@@ -62,7 +62,7 @@ added one by one, each with its own page of settings. Checking, converting and b
   Schema. A field you leave empty is decided by that target's default rule, and Problems lists each such choice. On Windows the
   layout's name in the input switcher and Settings is `metadata.name` (or a pinned `strings.layoutName`), not
   `registration.layoutText`, which is only a fallback ([The layout's name](/guide/windows#the-layouts-name)).
-- **Taskbar icon** (Windows Target page): choose or drop a `.png` or `.ico`, and the layout gets its own icon in the
+- **Taskbar icon** (Windows page): choose or drop a `.png` or `.ico`, and the layout gets its own icon in the
   taskbar's input indicator and the Windows key + Space list instead of the language abbreviation. yakbd turns a
   PNG into an `.ico` with every size Windows uses; its warnings (not square, too small, sizes missing) show in the
   section and in Problems. A preview shows the icon at 100–200 % on a light and a dark taskbar. Placement: in the
