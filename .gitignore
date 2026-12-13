@@ -66,6 +66,7 @@ docs/spec/reference/targets-chromeos.md
 docs/spec/reference/targets-keyman.md
 docs/spec/reference/targets-qmk.md
 docs/spec/reference/targets-kanata.md
+docs/spec/reference/targets-kbdgen.md
 docs/spec/reference/targets-dof.md
 docs/spec/reference/targets-akl.md
 docs/spec/windows.md

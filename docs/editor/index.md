@@ -22,14 +22,14 @@ added one by one, each with its own page of settings. Checking, converting and b
 - **New** starts a file that holds the layout only: no target is added, so the left menu shows only the layout's
   own pages.
 - **Open** opens `.kbl.json` files only.
-- **Import…** reads every other format yakbd converts: MSKLC `.klc` files, CLDR keyboard XML, Windows layout DLLs,
+- **File › Import** (one entry per format) reads every other format yakbd converts: MSKLC `.klc` files, CLDR keyboard XML, Windows layout DLLs,
   macOS `.keylayout` files, XKB symbols files, Android `.kcm` files, Keyman sources, touch layouts and packages,
   kbdgen bundles, QMK `keymap.json` files (the editor asks for the board's `info.json` and the host layout), `.dof`
   and akl.gg `.jsonc` files. The result is a new, unsaved layout that adds the target of its source format and no
   other, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
   (marked `import` in the From column) until you save.
-- **Add build target…** lists the targets the file does not add yet, each with what it needs from you, and adds the
-  one you pick with its default rules; its page opens, and Problems shows what that target loses. **Remove target**
+- **Layout › Add Build Target…** (also under the left menu) lists the targets the file does not add yet, each with what it needs from you, and adds the
+  one you pick with its default rules; its page opens, and Problems shows what that target loses. **Layout › Remove Target…**
   takes a target out of the file. A target whose fields you clear stays added. Build, Pin and Export list only the
   added targets.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
@@ -56,7 +56,7 @@ added one by one, each with its own page of settings. Checking, converting and b
 - **QMK, Kanata**: `targets.qmk`, `targets.kanata` and the host table `hostLayout`. **Fill from info.json…**
   takes the board's keys from a QMK `info.json`, **Fill from a layout file…** the host table from the computer's
   layout file (`.klc`, DLL, `.keylayout`, XKB), each as one undo step. **File › Export** writes VIA, Vial, `.dof` and
-  akl.gg files, each one the file adds. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-and-kanata)
+  akl.gg files, each one the file adds. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-kanata-and-the-host-layout)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and the settings of each added target, made from the format's JSON
   Schema. A field you leave empty is decided by that target's default rule, and Problems lists each such choice. On Windows the

@@ -11,7 +11,7 @@ One short entry per release, newest first. Downloads are always on the latest re
 The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
 are withdrawn: their files, tools and promises do not carry over to 0.12.
 
-## Format 0.12, yakbd 0.12.0, YAKBD Editor 0.12.0: a file builds only the targets it adds
+## Format 0.12, yakbd 0.12.0, YAKBD Editor 0.12.0 (2026-12-13): a file builds only the targets it adds
 
 A reset of the format, the tool and the editor. Format 0.12 replaces 0.4 to 0.8, which are withdrawn with their
 schemas, tags and releases, and so are the releases of yakbd and the editor before 0.12.0. yakbd and the editor
@@ -29,8 +29,8 @@ read 0.12 files only; a file of an earlier version is refused, and is brought to
 - **Imports add their own target only.** A `.klc` file adds `targets.windows` and `targets.klc`, a DLL
   `targets.windows`, a `.keylayout` file `targets.macos`, a Keyman source `targets.keyman`, and so on.
 - **Editor.** **File › New** holds the layout only, with no target; **File › Open** opens `.kbl.json` files only and
-  **File › Import…** reads every other format. **Add build target…** adds a target and opens its page; **Remove
-  target** takes it out. Build, Pin and Export list the added targets only. [YAKBD Editor](/editor/)
+  **File › Import** reads every other format. **Layout › Add Build Target…** adds a target and opens its page; **Remove
+  Target…** takes it out. Build, Pin and Export list the added targets only. [YAKBD Editor](/editor/)
 
 ## Format 0.8, yakbd 0.11.0, YAKBD Editor 0.11.0 (2026-12-13): QMK, VIA, Vial, Kanata, .dof and akl.gg
 
@@ -55,7 +55,7 @@ new kind needs 0.8.
   `.dof` and akl.gg `.jsonc` files; the key panel shows a position's finger. After opening a Windows layout DLL
   that the computer lists under several languages, the Problems note offers **Fix: Pick the Language from the
   Layout** (`yakbd convert -langid auto`). The last layer tab no longer leaves a gap before the scroll arrows.
-  [Targets in the editor](/editor/targets#qmk-and-kanata)
+  [Targets in the editor](/editor/targets#qmk-kanata-and-the-host-layout)
 
 ## Format 0.7.1, yakbd 0.10.1, YAKBD Editor 0.10.1 (2026-12-09): the Windows language is a warning
 

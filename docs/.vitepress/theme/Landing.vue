@@ -142,7 +142,7 @@ const docs = [
       <h2 id="platforms-title">Platforms</h2>
       <p class="section-lead">
         A file builds only the targets it adds (<code>targets.windows</code>, <code>targets.macos</code>, …; the
-        editor's Add build target). Each target needs settings of its own, for example a Windows language id, or a
+        editor's Add Build Target). Each target needs settings of its own, for example a Windows language id, or a
         QMK board and the computer's layout. Any computer builds an added target: a Linux PC builds a Windows
         installer, a Windows PC a macOS bundle. Android and iOS keyboards come as sources that you build into your
         own app, an iOS one on a Mac with Xcode; a Keyman package needs Keyman's compiler.

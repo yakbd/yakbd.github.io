@@ -12,7 +12,7 @@ on Windows, macOS and Linux; no Microsoft tool is needed.
 
 ## Build
 
-A file builds for Windows when it adds the target: `"targets": { "windows": {} }`, or **Add build target…** in the
+A file builds for Windows when it adds the target: `"targets": { "windows": {} }`, or **Layout › Add Build Target…** in the
 editor. A file read from a `.klc` file or a DLL adds it already (a `.klc` file also adds `targets.klc`, which writes
 a `.klc` file back).
 

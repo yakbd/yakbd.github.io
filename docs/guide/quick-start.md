@@ -43,7 +43,7 @@ A target is added when its member is in `targets`; `{}` adds it with its default
 }
 ```
 
-In the editor, **Add build target…** does the same. The members are `windows`, `macos`, `xkb` (Linux), `chromeos`,
+In the editor, **Layout › Add Build Target…** does the same. The members are `windows`, `macos`, `xkb` (Linux), `chromeos`,
 `android` (physical keyboards), `androidime` (Android on-screen keyboard), `ios`, `keyman`, `qmk` (a programmable
 keyboard's `keymap.json`), `kanata`, and the file formats `klc`, `cldr`, `via`, `vial`, `dof`, `akl` and `kbdgen`
 ([`targets`](/spec/format#16-targets)). A build, a check or a conversion for a target the file does not add is
