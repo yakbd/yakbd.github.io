@@ -27,9 +27,9 @@ targets, which language), and how to check the result.
 | [`/spec/llms-small.txt`](/spec/llms-small.txt) | the editing recipes, the specification without its two long tables, the Windows encoding limits, and every member with its type, rules and one example; not the other build rules of the targets |
 | [`/spec/kbl-docs.json`](/spec/kbl-docs.json) | the same content as one JSON document (below) |
 | [`/spec/kbl-docs.schema.json`](/spec/kbl-docs.schema.json) | the JSON Schema of `kbl-docs.json` |
-| [`kbl.schema.json`](https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json) | the JSON Schema of a `.kbl.json` 0.4 file (draft 2020-12) |
+| [`kbl.schema.json`](https://yakbd.github.io/kbl-spec/schema/0.12/kbl.schema.json) | the JSON Schema of a `.kbl.json` 0.12 file (draft 2020-12) |
 
-The files describe the current version of the format, 0.4. The specification's
+The files describe the current version of the format, 0.12. The specification's
 [release](https://github.com/yakbd/kbl-spec/releases/latest) carries the same files as fixed copies of that version,
 with a `SHA256SUMS` file.
 
@@ -53,7 +53,7 @@ inside the copies is a full address.
 
 `kbl-docs.json` (`"format": "kbl-docs/1"`) has these members:
 
-- `schema`: the published JSON Schema of `.kbl.json` 0.4, unchanged; `schemaId` is its address.
+- `schema`: the published JSON Schema of `.kbl.json` 0.12, unchanged; `schemaId` is its address.
 - `sections`: every section of the specification, the target documents, the coverage documents, the compatibility
   rules and the reference pages, each with its title, headings, page address, Markdown address and Markdown text.
 - `fields`: every member of a file, with its JSON Schema pointer (`#/$defs/Key/properties/output`), its path
@@ -65,11 +65,11 @@ inside the copies is a full address.
 - `knownValues`: the lists of known values (Windows LANGIDs, virtual keys, keyboard types), each value with an
   English label; `fields[].knownValues` names the list of a field. A list gives names only: the schema decides what
   is valid. The same lists, keyed by schema pointer, are
-  [`kbl.known-values.json`](https://yakbd.github.io/kbl-spec/schema/0.4/kbl.known-values.json) beside the schema.
+  [`kbl.known-values.json`](https://yakbd.github.io/kbl-spec/schema/0.12/kbl.known-values.json) beside the schema.
 
 ## Checking a file
 
-A file can look right and still not build. Check every `.kbl.json` file for each target you build:
+A file can look right and still not build. Check every `.kbl.json` file for each target it adds:
 
 ```sh
 yakbd validate -target windows my-layout.kbl.json
@@ -79,5 +79,5 @@ yakbd validate -target macos my-layout.kbl.json
 With `-target`, `yakbd validate` runs that target's build rules without writing anything, so it reports what
 `yakbd compile` would stop on. Without `-target` it checks the format only: the schema and the rules a schema
 cannot express ([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)); a file can
-pass that and still fail every build. The report names each problem with its path in the file. `yakbd validate`
+pass that and still fail the build of a target. The report names each problem with its path in the file. `yakbd validate`
 also runs the `tests` in a file.

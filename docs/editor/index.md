@@ -1,14 +1,14 @@
 ---
 title: YAKBD Editor
-description: "The YAKBD Editor: a desktop editor for .kbl.json layout files that shows the layout as a keyboard; checking and building are done by yakbd inside it."
+description: "The YAKBD Editor: a desktop editor for .kbl.json layout files that shows the layout as a keyboard, adds the targets you build, and runs yakbd inside it to check and build them."
 ---
 
 # YAKBD Editor
 
 The YAKBD Editor is a desktop editor for `.kbl.json` layout files, for Windows, macOS and Linux. It shows the layout
-as a keyboard, layer by layer, and lets you change what each key types, the dead keys, the metadata and the build
-choices of each platform. Checking, converting and building are done by the [`yakbd` tool](/guide/), which ships
-inside the editor: the editor never makes a platform decision itself.
+as a keyboard, layer by layer, and lets you change what each key types, the dead keys and the metadata. Targets are
+added one by one, each with its own page of settings. Checking, converting and building are done by the
+[`yakbd` tool](/guide/), which ships inside the editor: the editor never makes a platform decision itself.
 
 [Download the editor](/guide/#download) · [Latest release](https://github.com/yakbd/yakbd-gui/releases/latest)
 
@@ -19,10 +19,19 @@ inside the editor: the editor never makes a platform decision itself.
 
 ## What it does
 
-- **Open** `.kbl.json` files. MSKLC `.klc` files, CLDR keyboard XML, Windows layout DLLs, QMK `keymap.json` files
-  (the editor asks for the board's `info.json` and the host layout), `.dof` and akl.gg `.jsonc` files open as a new, unsaved
-  layout, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
+- **New** starts a file that holds the layout only: no target is added, so the left menu shows only the layout's
+  own pages.
+- **Open** opens `.kbl.json` files only.
+- **Import…** reads every other format yakbd converts: MSKLC `.klc` files, CLDR keyboard XML, Windows layout DLLs,
+  macOS `.keylayout` files, XKB symbols files, Android `.kcm` files, Keyman sources, touch layouts and packages,
+  kbdgen bundles, QMK `keymap.json` files (the editor asks for the board's `info.json` and the host layout), `.dof`
+  and akl.gg `.jsonc` files. The result is a new, unsaved layout that adds the target of its source format and no
+  other, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
   (marked `import` in the From column) until you save.
+- **Add build target…** lists the targets the file does not add yet, each with what it needs from you, and adds the
+  one you pick with its default rules; its page opens, and Problems shows what that target loses. **Remove target**
+  takes a target out of the file. A target whose fields you clear stays added. Build, Pin and Export list only the
+  added targets.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
   lines of the edited value, in the file's own formatting.
 - **Keyboard**: the layout on a full-size keyboard picture (function row, navigation keys, arrows and number pad;
@@ -44,13 +53,13 @@ inside the editor: the editor never makes a platform decision itself.
   points only by typing U+.
 - **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
-- **QMK, Kanata**: `targets.qmk`, `targets.kanata` and the host table `targets.hostLayout`. **Fill from info.json…**
+- **QMK, Kanata**: `targets.qmk`, `targets.kanata` and the host table `hostLayout`. **Fill from info.json…**
   takes the board's keys from a QMK `info.json`, **Fill from a layout file…** the host table from the computer's
   layout file (`.klc`, DLL, `.keylayout`, XKB), each as one undo step. **File › Export** writes VIA, Vial, `.dof` and
-  akl.gg files. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-and-kanata)
+  akl.gg files, each one the file adds. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-and-kanata)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
-- **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
-  others), made from the format's JSON Schema. An empty field leaves the choice to the default rule. On Windows the
+- **Forms** for the metadata, the behaviour and the settings of each added target, made from the format's JSON
+  Schema. A field you leave empty is decided by that target's default rule, and Problems lists each such choice. On Windows the
   layout's name in the input switcher and Settings is `metadata.name` (or a pinned `strings.layoutName`), not
   `registration.layoutText`, which is only a fallback ([The layout's name](/guide/windows#the-layouts-name)).
 - **Taskbar icon** (Windows Target page): choose or drop a `.png` or `.ico`, and the layout gets its own icon in the
@@ -59,21 +68,20 @@ inside the editor: the editor never makes a platform decision itself.
   section and in Problems. A preview shows the icon at 100–200 % on a light and a dark taskbar. Placement: in the
   layout DLL (default) or as a separate `.ico` that can be replaced without a restart; **Save icon as…** and
   **Remove**. The icon shows for the installing user after signing out and in; Microsoft does not document this, so
-  it is best effort ([Windows builds](/spec/windows#22-indicator-icon-05),
-  [Windows installation](/spec/windows-install#72-indicator-icon-indicatoricon-05)). Setting it on a 0.4 file makes
-  the file 0.5. [Targets in the editor](./targets#taskbar-icon-windows)
+  it is best effort ([Windows builds](/spec/windows),
+  [Windows installation](/spec/windows-install)).
+  [Targets in the editor](./targets#taskbar-icon-windows)
 - **JSON**: any part of the file as JSON, for what the forms do not cover. The address may be dotted
   (`hardware.layers.0`) or a JSON Pointer with or without the leading `/`. Indentation follows the nesting and is not
   text (Copy gives indented JSON); Enter at the end of a member adds the missing comma. Changes not yet applied are
   marked: added lines green (`+`), changed values yellow (`~`) with the old value struck through, removed lines red
   and struck through (`−`), until Apply or Revert. [The JSON page](./json-page)
-- **Problems**: `yakbd validate` runs for the chosen platform shortly after every change; each problem, loss and
+- **Problems**: `yakbd validate` runs for the chosen target shortly after every change; each problem, loss and
   defaulted choice links to the field it concerns. The Problems tab lists errors and warnings (yakbd's information
   notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
   for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
-  own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`, or
-  "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After opening a Windows layout
+  own, Fix applies that (for example "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After opening a Windows layout
   DLL that the computer lists under several languages, the note offers **Fix: Pick the Language from the Layout**
   (`yakbd convert -langid auto`).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
@@ -82,7 +90,7 @@ inside the editor: the editor never makes a platform decision itself.
 - **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
   `windows.langIdMissing` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
   PC, so Build Installer is not blocked; set it to fix the layout to one language. A bare DLL (Build) needs it.
-- **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
+- **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen added target: the Windows
   installer, the macOS zip, the Linux archive, or the other targets' sources and packages. Each save dialog for
   built files starts in the folder you last used for it, the first time in your Downloads folder (never in the
   editor's own folder).
@@ -129,13 +137,13 @@ Development and rehearsal builds do not check by themselves.
 | | Windows | macOS | Linux |
 |---|---|---|---|
 | runs on | Windows, x64 and ARM64 | macOS 14.4 or later, Apple silicon and Intel | x86-64 with glibc 2.35 or later (Ubuntu 22.04+, Debian 12+, Fedora) |
-| builds for | all ten targets | all ten targets | all ten targets |
+| builds for | the targets the file adds | the targets the file adds | the targets the file adds |
 | style | Fluent (WinUI 3) | native macOS controls, the system menu bar | Fusion, with the desktop's theme where it has one |
 | light and dark | follows Windows | follows macOS | follows the desktop; View › Appearance forces one |
 
-Pick the platform a layout is checked and built for under **Layout › Target**, or in the list beside Validate:
-[Targets in the editor](./targets). Besides Windows, macOS and Linux the editor checks and builds for Android
-(physical and on-screen keyboards), iOS, ChromeOS, Keyman, QMK and Kanata; what each target builds comes from the `yakbd` tool.
+Pick which of the file's added targets a layout is checked and built for under **Layout › Target**, or in the list
+beside Validate: [Targets in the editor](./targets). The targets are Windows, macOS, Linux, Android (physical and
+on-screen keyboards), iOS, ChromeOS, Keyman, QMK and Kanata; what each target builds comes from the `yakbd` tool.
 
 ## More
 

@@ -1,13 +1,15 @@
 ---
 title: Quick start
-description: "Get a .kbl.json file from the layout you have, check it and build it for each platform, in a few commands."
+description: "Get a .kbl.json file, add the targets you want to build, check and build each one, in a few commands."
 ---
 
 # Quick start
 
-One `.kbl.json` file holds the whole layout. `yakbd` reads the layout you already have into that file, checks it,
-and builds it for each platform. Every command prints a report: errors, warnings, every loss (something a format or
-platform cannot hold) and every choice taken from a default rule. A command with an error writes nothing.
+A `.kbl.json` file defines the layout: its keys, layers, dead keys and behaviour. A target is built only when the
+file adds it, under `targets`. Each target is a translation of the layout: it loses what the target cannot express,
+and it has settings of its own; where the file leaves a setting out, the target's documented default rules apply.
+Every command prints a report: errors, warnings, every loss and every setting taken from a default rule. A command
+with an error writes nothing.
 
 ## 1. Get a `.kbl.json` file
 
@@ -23,22 +25,45 @@ yakbd convert my-layout.kmn my-layout.kbl.json          # or .kcm, a .kps packag
 yakbd convert my-layout.dof my-layout.kbl.json          # or an akl.gg .jsonc
 ```
 
-Or start from one of the [examples](https://github.com/yakbd/kbl-spec/tree/main/examples), or open a file in the
-[editor](/editor/) and change it key by key.
+The new file adds the target of its source format and no other: a `.klc` file gives `targets.windows` and
+`targets.klc`, a DLL `targets.windows`, a `.keylayout` file `targets.macos`, a Keyman source `targets.keyman`, a
+`.dof` file `targets.dof`.
 
-## 2. Build it
+Or start from one of the [examples](https://github.com/yakbd/kbl-spec/tree/main/examples), or make a new file in
+the [editor](/editor/) (**File › New** holds the layout only, with no target) and change it key by key.
 
-Pick the platform with `-target`: `windows` (the default of `compile` and `installer`), `macos`, `xkb` (Linux),
-`chromeos`, `android` (physical keyboards), `androidime` (Android on-screen keyboard), `ios`, `keyman`, `qmk`
-(a programmable keyboard's `keymap.json`; VIA and Vial saved layouts through `convert`) or `kanata`.
-`validate` shows the build's report without writing anything;
-`installer` writes the file you hand out.
+## 2. Add a target
+
+A target is added when its member is in `targets`; `{}` adds it with its default rules:
+
+```json
+"targets": {
+  "windows": {},
+  "macos": {}
+}
+```
+
+In the editor, **Add build target…** does the same. The members are `windows`, `macos`, `xkb` (Linux), `chromeos`,
+`android` (physical keyboards), `androidime` (Android on-screen keyboard), `ios`, `keyman`, `qmk` (a programmable
+keyboard's `keymap.json`), `kanata`, and the file formats `klc`, `cldr`, `via`, `vial`, `dof`, `akl` and `kbdgen`
+([`targets`](/spec/format#16-targets)). A build, a check or a conversion for a target the file does not add is
+refused with `target.notAdded`, and the message names the member to add.
+
+Some targets need more than `{}` before they build: QMK, VIA, Vial and Kanata need the computer's layout (the host
+table) and QMK the board's keys; an Android or iOS keyboard becomes part of an app of your own. The page of each
+target says what it needs.
+
+## 3. Build it
+
+Name the target with `-target`. A file that adds exactly one build target may leave `-target` out; a file that adds
+several needs it. `validate` shows the build's report without writing anything; `installer` writes the file you
+hand out.
 
 ::: code-group
 
 ```sh [Windows]
 yakbd validate -target windows my-layout.kbl.json
-yakbd installer my-layout.kbl.json               # writes kbdmine-setup.exe (the DLL name + -setup.exe)
+yakbd installer -target windows my-layout.kbl.json   # writes kbdmine-setup.exe (the DLL name + -setup.exe)
 ```
 
 ```sh [macOS]
@@ -75,7 +100,7 @@ yakbd compile -target keyman -o out my-layout.kbl.json   # the .kmp, when Keyman
 ```sh [QMK, VIA, Vial]
 yakbd pin -target qmk -board info.json -host us.klc my-layout.kbl.json   # the board and the host table, into the file
 yakbd compile -target qmk my-layout.kbl.json                # keymap.json
-yakbd convert my-layout.kbl.json my-layout.layout.json      # VIA; my-layout.vil for Vial
+yakbd convert my-layout.kbl.json my-layout.layout.json      # VIA (targets.via); my-layout.vil for Vial (targets.vial)
 ```
 
 ```sh [Kanata]
@@ -89,14 +114,13 @@ For Windows, without `targets.windows.registration.langId` (a file not read from
 `validate -target windows` reports the warning `windows.langIdMissing`: `installer` builds and installs for the
 keyboard language active when it runs, and only `compile` (a bare DLL) needs `langId` ([Windows](/guide/windows)).
 
-Any computer builds for any platform. Android and iOS keyboards are not apps: each target writes the keyboard's
+Any computer builds an added target. Android and iOS keyboards are not apps: each target writes the keyboard's
 sources and resources with a README naming what to paste into your own app (an iOS one is built on a Mac with
-Xcode); a Keyman package needs Keyman's compiler `kmc`. Choices the file does not make follow simple
-default rules, and the report
-lists each one. When a default is not what you want, write the choice into the file: `yakbd pin` writes every
-default into it, ready to edit (see [Targets](/cli/targets)).
+Xcode); a Keyman package needs Keyman's compiler `kmc`. The report lists every setting a target took from its
+default rules. To change one, write it into the target's member: `yakbd pin` writes the defaults of one added
+target into the file, ready to edit (see [Targets](/cli/targets)).
 
-## 3. Install it
+## 4. Install it
 
 - **Windows**: run the `-setup.exe`. It installs the layout for x64, x86 and ARM64 PCs, upgrades in place, and is
   listed under Installed apps. Replacing a layout installed by MSKLC? Read [Moving from MSKLC](./migrating-from-msklc)

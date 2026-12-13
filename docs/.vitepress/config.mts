@@ -177,10 +177,7 @@ const sidebar: DefaultTheme.Sidebar = {
     {
       text: "On GitHub",
       items: [
-        { text: "JSON Schema 0.8", link: "https://yakbd.github.io/kbl-spec/schema/0.8/kbl.schema.json" },
-        { text: "JSON Schema 0.7", link: "https://yakbd.github.io/kbl-spec/schema/0.7/kbl.schema.json" },
-        { text: "JSON Schema 0.5", link: "https://yakbd.github.io/kbl-spec/schema/0.5/kbl.schema.json" },
-        { text: "JSON Schema 0.4", link: "https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json" },
+        { text: "JSON Schema 0.12", link: "https://yakbd.github.io/kbl-spec/schema/0.12/kbl.schema.json" },
         { text: "Examples", link: "https://github.com/yakbd/kbl-spec/tree/main/examples" },
         { text: "kbl-spec", link: "https://github.com/yakbd/kbl-spec" },
       ],
@@ -226,7 +223,7 @@ export default defineConfig({
   title: "YAKBD",
   titleTemplate: ":title · YAKBD",
   description:
-    "YAKBD is an open-source keyboard layout designer: design a layout once in an open format and build native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman.",
+    "YAKBD is an open-source keyboard layout designer. One .kbl.json file defines a layout; each target you add to it, such as Windows, macOS, Linux, Android, iOS, ChromeOS, Keyman, QMK or Kanata, is a translation with its own settings that reports what it loses.",
   cleanUrls: true,
   lastUpdated: false,
   head: [

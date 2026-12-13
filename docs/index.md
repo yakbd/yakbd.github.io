@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "YAKBD: design a keyboard layout once, install it everywhere"
+title: "YAKBD: one file defines a keyboard layout, each target you add translates it"
 titleTemplate: false
 ---
 

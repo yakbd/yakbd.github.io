@@ -12,16 +12,21 @@ on Windows, macOS and Linux; no Microsoft tool is needed.
 
 ## Build
 
+A file builds for Windows when it adds the target: `"targets": { "windows": {} }`, or **Add build target…** in the
+editor. A file read from a `.klc` file or a DLL adds it already (a `.klc` file also adds `targets.klc`, which writes
+a `.klc` file back).
+
 ```sh
-yakbd validate -target windows my-layout.kbl.json   # the build's report, nothing written
-yakbd compile my-layout.kbl.json         # the DLLs, each architecture in a folder of its own
-yakbd installer my-layout.kbl.json       # one installer, for example kbdmine-setup.exe
-yakbd installer my-layout.klc            # straight from a .klc file
-yakbd pin my-layout.kbl.json pinned.kbl.json   # every Windows default written into the file
+yakbd validate -target windows my-layout.kbl.json    # the build's report, nothing written
+yakbd compile -target windows my-layout.kbl.json     # the DLLs, each architecture in a folder of its own
+yakbd installer -target windows my-layout.kbl.json   # one installer, for example kbdmine-setup.exe
+yakbd installer my-layout.klc                        # straight from a .klc file
+yakbd pin -target windows my-layout.kbl.json pinned.kbl.json   # every Windows default written into the file
 ```
 
-What the file does not state (the DLL name, Windows key codes, Caps Lock per key and more) follows the default
-rules in [Windows builds](/spec/windows), and the report lists each one.
+`-target windows` may be left out when Windows is the only build target the file adds. What `targets.windows` does
+not state (the DLL name, Windows key codes, Caps Lock per key and more) follows the default rules in
+[Windows builds](/spec/windows), and the report lists each one.
 
 ### Running yakbd on Windows
 
@@ -101,9 +106,9 @@ under, such as `ENG` for English or `FAO` for Faroese. The second line that Wind
 (`US`, `UK`, `INTL`, `DA`) comes from a fixed Windows table of the layouts Windows ships. It cannot be set for another
 layout, by its name, its language or anything else in the file.
 
-The one way to change what the indicator shows is an icon of the layout's own, `targets.windows.indicatorIcon`
-(format 0.5 and later): a small square that replaces the abbreviation, shown after signing out and in. How to make one and its
-limits: [indicator icon](/spec/windows#22-indicator-icon-05), [installing it](/spec/windows-install#72-indicator-icon-indicatoricon-05),
+The one way to change what the indicator shows is an icon of the layout's own, `targets.windows.indicatorIcon`:
+a small square that replaces the abbreviation, shown after signing out and in. How to make one and its
+limits: [indicator icon](/spec/windows), [installing it](/spec/windows-install),
 and in the editor, [Taskbar icon](/editor/targets#taskbar-icon-windows). What was measured:
 [Windows builds §2.3](/spec/windows#23-the-name-and-the-indicator-text-informative).
 

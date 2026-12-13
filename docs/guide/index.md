@@ -9,8 +9,8 @@ YAKBD comes as two programs. **`yakbd`** is the command-line tool that converts,
 **YAKBD Editor** is a desktop editor for `.kbl.json` files; it ships with `yakbd` inside and runs it for every check
 and build. Both are free (MIT-0) and run on Windows, macOS and Linux.
 
-Every computer can build for every target: a Linux PC builds a Windows installer, a Windows PC builds a macOS
-layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
+A layout file builds the targets it adds, on any of these computers: a Linux PC builds a Windows installer, a
+Windows PC builds a macOS layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
 one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. For QMK, VIA, Vial and Kanata yakbd
 writes the data files; QMK builds the firmware, VIA or Vial loads a saved layout, Kanata runs the `.kbd`. You install
 the layout on the device that types with it.
@@ -73,7 +73,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-YAKBD is at yakbd 0.11 and format 0.8: commands, options and the format may still change before 1.0.
+YAKBD is at yakbd 0.12 and format 0.12: commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR
@@ -103,4 +103,4 @@ The editor: [What is verified](/editor/verified). The format: [Status and change
 
 ## Next
 
-[Quick start](./quick-start): from a layout file to an installed layout on each platform.
+[Quick start](./quick-start): get a layout file, add a target, build it and install the result.

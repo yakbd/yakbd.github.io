@@ -8,7 +8,29 @@ description: "One short entry per release of yakbd, the YAKBD Editor and the for
 One short entry per release, newest first. Downloads are always on the latest release pages:
 [yakbd](https://github.com/yakbd/yakbd-cli/releases/latest) (the tool) and
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
-The format's own changelog is [Status and changelog](/spec/status).
+The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
+are withdrawn: their files, tools and promises do not carry over to 0.12.
+
+## Format 0.12, yakbd 0.12.0, YAKBD Editor 0.12.0: a file builds only the targets it adds
+
+A reset of the format, the tool and the editor. Format 0.12 replaces 0.4 to 0.8, which are withdrawn with their
+schemas, tags and releases, and so are the releases of yakbd and the editor before 0.12.0. yakbd and the editor
+read 0.12 files only; a file of an earlier version is refused, and is brought to 0.12 by hand
+([Compatibility](/spec/compatibility)). The editor bundles yakbd 0.12.0.
+
+- **Targets are added to a file.** A `.kbl.json` file defines the layout; a target is built or written only when the
+  file adds its member under `targets` (`{}` adds one with its default rules). Each target is a translation that
+  loses what it cannot express and has settings of its own. A build, check, pin or conversion for a target the file
+  does not add is refused with `target.notAdded`, which names the member to add. No target is a default: a command
+  without `-target` uses the file's only added build target. [Quick start](/guide/quick-start)
+- **One member per target.** `targets.via`, `targets.vial` and `targets.kbdgen` are new; the host table is the
+  top-level `hostLayout`; the Windows key names are in `targets.windows.keys.<p>.name`, the `.dof` year and link in
+  `targets.dof`.
+- **Imports add their own target only.** A `.klc` file adds `targets.windows` and `targets.klc`, a DLL
+  `targets.windows`, a `.keylayout` file `targets.macos`, a Keyman source `targets.keyman`, and so on.
+- **Editor.** **File › New** holds the layout only, with no target; **File › Open** opens `.kbl.json` files only and
+  **File › Import…** reads every other format. **Add build target…** adds a target and opens its page; **Remove
+  target** takes it out. Build, Pin and Export list the added targets only. [YAKBD Editor](/editor/)
 
 ## Format 0.8, yakbd 0.11.0, YAKBD Editor 0.11.0 (2026-12-13): QMK, VIA, Vial, Kanata, .dof and akl.gg
 
@@ -118,8 +140,8 @@ The editor bundles yakbd 0.8.0. A 0.4 file stays valid as it is; only a file wit
   input indicator and the Windows key + Space list, instead of the language abbreviation. It holds a `.ico`
   (base64); placement `dll` (the default) builds it into the layout DLL, `file` installs it as its own `.ico`.
   Microsoft does not document the registration, so the icon is best effort and shows after signing out and in. A
-  0.4 file becomes a 0.5 file by changing `kbl` and `$schema`. [Windows builds](/spec/windows#22-indicator-icon-05),
-  [Windows installation](/spec/windows-install#72-indicator-icon-indicatoricon-05)
+  0.4 file becomes a 0.5 file by changing `kbl` and `$schema`. [Windows builds](/spec/windows),
+  [Windows installation](/spec/windows-install)
 - **yakbd 0.8.0** reads, writes and validates 0.5 beside 0.4. `yakbd icon <image.png|image.ico>` turns a PNG into an
   `.ico` with the sizes Windows uses (16 to 80 px) or checks an `.ico`; `-into <file.kbl.json>` puts it into a
   layout (and raises a 0.4 file to 0.5). The installer registers the icon for the installing user, and with the
@@ -309,7 +331,7 @@ gets its own version numbers: a fix of yakbd can be 0.4.1 without a new editor o
 - **A fresh start.** The 0.1 to 0.3 previews are withdrawn: their releases are removed, and yakbd and the editor
   read only format 0.4. Format 0.4 has the shapes of 0.3, so an older file becomes a 0.4 file by changing `"kbl"`
   to `"0.4"` and `"$schema"` to the 0.4 schema address; a few checks are now stricter.
-  [Compatibility](/spec/compatibility#04-is-a-reset)
+  [Compatibility](/spec/compatibility)
 - **Update checks.** yakbd, the editor and the setup wizards tell you when a newer release exists and link to it;
   they never download anything themselves and send nothing about you. Each can be turned off.
   [Update checks](/guide/updates)

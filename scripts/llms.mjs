@@ -123,7 +123,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   const mdFile = (link) => mdUrl(link).slice(site.length + 1);
   const startHere = [
     ["Editing recipes", "/spec/recipes", "what to read, ask and check; layer matching, Caps Lock fallback and the Windows build rules in brief"],
-    ["Compatibility", "/spec/compatibility", "a file from before 0.4 becomes a 0.4 file; older yakbd versions", "the file says `\"kbl\": \"0.4\"`, `\"0.5\"`, `\"0.6\"`, `\"0.7\"` or `\"0.8\"`"],
+    ["Compatibility", "/spec/compatibility", "0.12 is a reset: a file of 0.4 to 0.8 is brought to 0.12 by hand; what 0.12 promises", "the file says `\"kbl\": \"0.12\"`"],
     ["metadata", "/spec/reference/metadata", "`id`, name, authors, attribution, copyright", "steps 6 and 8 of the recipe answer what you change"],
     ["hardware", "/spec/reference/hardware", "layers, modifiers, Caps Lock, bindings"],
     ["deadKeys", "/spec/reference/dead-keys", "dead keys", "you add or change no dead key"],
@@ -146,9 +146,9 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   const out = [
     "# YAKBD",
     "",
-    "> YAKBD is an open-source keyboard layout designer. A layout is one `.kbl.json` file (an open JSON format, version 0.8); the `yakbd` command-line tool converts, checks and builds it into native, installable keyboards for Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, into QMK, VIA, Vial and Kanata files for programmable keyboards, and to and from `.dof` and akl.gg layout files, and the YAKBD Editor edits it on the desktop.",
+    "> YAKBD is an open-source keyboard layout designer. One `.kbl.json` file (an open JSON format, version 0.12) defines a layout; its `targets` member adds the build targets and file formats it is built for, each a translation with its own settings that reports what it loses. Only an added target is built (`{}` adds one with its default rules; otherwise `target.notAdded`). The targets are Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, QMK, VIA, Vial and Kanata for programmable keyboards, and `.klc`, CLDR, `.dof`, akl.gg and kbdgen files. The `yakbd` command-line tool converts, checks and builds it, and the YAKBD Editor edits it on the desktop.",
     "",
-    "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`); the links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`; `yakbd validate -target <target> <file>` also checks that it builds for that target.",
+    "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`); the links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`; `yakbd validate -target <target> <file>` also checks that it builds for that added target.",
     "",
     "## Start here to edit a layout",
     "",
@@ -161,7 +161,7 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
     `- [Complete format documentation](${site}/spec/llms-full.txt): recipes, specification, every member with all examples, every target's build rules, in one file (≈${await tokens(dist, "spec/llms-full.txt")}k tokens)`,
     `- [Short format documentation](${site}/spec/llms-small.txt): recipes, specification, every member with one example, Windows encoding limits (≈${await tokens(dist, "spec/llms-small.txt")}k tokens)`,
     `- [Format documentation as JSON](${site}/spec/kbl-docs.json): the same as one JSON document, every field with its schema pointer (${await size(dist, "spec/kbl-docs.json")}); its schema: [kbl-docs.schema.json](${site}/spec/kbl-docs.schema.json)`,
-    `- [JSON Schema 0.8](${site}/kbl-spec/schema/0.8/kbl.schema.json): checks the structure of a 0.8 file; also its \`$id\` (0.7, 0.6, 0.5 and 0.4 at the same address with their version)`,
+    `- [JSON Schema 0.12](${site}/kbl-spec/schema/0.12/kbl.schema.json): checks the structure of a 0.12 file; also its \`$id\``,
     await entry("The .kbl.json format", "/spec/"),
     await entry("Specification", "/spec/format"),
     await entry("Reference", "/spec/reference/"),

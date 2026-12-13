@@ -29,9 +29,9 @@ const platforms = [
 
 const docs = [
   { href: "/guide/", title: "Install", text: "The yakbd tool and the editor, for Windows, macOS and Linux." },
-  { href: "/guide/quick-start", title: "Quick start", text: "From a layout file to an installed layout on each platform." },
+  { href: "/guide/quick-start", title: "Quick start", text: "Get a layout file, add a target, build it and install the result." },
   { href: "/guide/migrating-from-msklc", title: "Moving from MSKLC", text: "From a .klc file to an installed layout, without ever losing a working one." },
-  { href: "/editor/", title: "YAKBD Editor", text: "Edit a layout key by key, check it and build it, on any desktop." },
+  { href: "/editor/", title: "YAKBD Editor", text: "Edit a layout key by key, add targets, check and build them, on any desktop." },
   { href: "/spec/", title: "The .kbl.json format", text: "What a layout file holds, with an example, and how to validate one." },
   { href: "/cli/", title: "CLI reference", text: "Every command, the targets, and the JSON report file." },
 ];
@@ -41,21 +41,21 @@ const docs = [
   <div class="landing">
     <section class="hero">
       <div class="hero-text">
-        <h1>Design a keyboard layout once. Install it everywhere.</h1>
+        <h1>One file defines a keyboard layout. You add the targets.</h1>
         <p class="lead">
-          YAKBD is an open-source keyboard layout designer. You design a layout once, in an open file format, and
-          YAKBD turns it into native, installable layouts for each operating system and keyboard tool, and converts
-          existing layouts from their formats. A custom or minority-language layout can be made, shared and kept up
-          to date by anyone, without depending on a single vendor's tool.
+          YAKBD is an open-source keyboard layout designer. A <code>.kbl.json</code> file defines the layout: its
+          keys, layers, dead keys and behaviour. You add the targets you want to build, such as a Windows installer,
+          a macOS bundle or a QMK keymap. Each target is a translation of the file: it loses what the target cannot
+          express, reports each loss, and has settings of its own. YAKBD also converts existing layouts into the file.
         </p>
         <p class="today">
-          <strong>Today: Windows, macOS, Linux, ChromeOS, Android, iOS, Keyman, QMK, VIA, Vial, Kanata, .dof and akl.gg.</strong>
+          <strong>Targets today: Windows, macOS, Linux, ChromeOS, Android, iOS, Keyman, QMK, VIA, Vial, Kanata, .dof and akl.gg.</strong>
         </p>
         <div class="actions">
           <a class="btn primary" :href="withBase('/guide/')">Install</a>
           <a class="btn" :href="withBase('/guide/quick-start')">Quick start</a>
         </div>
-        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.8</p>
+        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.12</p>
       </div>
 
       <figure class="keyfig" aria-labelledby="keyfig-caption">
@@ -91,8 +91,9 @@ const docs = [
     <section class="flow" aria-labelledby="flow-title">
       <h2 id="flow-title">One file in the middle</h2>
       <p class="section-lead">
-        yakbd reads the layouts you already have into one <code>.kbl.json</code> file, and builds a native layout
-        for each target from that file. The file can be edited and converted back.
+        yakbd reads a layout you already have into a <code>.kbl.json</code> file, which then holds the target of
+        its source format. You add the other targets you want; each one builds a native layout from the file and
+        reports what it loses. The file can be edited and converted back.
       </p>
       <ol class="flow-grid">
         <li class="col">
@@ -113,14 +114,15 @@ const docs = [
         </li>
         <li class="col hub">
           <h3><code>my-layout.kbl.json</code></h3>
-          <p>Every key on every layer, dead keys, and for each target the exact choices its build makes. Choices you
-          leave out follow documented default rules.</p>
+          <p>The layout: every key on every layer, dead keys and behaviour. Then one section per target you add,
+          with that target's settings; a setting you leave out follows the target's documented default rules, and
+          the report lists each one.</p>
         </li>
         <li class="arrow" aria-hidden="true">
           <svg viewBox="0 0 48 24" width="48" height="24"><path d="M2 12h40m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </li>
         <li class="col">
-          <h3>What each platform gets</h3>
+          <h3>What each added target writes</h3>
           <ul>
             <li>A native <strong>Windows</strong> layout and its installer</li>
             <li>A <strong>macOS</strong> layout bundle</li>
@@ -139,9 +141,11 @@ const docs = [
     <section class="platforms" aria-labelledby="platforms-title">
       <h2 id="platforms-title">Platforms</h2>
       <p class="section-lead">
-        One file builds for every platform yakbd knows, on any computer: a Linux PC builds a Windows installer, a
-        Windows PC a macOS bundle. Android and iOS keyboards come as sources that you build into your own app, an iOS
-        one on a Mac with Xcode; a Keyman package needs Keyman's compiler.
+        A file builds only the targets it adds (<code>targets.windows</code>, <code>targets.macos</code>, …; the
+        editor's Add build target). Each target needs settings of its own, for example a Windows language id, or a
+        QMK board and the computer's layout. Any computer builds an added target: a Linux PC builds a Windows
+        installer, a Windows PC a macOS bundle. Android and iOS keyboards come as sources that you build into your
+        own app, an iOS one on a Mac with Xcode; a Keyman package needs Keyman's compiler.
       </p>
       <ul class="platform-grid">
         <li v-for="p in platforms" :key="p.name" :class="['platform', p.state]">
@@ -183,6 +187,7 @@ const docs = [
         </dl>
         <div class="terminal">
           <pre aria-label="Example: three commands and the start of a report"><code><span class="p">$</span> yakbd convert my-layout.klc my-layout.kbl.json
+<span class="dim"># the file adds the targets windows and klc, from its source</span>
 <span class="p">$</span> yakbd validate -windows my-layout.kbl.json
 <span class="dim">0 error(s), 1 warning(s), 17 accepted, 0 info; 3 loss(es), 15 default(s) used</span>
 <span class="warn">/positions/NumpadDecimal: warning (loss):</span> NumpadDecimal has outputs with Shift; Windows turns Shift+number pad into navigation
