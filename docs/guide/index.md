@@ -11,7 +11,9 @@ and build. Both are free (MIT-0) and run on Windows, macOS and Linux.
 
 Every computer can build for every target: a Linux PC builds a Windows installer, a Windows PC builds a macOS
 layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
-one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. You install the layout on the device that types with it.
+one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. For QMK, VIA, Vial and Kanata yakbd
+writes the data files; QMK builds the firmware, VIA or Vial loads a saved layout, Kanata runs the `.kbd`. You install
+the layout on the device that types with it.
 
 ## Download
 
@@ -71,7 +73,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-YAKBD is at yakbd 0.10 and format 0.7: commands, options and the format may still change before 1.0.
+YAKBD is at yakbd 0.11 and format 0.8: commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR
@@ -91,6 +93,11 @@ YAKBD is at yakbd 0.10 and format 0.7: commands, options and the format may stil
   project: installs on a device, TestFlight, the App Store.
 - **Keyman**: packages install, are selected and type with Keyman for Linux 18; touch layouts type in KeymanWeb.
   Not tested yet: Keyman for Windows, macOS, Android and iOS.
+- **QMK, VIA, Vial**: checked by firmware build and host tests only (QMK 0.34.8, boards `dz60` and `crkbd/rev1`):
+  written `keymap.json` files compile and the firmware sends the expected key presses; VIA and Vial files are checked
+  against their file formats and give the same keymap. Not tested yet: a physical keyboard.
+- **Kanata**: written `.kbd` files run in Kanata 1.12's simulator and send the expected key presses.
+- **.dof and akl.gg**: twelve published layouts import, and every format example exports to both.
 
 The editor: [What is verified](/editor/verified). The format: [Status and changelog](/spec/status).
 

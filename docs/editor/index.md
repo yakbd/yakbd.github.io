@@ -19,7 +19,8 @@ inside the editor: the editor never makes a platform decision itself.
 
 ## What it does
 
-- **Open** `.kbl.json` files. MSKLC `.klc` files, CLDR keyboard XML and Windows layout DLLs open as a new, unsaved
+- **Open** `.kbl.json` files. MSKLC `.klc` files, CLDR keyboard XML, Windows layout DLLs, QMK `keymap.json` files
+  (the editor asks for the board's `info.json` and the host layout), `.dof` and akl.gg `.jsonc` files open as a new, unsaved
   layout, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
   (marked `import` in the From column) until you save.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
@@ -43,6 +44,10 @@ inside the editor: the editor never makes a platform decision itself.
   points only by typing U+.
 - **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
+- **QMK, Kanata**: `targets.qmk`, `targets.kanata` and the host table `targets.hostLayout`. **Fill from info.json…**
+  takes the board's keys from a QMK `info.json`, **Fill from a layout file…** the host table from the computer's
+  layout file (`.klc`, DLL, `.keylayout`, XKB), each as one undo step. **File › Export** writes VIA, Vial, `.dof` and
+  akl.gg files. The key panel shows a position's finger. [Targets in the editor](./targets#qmk-and-kanata)
 - **Dead keys**: the composition tables, the character each dead key stands for, and what happens without a match.
 - **Forms** for the metadata, the behaviour and each platform's build choices (Windows, macOS, Linux and the
   others), made from the format's JSON Schema. An empty field leaves the choice to the default rule. On Windows the
@@ -68,12 +73,14 @@ inside the editor: the editor never makes a platform decision itself.
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
   for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
   own, Fix applies that (for example on a file imported before 0.6.1 that names both `NumLock` and `scE045`, or
-  "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses).
+  "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After opening a Windows layout
+  DLL that the computer lists under several languages, the note offers **Fix: Pick the Language from the Layout**
+  (`yakbd convert -langid auto`).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
   file stays valid; clearing the last value of an optional object removes the object.
 - **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
-  `installer.supplies` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
+  `windows.langIdMissing` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
   PC, so Build Installer is not blocked; set it to fix the layout to one language. A bare DLL (Build) needs it.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen platform: the Windows
   installer, the macOS zip, the Linux archive, or the other targets' sources and packages. Each save dialog for
@@ -122,13 +129,13 @@ Development and rehearsal builds do not check by themselves.
 | | Windows | macOS | Linux |
 |---|---|---|---|
 | runs on | Windows, x64 and ARM64 | macOS 14.4 or later, Apple silicon and Intel | x86-64 with glibc 2.35 or later (Ubuntu 22.04+, Debian 12+, Fedora) |
-| builds for | all eight targets | all eight targets | all eight targets |
+| builds for | all ten targets | all ten targets | all ten targets |
 | style | Fluent (WinUI 3) | native macOS controls, the system menu bar | Fusion, with the desktop's theme where it has one |
 | light and dark | follows Windows | follows macOS | follows the desktop; View › Appearance forces one |
 
 Pick the platform a layout is checked and built for under **Layout › Target**, or in the list beside Validate:
 [Targets in the editor](./targets). Besides Windows, macOS and Linux the editor checks and builds for Android
-(physical and on-screen keyboards), iOS, ChromeOS and Keyman; what each target builds comes from the `yakbd` tool.
+(physical and on-screen keyboards), iOS, ChromeOS, Keyman, QMK and Kanata; what each target builds comes from the `yakbd` tool.
 
 ## More
 

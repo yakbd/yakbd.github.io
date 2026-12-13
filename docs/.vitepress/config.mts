@@ -49,6 +49,10 @@ const sidebar: DefaultTheme.Sidebar = {
       ],
     },
     {
+      text: "Programmable keyboards and Kanata",
+      items: [page("guide/qmk.md"), page("guide/via.md"), page("guide/kanata.md")],
+    },
+    {
       text: "More",
       items: [
         page("guide/updates.md"),
@@ -128,6 +132,10 @@ const sidebar: DefaultTheme.Sidebar = {
         page("spec/reference/targets-ios.md", "targets.ios"),
         page("spec/reference/targets-chromeos.md", "targets.chromeos"),
         page("spec/reference/targets-keyman.md", "targets.keyman"),
+        page("spec/reference/targets-qmk.md", "targets.hostLayout, targets.qmk"),
+        page("spec/reference/targets-kanata.md", "targets.kanata"),
+        page("spec/reference/targets-dof.md", "targets.dof"),
+        page("spec/reference/targets-akl.md", "targets.akl"),
       ],
     },
     {
@@ -142,6 +150,10 @@ const sidebar: DefaultTheme.Sidebar = {
         page("spec/ios.md"),
         page("spec/chromeos.md"),
         page("spec/keyman.md"),
+        page("spec/qmk.md"),
+        page("spec/kanata.md"),
+        page("spec/dof.md"),
+        page("spec/akl.md"),
       ],
     },
     {
@@ -156,11 +168,16 @@ const sidebar: DefaultTheme.Sidebar = {
         page("spec/coverage/kmn.md", "Keyman (.kmn)"),
         page("spec/coverage/keymantouch.md", "Keyman touch layouts"),
         page("spec/coverage/kbdgen.md", "kbdgen bundles"),
+        page("spec/coverage/qmk.md", "QMK, VIA and Vial"),
+        page("spec/coverage/kanata.md", "Kanata"),
+        page("spec/coverage/dof.md", ".dof"),
+        page("spec/coverage/akl.md", "akl.gg"),
       ],
     },
     {
       text: "On GitHub",
       items: [
+        { text: "JSON Schema 0.8", link: "https://yakbd.github.io/kbl-spec/schema/0.8/kbl.schema.json" },
         { text: "JSON Schema 0.7", link: "https://yakbd.github.io/kbl-spec/schema/0.7/kbl.schema.json" },
         { text: "JSON Schema 0.5", link: "https://yakbd.github.io/kbl-spec/schema/0.5/kbl.schema.json" },
         { text: "JSON Schema 0.4", link: "https://yakbd.github.io/kbl-spec/schema/0.4/kbl.schema.json" },
@@ -177,6 +194,7 @@ const sidebar: DefaultTheme.Sidebar = {
         page("cli/targets.md"),
         page("cli/report-file.md"),
         page("cli/kbdgen.md"),
+        page("cli/dof-akl.md"),
         page("cli/github-actions.md"),
       ],
     },

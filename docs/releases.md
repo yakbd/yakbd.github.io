@@ -10,6 +10,31 @@ One short entry per release, newest first. Downloads are always on the latest re
 [YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
 The format's own changelog is [Status and changelog](/spec/status).
 
+## Format 0.8, yakbd 0.11.0, YAKBD Editor 0.11.0 (2026-12-13): QMK, VIA, Vial, Kanata, .dof and akl.gg
+
+The editor bundles yakbd 0.11.0. A 0.4 to 0.7 file stays valid as it is; only a file that uses a new member or names a
+new kind needs 0.8.
+
+- **QMK, VIA and Vial.** `compile -target qmk` writes a QMK `keymap.json`; `convert` writes VIA `.layout.json`
+  and Vial `.vil` saved layouts and reads a `keymap.json` back. Each character is sent as the key press that types
+  it under the computer's layout, from the host table `targets.hostLayout`; `-host` fills that table from a
+  `.klc`, DLL, `.keylayout` or XKB file, `-board` the board's keys from its QMK `info.json`, and `pin` writes
+  both into the file. A `keymap.json` import takes the keymap's own layout macro from the board. Checked by firmware
+  build and host tests only. [QMK](/guide/qmk), [VIA and Vial](/guide/via), [QMK, VIA and Vial builds](/spec/qmk)
+- **Kanata.** `compile -target kanata` writes a Kanata `.kbd` through the same host table. [Kanata](/guide/kanata)
+- **`.dof` and akl.gg.** `convert` reads and writes `.dof` files and akl.gg layout `.jsonc` files: fingers
+  (`positions.<p>.finger`), custom layers, magic and repeat keys as markers and transforms, `metadata.year` and
+  `metadata.url`; a thumb that types a space is `Space`. [.dof and akl.gg files](/cli/dof-akl)
+- **Format 0.8** adds `targets.hostLayout`, `targets.qmk`, `targets.kanata`, `targets.dof`, `targets.akl`,
+  `positions.<p>.finger`, `metadata.year`, `metadata.url`, 50 loss kinds and 18 default rules.
+  [Compatibility](/spec/compatibility)
+- **Editor.** Format 0.8. The page **QMK, Kanata** fills the board from a QMK `info.json` and the host table from a
+  layout file; **File › Export** writes VIA, Vial, `.dof` and akl.gg files; **File › Open** converts `keymap.json`,
+  `.dof` and akl.gg `.jsonc` files; the key panel shows a position's finger. After opening a Windows layout DLL
+  that the computer lists under several languages, the Problems note offers **Fix: Pick the Language from the
+  Layout** (`yakbd convert -langid auto`). The last layer tab no longer leaves a gap before the scroll arrows.
+  [Targets in the editor](/editor/targets#qmk-and-kanata)
+
 ## Format 0.7.1, yakbd 0.10.1, YAKBD Editor 0.10.1 (2026-12-09): the Windows language is a warning
 
 The editor bundles yakbd 0.10.1. The 0.7 schema is unchanged; files stay as they are.

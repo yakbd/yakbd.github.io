@@ -12,13 +12,15 @@ platform cannot hold) and every choice taken from a default rule. A command with
 ## 1. Get a `.kbl.json` file
 
 Convert the layout you have. yakbd reads MSKLC `.klc` files, CLDR keyboard XML, macOS `.keylayout` files, XKB
-symbols files, installed Windows layout DLLs, Android `.kcm` files, Keyman `.kmn` sources and touch layouts, and
-kbdgen bundles ([kbdgen bundles](/cli/kbdgen)):
+symbols files, installed Windows layout DLLs, Android `.kcm` files, Keyman `.kmn` sources and touch layouts,
+kbdgen bundles ([kbdgen bundles](/cli/kbdgen)), QMK `keymap.json` files ([QMK](./qmk)), and `.dof` and akl.gg layout
+files ([.dof and akl.gg](/cli/dof-akl)):
 
 ```sh
 yakbd convert my-layout.klc my-layout.kbl.json          # or .xml, .keylayout, kbdmine.dll
 yakbd convert -from xkb symbols-file my-layout.kbl.json # XKB files have no suffix
 yakbd convert my-layout.kmn my-layout.kbl.json          # or .kcm, a .kps package, a .kbdgen bundle
+yakbd convert my-layout.dof my-layout.kbl.json          # or an akl.gg .jsonc
 ```
 
 Or start from one of the [examples](https://github.com/yakbd/kbl-spec/tree/main/examples), or open a file in the
@@ -27,7 +29,8 @@ Or start from one of the [examples](https://github.com/yakbd/kbl-spec/tree/main/
 ## 2. Build it
 
 Pick the platform with `-target`: `windows` (the default of `compile` and `installer`), `macos`, `xkb` (Linux),
-`chromeos`, `android` (physical keyboards), `androidime` (Android on-screen keyboard), `ios` or `keyman`.
+`chromeos`, `android` (physical keyboards), `androidime` (Android on-screen keyboard), `ios`, `keyman`, `qmk`
+(a programmable keyboard's `keymap.json`; VIA and Vial saved layouts through `convert`) or `kanata`.
 `validate` shows the build's report without writing anything;
 `installer` writes the file you hand out.
 
@@ -69,6 +72,17 @@ yakbd validate -target keyman my-layout.kbl.json
 yakbd compile -target keyman -o out my-layout.kbl.json   # the .kmp, when Keyman's compiler kmc is installed
 ```
 
+```sh [QMK, VIA, Vial]
+yakbd pin -target qmk -board info.json -host us.klc my-layout.kbl.json   # the board and the host table, into the file
+yakbd compile -target qmk my-layout.kbl.json                # keymap.json
+yakbd convert my-layout.kbl.json my-layout.layout.json      # VIA; my-layout.vil for Vial
+```
+
+```sh [Kanata]
+yakbd validate -target kanata -host us.klc my-layout.kbl.json
+yakbd compile -target kanata -host us.klc my-layout.kbl.json   # <id>.kbd
+```
+
 :::
 
 For Windows, without `targets.windows.registration.langId` (a file not read from a `.klc` file or a DLL),
@@ -101,6 +115,11 @@ default into it, ready to edit (see [Targets](/cli/targets)).
   `Keyboard/` files; run it in the simulator, or on your own iPhone or iPad with your Apple account, then add the
   keyboard in Settings, General, Keyboard. More in the [iOS guide](./ios).
 - **Keyman**: open the `.kmp` with Keyman, or `km-package-install` it on Linux. More in the [Keyman guide](./keyman).
+- **QMK, VIA, Vial**: build and flash the firmware with QMK from the `keymap.json`, or load the saved layout in VIA
+  or Vial. The keyboard types the layout while the computer's layout is the host layout of the file. More in the
+  [QMK guide](./qmk) and [VIA and Vial](./via).
+- **Kanata**: run Kanata with the `.kbd` file, with the host layout selected on the computer. More in the
+  [Kanata guide](./kanata).
 
 YAKBD publishes nothing signed, and it signs nothing for you: your Android or iOS app, its ids, version and signing
 are yours. Installing on an iPhone or iPad needs your own Apple account: a free Apple ID for your own devices, a paid Apple Developer Program membership for

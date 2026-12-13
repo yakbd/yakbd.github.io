@@ -1,6 +1,6 @@
 ---
 title: The .kbl.json format
-description: "Overview of the .kbl.json keyboard-layout format, version 0.7: why it exists, an example, how to validate a file, and the documents."
+description: "Overview of the .kbl.json keyboard-layout format, version 0.8: why it exists, an example, how to validate a file, and the documents."
 ---
 
 # The .kbl.json format
@@ -89,6 +89,7 @@ normative text: where the two differ, the specification wins.
 The JSON Schema (draft 2020-12) of each version is published at its own address, which is also its `$id` and the
 value of `$schema` in a file of that version:
 
+- `https://yakbd.github.io/kbl-spec/schema/0.8/kbl.schema.json` (0.8)
 - `https://yakbd.github.io/kbl-spec/schema/0.7/kbl.schema.json` (0.7)
 - `https://yakbd.github.io/kbl-spec/schema/0.6/kbl.schema.json` (0.6)
 - `https://yakbd.github.io/kbl-spec/schema/0.5/kbl.schema.json` (0.5)
@@ -107,8 +108,11 @@ same file).
 
 ## Versions
 
-The format is **0.7**, which is 0.6 with eight more loss kinds, one more default rule and maxima for six integers:
-every refusal has a way through the file ([loss kinds](./format#173-loss-kinds), [Compatibility](./compatibility)).
+The format is **0.8**, which is 0.7 with the targets QMK (`keymap.json`, VIA, Vial) and Kanata through a host table
+(`targets.hostLayout`, `targets.qmk`, `targets.kanata`), the formats `.dof` and akl.gg (`targets.dof`,
+`targets.akl`), a finger per position, `metadata.year` and `metadata.url` ([QMK, VIA and Vial builds](./qmk),
+[Kanata builds](./kanata), [Compatibility](./compatibility)). 0.7 is 0.6 with eight more loss kinds, one more default
+rule and maxima for six integers: every refusal has a way through the file ([loss kinds](./format#173-loss-kinds)).
 0.6 is 0.5 with one more loss kind, `klc.importPinsDropped` (a `.klc` export of a layout imported from a DLL is
 written with a warning). 0.5 is 0.4 with one more member: `targets.windows.indicatorIcon`, a Windows layout's own
 icon in the taskbar's input indicator ([Windows builds](./windows#22-indicator-icon-05)). 0.4 is the platform-neutral
@@ -116,9 +120,9 @@ layout with touch layers, and the targets Windows, macOS, Linux (XKB), Android (
 iOS, ChromeOS and Keyman. The value of `kbl` changes only when the
 format changes, not with each release of yakbd or the editor.
 
-A 0.4, 0.5 or 0.6 file stays valid as it is and becomes a 0.7 file by changing `"kbl"` and `"$schema"` to the 0.7
-address above; a file that uses no member or kind of a later version may stay at its version. yakbd 0.10.0 and the
-editor 0.10.0 read all four.
+A 0.4 to 0.7 file stays valid as it is and becomes a 0.8 file by changing `"kbl"` and `"$schema"` to the 0.8
+address above; a file that uses no member or kind of a later version may stay at its version. yakbd 0.11.0 and the
+editor 0.11.0 read all five.
 
 0.4 replaces the earlier previews 0.1 to 0.3, which are withdrawn: yakbd and the editor do not read them. An
 older file becomes a 0.4 file by changing `"kbl"` to `"0.4"` and `"$schema"` to the 0.4 address above; it then
@@ -141,7 +145,9 @@ changelog: [Status and changelog](./status).
 | [iOS builds](./ios) | how a file becomes the sources of one keyboard extension for your own app |
 | [ChromeOS builds](./chromeos) | how a file becomes an input-method extension |
 | [Keyman builds](./keyman) | how a file becomes a Keyman package |
-| Coverage: [CLDR](./coverage/cldr-keyboard3), [Windows](./coverage/windows), [macOS](./coverage/macos), [XKB](./coverage/xkb), [Android .kcm](./coverage/kcm), [ChromeOS](./coverage/chromeos), [Keyman .kmn](./coverage/kmn), [Keyman touch layouts](./coverage/keymantouch), [kbdgen](./coverage/kbdgen) | every part of each format and where it goes in `.kbl.json` |
+| [QMK, VIA and Vial builds](./qmk), [Kanata builds](./kanata) | how a file becomes a QMK `keymap.json`, a VIA or Vial saved layout, or a Kanata `.kbd`, through the host table; how a `keymap.json` is read |
+| [.dof files](./dof), [akl.gg files](./akl) | the cells, fingers and pins of `.dof` and akl.gg layout files |
+| Coverage: [CLDR](./coverage/cldr-keyboard3), [Windows](./coverage/windows), [macOS](./coverage/macos), [XKB](./coverage/xkb), [Android .kcm](./coverage/kcm), [ChromeOS](./coverage/chromeos), [Keyman .kmn](./coverage/kmn), [Keyman touch layouts](./coverage/keymantouch), [kbdgen](./coverage/kbdgen), [QMK, VIA and Vial](./coverage/qmk), [Kanata](./coverage/kanata), [.dof](./coverage/dof), [akl.gg](./coverage/akl) | every part of each format and where it goes in `.kbl.json` |
 | [Design decisions](./decisions) | the decisions behind the format, numbered, each with its reason |
 | [Compatibility](./compatibility) | what 0.x promises |
 | [The documentation as plain files](./ai-tools) | the whole format documentation as one Markdown file or one JSON file |

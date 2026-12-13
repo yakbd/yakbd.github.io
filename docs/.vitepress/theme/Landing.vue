@@ -22,6 +22,9 @@ const platforms = [
   { name: "Android", state: "today", href: "/guide/android", text: "A physical-keyboard layout and an on-screen keyboard, each as sources and resources for your own app." },
   { name: "iOS", state: "today", href: "/guide/ios", text: "The sources of an on-screen keyboard extension, to add to your own app in Xcode on a Mac." },
   { name: "Keyman", state: "today", href: "/guide/keyman", text: "A Keyman package built with Keyman's compiler, with touch layers too. Reads and writes .kmn and touch layouts." },
+  { name: "QMK, VIA and Vial", state: "today", href: "/guide/qmk", text: "A keymap.json for a programmable keyboard, and VIA and Vial saved layouts, typing through the computer's own layout. Reads keymap.json." },
+  { name: "Kanata", state: "today", href: "/guide/kanata", text: "A Kanata .kbd configuration that sends, for each character, the key press that types it under the computer's own layout." },
+  { name: ".dof and akl.gg", state: "today", href: "/cli/dof-akl", text: "Reads and writes .dof files and akl.gg layout files, with fingers, custom layers, magic and repeat keys." },
 ];
 
 const docs = [
@@ -46,13 +49,13 @@ const docs = [
           to date by anyone, without depending on a single vendor's tool.
         </p>
         <p class="today">
-          <strong>Today: Windows, macOS, Linux, ChromeOS, Android, iOS and Keyman.</strong>
+          <strong>Today: Windows, macOS, Linux, ChromeOS, Android, iOS, Keyman, QMK, VIA, Vial, Kanata, .dof and akl.gg.</strong>
         </p>
         <div class="actions">
           <a class="btn primary" :href="withBase('/guide/')">Install</a>
           <a class="btn" :href="withBase('/guide/quick-start')">Quick start</a>
         </div>
-        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.7</p>
+        <p class="meta">Runs on Windows, macOS and Linux · free and open source (MIT-0) · format 0.8</p>
       </div>
 
       <figure class="keyfig" aria-labelledby="keyfig-caption">
@@ -102,6 +105,7 @@ const docs = [
             <li><strong>XKB</strong> symbols and Compose files from Linux</li>
             <li><strong>.kcm</strong> key character map from Android</li>
             <li><strong>Keyman</strong> .kmn source and touch layout, <strong>kbdgen</strong> bundle</li>
+            <li><strong>QMK</strong> keymap.json, <strong>.dof</strong> and <strong>akl.gg</strong> layout files</li>
           </ul>
         </li>
         <li class="arrow" aria-hidden="true">
@@ -124,6 +128,8 @@ const docs = [
             <li>A <strong>ChromeOS</strong> input-method extension</li>
             <li><strong>Android</strong> and <strong>iOS</strong> keyboard sources for your own app</li>
             <li>A <strong>Keyman</strong> package</li>
+            <li>A <strong>QMK</strong> keymap.json, <strong>VIA</strong> and <strong>Vial</strong> saved layouts, a <strong>Kanata</strong> configuration</li>
+            <li><strong>.dof</strong> and <strong>akl.gg</strong> layout files</li>
             <li>A <strong>report</strong> of every loss and every default used</li>
           </ul>
         </li>
@@ -653,7 +659,7 @@ section + section {
 .platform.today {
   grid-column: span 3;
 }
-/* Seven cards: four in the first row, three in the second. */
+/* Ten cards: four in the first row, then rows of three. */
 .platform.today:nth-child(n + 5) {
   grid-column: span 4;
 }

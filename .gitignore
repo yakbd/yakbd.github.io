@@ -12,6 +12,9 @@ docs/guide/android.md
 docs/guide/ios.md
 docs/guide/chromeos.md
 docs/guide/keyman.md
+docs/guide/qmk.md
+docs/guide/via.md
+docs/guide/kanata.md
 docs/guide/updates.md
 docs/guide/code-signing-policy.md
 docs/cli/index.md
@@ -23,6 +26,7 @@ docs/cli/installer-cli.md
 docs/cli/cldr.md
 docs/cli/dll-import.md
 docs/cli/kbdgen.md
+docs/cli/dof-akl.md
 docs/cli/github-actions.md
 docs/cli/release.md
 docs/editor/targets.md
@@ -60,6 +64,10 @@ docs/spec/reference/targets-androidime.md
 docs/spec/reference/targets-ios.md
 docs/spec/reference/targets-chromeos.md
 docs/spec/reference/targets-keyman.md
+docs/spec/reference/targets-qmk.md
+docs/spec/reference/targets-kanata.md
+docs/spec/reference/targets-dof.md
+docs/spec/reference/targets-akl.md
 docs/spec/windows.md
 docs/spec/windows-install.md
 docs/spec/macos.md
@@ -69,6 +77,10 @@ docs/spec/androidime.md
 docs/spec/ios.md
 docs/spec/chromeos.md
 docs/spec/keyman.md
+docs/spec/qmk.md
+docs/spec/kanata.md
+docs/spec/dof.md
+docs/spec/akl.md
 docs/spec/coverage/cldr-keyboard3.md
 docs/spec/coverage/windows.md
 docs/spec/coverage/macos.md
@@ -78,6 +90,10 @@ docs/spec/coverage/chromeos.md
 docs/spec/coverage/kmn.md
 docs/spec/coverage/keymantouch.md
 docs/spec/coverage/kbdgen.md
+docs/spec/coverage/qmk.md
+docs/spec/coverage/kanata.md
+docs/spec/coverage/dof.md
+docs/spec/coverage/akl.md
 docs/spec/compatibility.md
 docs/spec/status.md
 docs/spec/decisions.md
