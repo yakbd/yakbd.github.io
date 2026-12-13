@@ -11,6 +11,12 @@ One short entry per release, newest first. Downloads are always on the latest re
 The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
 are withdrawn: their files, tools and promises do not carry over to 0.12.
 
+## yakbd 0.12.1, YAKBD Editor 0.12.1 (2026-12-13): the setup wizard says what it will do
+
+The setup wizard's ready page, its main button and its last page say **Upgrade**, **Repair**, **Change** or
+**Remove**, from what the ticked boxes will do; when nothing would change, the button is disabled. The editor
+bundles yakbd 0.12.1. [Installer command line](/cli/installer-cli#125-the-wizard)
+
 ## Format 0.12, yakbd 0.12.0, YAKBD Editor 0.12.0 (2026-12-13): a file builds only the targets it adds
 
 A reset of the format, the tool and the editor. Format 0.12 replaces 0.4 to 0.8, which are withdrawn with their

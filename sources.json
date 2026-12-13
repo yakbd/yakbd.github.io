@@ -1,10 +1,10 @@
 {
   "$comment": "Reference pages of this site come from these repositories at these exact commits (scripts/fetch-docs.mjs). To update one, change it in its repository, then change the commit here. Guide pages written for this site live in docs/ instead; AGENTS.md says which is which.",
   "repos": {
-    "yakbd-cli": "dd170eee619654db2de53ff26b9985f0851737ab",
+    "yakbd-cli": "e5610ccef1e77522158358cdf0a09807b9c851ab",
     "kbl-spec": "5156c299ef2f247257478a0cacff6fecc124069f",
     ".github": "dfafbd246e8f1b3f687eb3c95c8b8822f0064a82",
-    "yakbd-gui": "9cf80333a23c93d1b1547b1dcd4ce5545ee65f71"
+    "yakbd-gui": "3c6581c8871669d69857aa2c23ceee8b8f779028"
   },
   "renamed": { "kbl-gui": "yakbd-gui" },
   "pages": [
