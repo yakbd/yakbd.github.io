@@ -188,7 +188,7 @@ const docs = [
         <div class="terminal">
           <pre aria-label="Example: three commands and the start of a report"><code><span class="p">$</span> yakbd convert my-layout.klc my-layout.kbl.json
 <span class="dim"># the file adds the targets windows and klc, from its source</span>
-<span class="p">$</span> yakbd validate -windows my-layout.kbl.json
+<span class="p">$</span> yakbd validate -target windows my-layout.kbl.json
 <span class="dim">0 error(s), 1 warning(s), 17 accepted, 0 info; 3 loss(es), 15 default(s) used</span>
 <span class="warn">/positions/NumpadDecimal: warning (loss):</span> NumpadDecimal has outputs with Shift; Windows turns Shift+number pad into navigation
 <span class="p">$</span> yakbd installer my-layout.kbl.json

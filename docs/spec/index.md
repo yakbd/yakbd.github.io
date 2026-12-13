@@ -28,6 +28,8 @@ A `.kbl.json` file has two parts:
   format cannot express, and its member holds the settings only it reads. Where a member is silent, that target's
   documented default rules apply.
 
+For every target:
+
 - **Losses are reported.** When a target cannot hold part of a layout, the tool lists exactly what was dropped or
   changed, by kind of loss. The file says per kind whether that is an error, a warning or fine (`onLoss`).
 - **Files are self-contained.** The layout data never refers to another file.

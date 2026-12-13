@@ -81,12 +81,13 @@ added one by one, each with its own page of settings. Checking, converting and b
   notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
   for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
-  own, Fix applies that (for example "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After opening a Windows layout
+  own, Fix applies that (for example "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After importing a Windows layout
   DLL that the computer lists under several languages, the note offers **Fix: Pick the Language from the Layout**
   (`yakbd convert -langid auto`).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
-  file stays valid; clearing the last value of an optional object removes the object.
+  file stays valid; clearing the last value of an optional object removes the object, except a target's own
+  member, which stays added.
 - **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
   `windows.langIdMissing` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
   PC, so Build Installer is not blocked; set it to fix the layout to one language. A bare DLL (Build) needs it.
