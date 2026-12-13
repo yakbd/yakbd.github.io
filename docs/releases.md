@@ -11,6 +11,11 @@ One short entry per release, newest first. Downloads are always on the latest re
 The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
 are withdrawn: their files, tools and promises do not carry over to 0.12.
 
+## yakbd 0.12.2 (2026-12-13): the editor box can be ticked again
+
+In `yakbd-cli-setup.exe` on a computer with YAKBD Editor, the editor's box, once unticked, can be ticked again: ticked
+keeps the editor, unticked removes it. [Installer command line](/cli/installer-cli#125-the-wizard)
+
 ## yakbd 0.12.1, YAKBD Editor 0.12.1 (2026-12-13): the setup wizard says what it will do
 
 The setup wizard's ready page, its main button and its last page say **Upgrade**, **Repair**, **Change** or
