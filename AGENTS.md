@@ -24,6 +24,11 @@ npm run check:external   # after a build: request every external link once (yakb
 Fix a fetched page in its own repository, never in `docs/` here: the fetched files are git-ignored and overwritten
 on every build. A footer on each fetched page names its source and commit.
 
+## Writing
+
+Site prose is edited with the humanizer skill in `.claude/skills/humanizer/`. The house rules win over it: docs say
+what a thing does, never what it is for; facts stay unchanged; headings stay as they are (their anchors are linked).
+
 ## Where to look
 
 | task | file |
