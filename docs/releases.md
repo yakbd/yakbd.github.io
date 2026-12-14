@@ -11,6 +11,13 @@ One short entry per release, newest first. Downloads are always on the latest re
 The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
 are withdrawn: their files, tools and promises do not carry over to 0.12.
 
+## Specification v0.12.1, YAKBD Editor 0.12.2 (2026-12-14): plainer help texts
+
+The specification `v0.12.1` re-issues format 0.12 with the schema descriptions and reference pages worded more
+plainly. Validation is unchanged, and `v0.12.0` is withdrawn. [Status and changelog](/spec/status)
+
+The editor's field help texts and tooltips use the new wording. The editor bundles yakbd 0.12.2.
+
 ## yakbd 0.12.2 (2026-12-13): the editor box can be ticked again
 
 In `yakbd-cli-setup.exe` on a computer with YAKBD Editor, the editor's box, once unticked, can be ticked again: ticked
