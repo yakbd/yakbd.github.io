@@ -24,13 +24,13 @@ A `.kbl.json` file has two parts:
   of it.
 - **The targets** are the members of `targets`, one per build target or file format the file adds
   (`targets.windows`, `targets.macos`, `targets.qmk`, `targets.dof` and the others). Only an added target is built
-  or written; `{}` adds one. Each target is a translation of the layout into its own format: it loses what that
+  or written, and `{}` adds one. Each target is a translation of the layout into its own format: it loses what that
   format cannot express, and its member holds the settings only it reads. Where a member is silent, that target's
   documented default rules apply.
 
 For every target:
 
-- **Losses are reported.** When a target cannot hold part of a layout, the tool lists exactly what was dropped or
+- **Losses are reported.** When a target cannot hold part of a layout, the tool lists what was dropped or
   changed, by kind of loss. The file says per kind whether that is an error, a warning or fine (`onLoss`).
 - **Files are self-contained.** The layout data never refers to another file.
 - **Defaults can be written into the file.** `yakbd pin` writes the result of every default rule of an added target
@@ -82,7 +82,7 @@ shortened (`…` marks what is left out):
   each default it used. A build for any other target is refused until the file adds it.
 
 More [example files](./reference/examples) show AltGr and dead keys, a layout imported from CLDR, most Windows
-features, the macOS Option layer, Linux Caps Lock handling and touch layouts; each [reference](./reference/) page
+features, the macOS Option layer, Linux Caps Lock handling and touch layouts. Each [reference](./reference/) page
 has one more, with the lines it is about marked.
 
 ## Every member
@@ -113,7 +113,7 @@ what it loses.
 
 ## Versions
 
-The format is **0.12**, a reset: it replaces the versions 0.4 to 0.8, which are withdrawn, and yakbd and the editor
+The format is **0.12**, a reset: it replaces the versions 0.4 to 0.8, which are withdrawn. yakbd and the editor
 read 0.12 files only, from their version 0.12.0 on. The numbers 0.9 to 0.11 are not used. What changed from 0.8:
 
 - A target is built or written only when the file adds it under `targets`; in 0.8 every target could be built from
@@ -128,8 +128,8 @@ There is no conversion tool. A file of an earlier version is brought to 0.12 by 
 `$schema`, a member for each target it builds, and the moved members ([Editing recipes](./recipes)). The value of
 `kbl` changes only when the format changes, not with each release of yakbd or the editor.
 
-What stays stable and how changes are announced: [Compatibility](./compatibility). What is tested and the
-changelog: [Status and changelog](./status).
+[Compatibility](./compatibility) says what stays stable and how changes are announced.
+[Status and changelog](./status) says what is tested and has the changelog.
 
 ## The documents
 

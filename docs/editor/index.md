@@ -6,9 +6,9 @@ description: "The YAKBD Editor: a desktop editor for .kbl.json layout files that
 # YAKBD Editor
 
 The YAKBD Editor is a desktop editor for `.kbl.json` layout files, for Windows, macOS and Linux. It shows the layout
-as a keyboard, layer by layer, and lets you change what each key types, the dead keys and the metadata. Targets are
-added one by one, each with its own page of settings. Checking, converting and building are done by the
-[`yakbd` tool](/guide/), which ships inside the editor: the editor never makes a platform decision itself.
+as a keyboard, layer by layer, and lets you change what each key types, the dead keys and the metadata. You add
+targets one by one, each with its own page of settings. The [`yakbd` tool](/guide/), which ships inside the
+editor, does the checking, converting and building. The editor never makes a platform decision itself.
 
 [Download the editor](/guide/#download) · [Latest release](https://github.com/yakbd/yakbd-gui/releases/latest)
 
@@ -26,19 +26,19 @@ added one by one, each with its own page of settings. Checking, converting and b
   macOS `.keylayout` files, XKB symbols files, Android `.kcm` files, Keyman sources, touch layouts and packages,
   kbdgen bundles, QMK `keymap.json` files (the editor asks for the board's `info.json` and the host layout), `.dof`
   and akl.gg `.jsonc` files. The result is a new, unsaved layout that adds the target of its source format and no
-  other, with the report of what the conversion changed: its warnings and losses stay in Problems, Losses and All
+  other, with the report of what the conversion changed. That report's warnings and losses stay in Problems, Losses and All
   (marked `import` in the From column) until you save.
 - **Layout › Add Build Target…** (also under the left menu) lists the targets the file does not add yet, each with what it needs from you, and adds the
-  one you pick with its default rules; its page opens, and Problems shows what that target loses. **Layout › Remove Target…**
+  one you pick with its default rules. Its page opens, and Problems shows what that target loses. **Layout › Remove Target…**
   takes a target out of the file. A target whose fields you clear stays added. Build, Pin and Export list only the
   added targets.
 - **Save** writes your edits and nothing else: an untouched file saves byte for byte, and an edit changes only the
   lines of the edited value, in the file's own formatting.
 - **Keyboard**: the layout on a full-size keyboard picture (function row, navigation keys, arrows and number pad;
   the ISO or ANSI Enter key as the layout's form has it), one layer at a time. Dead keys, keys that fall back to the
-  layer without Caps Lock, and keys that type nothing are marked; a legend under the keyboard says what the dark
+  layer without Caps Lock, and keys that type nothing are marked, and a legend under the keyboard says what the dark
   modifier keys mean. **Show all keys** (beside the layer tabs) also shows the keys the layout does not use yet (F13–F24 above F1–F12, and
-  others), so you can give them output without editing JSON. The volume keys sit above Print Screen–Pause and the
+  others), and you can give them output there without editing JSON. The volume keys sit above Print Screen–Pause and the
   number pad's extra keys on a line above the pad; other keys (media, browser, launch, system, international, scan
   codes without a key name) follow below the keyboard in groups. A position known only by its scan code that types
   nothing shows only with Show all keys. Arrow keys move between keys, Enter edits.
@@ -48,9 +48,9 @@ added one by one, each with its own page of settings. Checking, converting and b
   and a dead key's Stands for and composition fields) opens a small window of its own. Search by Unicode name words
   (tilde, vulgar fraction one sixth), by code point (U+0060, 0x60, 60) or paste a character; combining marks show on
   a dotted circle. Enter, double-click or Insert adds it to the field that had the focus last, for the key selected
-  then (Code points: U+XXXX appended; Text: the character), one undo step each. Recent picks come first; Esc closes;
-  the window keeps its size and place. Names: Unicode 18.0.0 (as yakbd); controls, private use and unassigned code
-  points only by typing U+.
+  then (Code points: U+XXXX appended; Text: the character), one undo step each. Recent picks come first. Esc closes
+  the window, which keeps its size and place. The names are those of Unicode 18.0.0 (as in yakbd). Controls, private
+  use and unassigned code points are found only by typing U+.
 - **Touch Layout**: the on-screen keyboards (Android, iOS, Keyman touch): rows, key sizes, long-press popups and
   flicks, with a key panel and **Derive from Hardware**. [The Touch Layout page](./touch)
 - **QMK**, **Kanata** and **Host Layout** pages: QMK and Kanata when the file adds them, Host Layout (the table
@@ -67,30 +67,30 @@ added one by one, each with its own page of settings. Checking, converting and b
   PNG into an `.ico` with every size Windows uses; its warnings (not square, too small, sizes missing) show in the
   section and in Problems. A preview shows the icon at 100–200 % on a light and a dark taskbar. Placement: in the
   layout DLL (default) or as a separate `.ico` that can be replaced without a restart; **Save icon as…** and
-  **Remove**. The icon shows for the installing user after signing out and in; Microsoft does not document this, so
+  **Remove**. The icon shows for the installing user after signing out and in. Microsoft does not document this, so
   it is best effort ([Windows builds](/spec/windows),
   [Windows installation](/spec/windows-install)).
   [Targets in the editor](./targets#taskbar-icon-windows)
 - **JSON**: any part of the file as JSON, for what the forms do not cover. The address may be dotted
   (`hardware.layers.0`) or a JSON Pointer with or without the leading `/`. Indentation follows the nesting and is not
-  text (Copy gives indented JSON); Enter at the end of a member adds the missing comma. Changes not yet applied are
+  text (Copy gives indented JSON). Enter at the end of a member adds the missing comma. Changes not yet applied are
   marked: added lines green (`+`), changed values yellow (`~`) with the old value struck through, removed lines red
   and struck through (`−`), until Apply or Revert. [The JSON page](./json-page)
-- **Problems**: `yakbd validate` runs for the chosen target shortly after every change; each problem, loss and
+- **Problems**: `yakbd validate` runs for the chosen target shortly after every change. Each problem, loss and
   defaulted choice links to the field it concerns. The Problems tab lists errors and warnings (yakbd's information
-  notes are under All); long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
+  notes are under All). Long messages wrap, and the panel keeps the height you drag it to. **Pin Defaults** writes those choices into the file. When the
   selected problem has a one-step repair, a **Fix** button does it as one undo step (for example "Fix: Add subType 0"
-  for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"); when yakbd reports a repair of its
+  for a `keyboardType` with only a type, or "Fix: Remove the empty keyboardType"). When yakbd reports a repair of its
   own, Fix applies that (for example "Fix: Set dllName" when `targets.windows.dllName` is a name Windows already uses). After importing a Windows layout
   DLL that the computer lists under several languages, the note offers **Fix: Pick the Language from the Layout**
   (`yakbd convert -langid auto`).
 - **Required members are filled in**: setting a value inside an object that does not exist yet (such as picking a
   Windows keyboard type) also writes that object's other required members with their defaults (`subType` 0), so the
-  file stays valid; clearing the last value of an optional object removes the object, except a target's own
+  file stays valid. Clearing the last value of an optional object removes the object, except a target's own
   member, which stays added.
 - **What an installer supplies is a warning**: a Windows layout without `registration.langId` shows the warning
   `windows.langIdMissing` in Problems. Leaving it out is a supported choice: the installer chooses the language on the
-  PC, so Build Installer is not blocked; set it to fix the layout to one language. A bare DLL (Build) needs it.
+  PC, so Build Installer is not blocked. Setting it ties the layout to one language. A bare DLL (Build) needs it.
 - **Build** and **Build Installer** run `yakbd compile` and `yakbd installer` for the chosen added target: the Windows
   installer, the macOS zip, the Linux archive, or the other targets' sources and packages. Each save dialog for
   built files starts in the folder you last used for it, the first time in your Downloads folder (never in the
@@ -104,9 +104,9 @@ added one by one, each with its own page of settings. Checking, converting and b
 ## Update checks
 
 Once a day, when it starts, the editor asks the `yakbd` tool beside it whether a newer editor release exists
-(`yakbd version -check`, which fetches the small `release.json` of the newest release from GitHub; nothing about you
-or your layouts is sent). Downloading the update is the `yakbd` tool's work too (`yakbd version -check -download`);
-the editor itself uses no network. When there is a newer release, a bar above the layout says so:
+(`yakbd version -check`, which fetches the small `release.json` of the newest release from GitHub).
+Nothing about you or your layouts is sent. The `yakbd` tool also downloads the update
+(`yakbd version -check -download`). The editor itself uses no network. When there is a newer release, a bar above the layout says so:
 
 <figure class="shot">
   <img class="only-light" src="/images/editor-update-light.png" alt="The bar above the layout: a newer YAKBD Editor is available, with Download and install and Dismiss">
@@ -119,16 +119,16 @@ the editor itself uses no network. When there is a newer release, a bar above th
   - **Install now** (Windows, macOS) asks you to save unsaved changes, starts the setup (Windows) or opens the disk
     image (macOS: drag the editor to Applications), and closes the editor, so no restart is needed afterwards. If
     YAKBD Editor still runs when the setup is about to change files, the setup asks you to close it (Retry, Cancel).
-  - **Start the new version** (Linux AppImage) starts the new AppImage and closes this one; the old file stays, delete
+  - **Start the new version** (Linux AppImage) starts the new AppImage and closes this one; the old file stays. Delete
     it when the new one works. An editor that does not run as an AppImage shows **Download**, which opens the release
     page.
   - **Show in folder** opens your Downloads folder.
   - If the download fails, the bar says why, with **Open release page**.
-- **Dismiss** hides the bar; that version is not announced again.
+- **Dismiss** hides the bar, and that version is not announced again.
 - **Help › Check for Updates…** checks at once and shows the answer in the same bar: a newer version, "up to date",
   or why the check failed (for example no network).
 - **Preferences › Updates › Check for updates automatically** (on by default) turns the daily check off.
-  Its default for every user of the computer is a system-wide setting: [Update checks](/guide/updates) has the
+  Its default for every user of the computer is a system-wide setting. [Update checks](/guide/updates) has the
   address that is asked, what is sent, and the system-wide setting for each platform.
 
 Development and rehearsal builds do not check by themselves.
@@ -143,8 +143,8 @@ Development and rehearsal builds do not check by themselves.
 | light and dark | follows Windows | follows macOS | follows the desktop; View › Appearance forces one |
 
 Pick which of the file's added targets a layout is checked and built for under **Layout › Target**, or in the list
-beside Validate: [Targets in the editor](./targets). The targets are Windows, macOS, Linux, Android (physical and
-on-screen keyboards), iOS, ChromeOS, Keyman, QMK and Kanata; what each target builds comes from the `yakbd` tool.
+beside Validate (see [Targets in the editor](./targets)). The targets are Windows, macOS, Linux, Android (physical and
+on-screen keyboards), iOS, ChromeOS, Keyman, QMK and Kanata. What each target builds comes from the `yakbd` tool.
 
 ## More
 

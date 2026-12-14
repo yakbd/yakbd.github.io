@@ -146,9 +146,9 @@ export async function finishLlmFiles({ dist, srcDir, nav, sidebar, history }) {
   const out = [
     "# YAKBD",
     "",
-    "> YAKBD is an open-source keyboard layout designer. One `.kbl.json` file (an open JSON format, version 0.12) defines a layout; its `targets` member adds the build targets and file formats it is built for, each a translation with its own settings that reports what it loses. Only an added target is built (`{}` adds one with its default rules; otherwise `target.notAdded`). The targets are Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, QMK, VIA, Vial and Kanata for programmable keyboards, and `.klc`, CLDR, `.dof`, akl.gg and kbdgen files. The `yakbd` command-line tool converts, checks and builds it, and the YAKBD Editor edits it on the desktop.",
+    "> YAKBD is an open-source keyboard layout designer. One `.kbl.json` file (an open JSON format, version 0.12) defines a layout. Its `targets` member adds the build targets and file formats it is built for, each a translation with its own settings that reports what it loses. Only an added target is built (`{}` adds one with its default rules), and a build for any other target is refused with `target.notAdded`. The targets are Windows, macOS, Linux, Android, iOS, ChromeOS and Keyman, QMK, VIA, Vial and Kanata for programmable keyboards, and `.klc`, CLDR, `.dof`, akl.gg and kbdgen files. The `yakbd` command-line tool converts, checks and builds it, and the YAKBD Editor edits it on the desktop.",
     "",
-    "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`); the links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`; `yakbd validate -target <target> <file>` also checks that it builds for that added target.",
+    "Every page is also served as Markdown (`<address>.md`, a folder `<folder>/index.md`). The links below point there, each page once. The specification (`/spec/format`) is normative; the reference pages are generated from the schema. `yakbd validate <file>` checks the format and runs the file's `tests`. `yakbd validate -target <target> <file>` also checks that it builds for that added target.",
     "",
     "## Start here to edit a layout",
     "",

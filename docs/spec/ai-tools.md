@@ -13,7 +13,7 @@ browser. They hold the same text as the pages, generated from the same sources a
 
 [`https://yakbd.github.io/llms.txt`](/llms.txt) is the index of the site in the [llms.txt](https://llmstxt.org/)
 format: a short summary, then every page with one line on what it holds. Its first section, "Start here to edit a
-layout", lists the few pages to read before changing a file, with their size in tokens; the next one lists the files
+layout", lists the few pages to read before changing a file, with their size in tokens. The next one lists the files
 about the format. Every other file is linked from it.
 
 [Editing recipes](./recipes) is the page those lists start with: what to read, what to ask the person (which
@@ -53,7 +53,7 @@ inside the copies is a full address.
 
 `kbl-docs.json` (`"format": "kbl-docs/1"`) has these members:
 
-- `schema`: the published JSON Schema of `.kbl.json` 0.12, unchanged; `schemaId` is its address.
+- `schema`: the published JSON Schema of `.kbl.json` 0.12, unchanged, and `schemaId` is its address.
 - `sections`: every section of the specification, the target documents, the coverage documents, the compatibility
   rules and the reference pages, each with its title, headings, page address, Markdown address and Markdown text.
 - `fields`: every member of a file, with its JSON Schema pointer (`#/$defs/Key/properties/output`), its path
@@ -78,6 +78,6 @@ yakbd validate -target macos my-layout.kbl.json
 
 With `-target`, `yakbd validate` runs that target's build rules without writing anything, so it reports what
 `yakbd compile` would stop on. Without `-target` it checks the format only: the schema and the rules a schema
-cannot express ([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)); a file can
+cannot express ([Validation rules beyond the schema](./format#19-validation-rules-beyond-the-schema)). A file can
 pass that and still fail the build of a target. The report names each problem with its path in the file. `yakbd validate`
 also runs the `tests` in a file.

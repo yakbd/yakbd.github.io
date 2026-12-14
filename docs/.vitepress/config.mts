@@ -224,7 +224,7 @@ export default defineConfig({
   title: "YAKBD",
   titleTemplate: ":title · YAKBD",
   description:
-    "YAKBD is an open-source keyboard layout designer. One .kbl.json file defines a layout; each target you add to it, such as Windows, macOS, Linux, Android, iOS, ChromeOS, Keyman, QMK or Kanata, is a translation with its own settings that reports what it loses.",
+    "YAKBD is an open-source keyboard layout designer. One .kbl.json file defines a layout. Each target you add to it, such as Windows, macOS, Linux, Android, iOS, ChromeOS, Keyman, QMK or Kanata, is a translation with its own settings and reports what it loses.",
   cleanUrls: true,
   lastUpdated: false,
   head: [

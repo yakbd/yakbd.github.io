@@ -30,8 +30,8 @@ const platforms = [
 const docs = [
   { href: "/guide/", title: "Install", text: "The yakbd tool and the editor, for Windows, macOS and Linux." },
   { href: "/guide/quick-start", title: "Quick start", text: "Get a layout file, add a target, build it and install the result." },
-  { href: "/guide/migrating-from-msklc", title: "Moving from MSKLC", text: "From a .klc file to an installed layout, without ever losing a working one." },
-  { href: "/editor/", title: "YAKBD Editor", text: "Edit a layout key by key, add targets, check and build them, on any desktop." },
+  { href: "/guide/migrating-from-msklc", title: "Moving from MSKLC", text: "From a .klc file to an installed layout." },
+  { href: "/editor/", title: "YAKBD Editor", text: "Edit a layout key by key, add targets, check and build them, on Windows, macOS and Linux." },
   { href: "/spec/", title: "The .kbl.json format", text: "What a layout file holds, with an example, and how to validate one." },
   { href: "/cli/", title: "CLI reference", text: "Every command, the targets, and the JSON report file." },
 ];
@@ -92,8 +92,8 @@ const docs = [
       <h2 id="flow-title">One file in the middle</h2>
       <p class="section-lead">
         yakbd reads a layout you already have into a <code>.kbl.json</code> file, which then holds the target of
-        its source format. You add the other targets you want; each one builds a native layout from the file and
-        reports what it loses. The file can be edited and converted back.
+        its source format. You add the other targets you want. Each one builds a native layout from the file and
+        reports what it loses. You can edit the file and convert it back.
       </p>
       <ol class="flow-grid">
         <li class="col">
@@ -115,7 +115,7 @@ const docs = [
         <li class="col hub">
           <h3><code>my-layout.kbl.json</code></h3>
           <p>The layout: every key on every layer, dead keys and behaviour. Then one section per target you add,
-          with that target's settings; a setting you leave out follows the target's documented default rules, and
+          with that target's settings. A setting you leave out follows the target's documented default rules, and
           the report lists each one.</p>
         </li>
         <li class="arrow" aria-hidden="true">
@@ -145,7 +145,7 @@ const docs = [
         editor's Add Build Target). Each target needs settings of its own, for example a Windows language id, or a
         QMK board and the computer's layout. Any computer builds an added target: a Linux PC builds a Windows
         installer, a Windows PC a macOS bundle. Android and iOS keyboards come as sources that you build into your
-        own app, an iOS one on a Mac with Xcode; a Keyman package needs Keyman's compiler.
+        own app (an iOS one on a Mac with Xcode). A Keyman package needs Keyman's compiler.
       </p>
       <ul class="platform-grid">
         <li v-for="p in platforms" :key="p.name" :class="['platform', p.state]">
@@ -166,7 +166,7 @@ const docs = [
       <div class="points-grid">
         <dl>
           <div>
-            <dt>Your MSKLC layouts keep working.</dt>
+            <dt>yakbd reads and builds MSKLC layouts.</dt>
             <dd>MSKLC is no longer developed and runs only on Windows. yakbd reads its <code>.klc</code> files and
             builds them on Windows, Linux or macOS, including native ARM64 builds MSKLC cannot make.</dd>
           </div>
@@ -177,7 +177,7 @@ const docs = [
           </div>
           <div>
             <dt>Every loss is reported.</dt>
-            <dd>When a format or a platform cannot hold part of a layout, the report says exactly what was dropped or
+            <dd>When a format or a platform cannot hold part of a layout, the report says what was dropped or
             changed, and your file says whether that is an error, a warning or fine.</dd>
           </div>
           <div>

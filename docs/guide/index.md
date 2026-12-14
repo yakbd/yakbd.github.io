@@ -9,15 +9,15 @@ YAKBD comes as two programs. **`yakbd`** is the command-line tool that converts,
 **YAKBD Editor** is a desktop editor for `.kbl.json` files; it ships with `yakbd` inside and runs it for every check
 and build. Both are free (MIT-0) and run on Windows, macOS and Linux.
 
-A layout file builds the targets it adds, on any of these computers: a Linux PC builds a Windows installer, a
+A layout file builds the targets it adds, on any of these computers: a Linux PC builds a Windows installer, and a
 Windows PC builds a macOS layout bundle. Android and iOS keyboards come as sources and resources that you build into your own app (an iOS
-one on a Mac with Xcode), and a Keyman package needs Keyman's compiler `kmc`. For QMK, VIA, Vial and Kanata yakbd
-writes the data files; QMK builds the firmware, VIA or Vial loads a saved layout, Kanata runs the `.kbd`. You install
+one on a Mac with Xcode). A Keyman package needs Keyman's compiler `kmc`. For QMK, VIA, Vial and Kanata, yakbd
+writes the data files; QMK builds the firmware, VIA or Vial loads a saved layout, and Kanata runs the `.kbd`. You install
 the layout on the device that types with it.
 
 ## Download
 
-The editor includes the CLI (`yakbd`), so you need only one of the two: the editor edits and builds layouts on the desktop;
+The editor includes the CLI (`yakbd`), so you need only one of the two. The editor edits and builds layouts on the desktop;
 the CLI alone runs the same commands in a terminal. Both come from their latest release
 ([editor](https://github.com/yakbd/yakbd-gui/releases/latest), [CLI](https://github.com/yakbd/yakbd-cli/releases/latest)).
 
@@ -57,7 +57,7 @@ installed. Their switches (`/quiet`, `ADDLOCAL`, `REMOVE`, `ADDTOPATH`) are in
 
 yakbd, the editor and the setup wizards tell you when a newer release exists. The editor downloads the new version
 into your Downloads folder and starts its setup when you click **Download and install** (the `yakbd` tool does the
-download); nothing is downloaded without that click. [Update checks](./updates) says what is requested, what is sent and how to turn it off.
+download). Nothing is downloaded without that click. [Update checks](./updates) says what is requested, what is sent and how to turn it off.
 
 ## Checking a download
 
@@ -73,7 +73,7 @@ gh attestation verify yakbd-gui-setup.exe -R yakbd/yakbd-gui
 
 ## Status
 
-YAKBD is at yakbd 0.12 and format 0.12: commands, options and the format may still change before 1.0.
+YAKBD is at yakbd 0.12 and format 0.12. Commands, options and the format may still change before 1.0.
 
 - **Windows**: layouts built by yakbd are tested in Windows 10 and 11 virtual machines (x64 and x86): they load,
   type as expected, and install, upgrade and uninstall cleanly. ARM64 is tested in emulation only. Every CLDR

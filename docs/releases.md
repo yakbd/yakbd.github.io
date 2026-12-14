@@ -7,7 +7,7 @@ description: "One short entry per release of yakbd, the YAKBD Editor and the for
 
 One short entry per release, newest first. Downloads are always on the latest release pages:
 [yakbd](https://github.com/yakbd/yakbd-cli/releases/latest) (the tool) and
-[YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest); how to install them is in [Install](/guide/).
+[YAKBD Editor](https://github.com/yakbd/yakbd-gui/releases/latest). [Install](/guide/) says how to install them.
 The format's own changelog is [Status and changelog](/spec/status). The entries before 0.12 describe versions that
 are withdrawn: their files, tools and promises do not carry over to 0.12.
 
@@ -19,17 +19,17 @@ keeps the editor, unticked removes it. [Installer command line](/cli/installer-c
 ## yakbd 0.12.1, YAKBD Editor 0.12.1 (2026-12-13): the setup wizard says what it will do
 
 The setup wizard's ready page, its main button and its last page say **Upgrade**, **Repair**, **Change** or
-**Remove**, from what the ticked boxes will do; when nothing would change, the button is disabled. The editor
+**Remove**, from what the ticked boxes will do. When nothing would change, the button is disabled. The editor
 bundles yakbd 0.12.1. [Installer command line](/cli/installer-cli#125-the-wizard)
 
 ## Format 0.12, yakbd 0.12.0, YAKBD Editor 0.12.0 (2026-12-13): a file builds only the targets it adds
 
 A reset of the format, the tool and the editor. Format 0.12 replaces 0.4 to 0.8, which are withdrawn with their
 schemas, tags and releases, and so are the releases of yakbd and the editor before 0.12.0. yakbd and the editor
-read 0.12 files only; a file of an earlier version is refused, and is brought to 0.12 by hand
+read 0.12 files only. A file of an earlier version is refused and is brought to 0.12 by hand
 ([Compatibility](/spec/compatibility)). The editor bundles yakbd 0.12.0.
 
-- **Targets are added to a file.** A `.kbl.json` file defines the layout; a target is built or written only when the
+- **Targets are added to a file.** A `.kbl.json` file defines the layout. A target is built or written only when the
   file adds its member under `targets` (`{}` adds one with its default rules). Each target is a translation that
   loses what it cannot express and has settings of its own. A build, check, pin or conversion for a target the file
   does not add is refused with `target.notAdded`, which names the member to add. No target is a default: a command
@@ -70,7 +70,7 @@ new kind needs 0.8.
 
 ## Format 0.7.1, yakbd 0.10.1, YAKBD Editor 0.10.1 (2026-12-09): the Windows language is a warning
 
-The editor bundles yakbd 0.10.1. The 0.7 schema is unchanged; files stay as they are.
+The editor bundles yakbd 0.10.1. The 0.7 schema is unchanged, and files stay as they are.
 
 - **`windows.langIdMissing` is a warning by default.** `validate -target windows` and the editor's checks pass a
   file without `targets.windows.registration.langId` with that warning: a bare DLL needs `langId`, and an installer
@@ -103,7 +103,7 @@ kind, or a value past a new maximum, needs 0.7.
 - **yakbd 0.10.0** reads, writes and validates 0.7 beside 0.6, 0.5 and 0.4. `validate -target windows` checked as
   `compile` does: without `targets.windows.registration.langId` it reported the error `windows.langIdMissing`
   (a warning from 0.10.1). [Windows](/guide/windows)
-- **YAKBD Editor 0.10.0** bundles yakbd 0.10.0 and opens, edits and saves 0.7 files; a failed build names the tool's
+- **YAKBD Editor 0.10.0** bundles yakbd 0.10.0 and opens, edits and saves 0.7 files. A failed build names the tool's
   reason in the status bar.
 
 ## Format 0.6, yakbd 0.9.0, YAKBD Editor 0.9.2 (2026-12-09): .klc from a DLL import, -langid auto
@@ -113,12 +113,12 @@ needs 0.6.
 
 - **Format 0.6** adds one loss kind, `klc.importPinsDropped` (warning): a `.klc` export of a layout imported from a
   DLL is written instead of refused. A `.klc` file holds neither `useTableA: false` nor the pinned order of the
-  tables, so MSKLC adds its default keys and orders the tables itself; the keys of the source type as before.
+  tables, so MSKLC adds its default keys and orders the tables itself. The keys of the source type as before.
   [Loss kinds](/spec/format#173-loss-kinds), [Compatibility](/spec/compatibility)
 - **yakbd 0.9.0** reads, writes and validates 0.6 beside 0.5 and 0.4, and reports `klc.importPinsDropped` for files
   of every version. `convert` takes `-accept KINDS`. `convert -langid auto`: for a DLL that Windows registers
-  under several languages (`kbdus.dll` under seven), the lowest registration with a plain layout name (`0409` "US");
-  without it the warning lists them, and the report file holds them in `detail.registry.candidates`.
+  under several languages (`kbdus.dll` under seven), the lowest registration with a plain layout name (`0409` "US").
+  Without it, the warning lists them, and the report file holds them in `detail.registry.candidates`.
   `installer.dllNameTaken` suggests a name from the layout's `-t-k0-` name or from the imported DLL's name
   (`kbdus1`) instead of the old language id. [Recovering a layout](/guide/recover-a-layout),
   [Commands](/cli/#convert)
@@ -149,14 +149,14 @@ The editor bundles yakbd 0.8.0. A 0.4 file stays valid as it is; only a file wit
 
 - **Format 0.5** adds one member, `targets.windows.indicatorIcon`: a Windows layout's own icon in the taskbar's
   input indicator and the Windows key + Space list, instead of the language abbreviation. It holds a `.ico`
-  (base64); placement `dll` (the default) builds it into the layout DLL, `file` installs it as its own `.ico`.
+  (base64). Placement `dll` (the default) builds it into the layout DLL, and `file` installs it as its own `.ico`.
   Microsoft does not document the registration, so the icon is best effort and shows after signing out and in. A
   0.4 file becomes a 0.5 file by changing `kbl` and `$schema`. [Windows builds](/spec/windows),
   [Windows installation](/spec/windows-install)
 - **yakbd 0.8.0** reads, writes and validates 0.5 beside 0.4. `yakbd icon <image.png|image.ico>` turns a PNG into an
   `.ico` with the sizes Windows uses (16 to 80 px) or checks an `.ico`; `-into <file.kbl.json>` puts it into a
   layout (and raises a 0.4 file to 0.5). The installer registers the icon for the installing user, and with the
-  sign-in option for new users too; its end message says the icon shows after signing out and in.
+  sign-in option for new users too. Its end message says the icon shows after signing out and in.
   [Commands](/cli/#icon), [Windows installers](/cli/installer)
 - **YAKBD Editor 0.9.0**: the Windows Target page has a **Taskbar icon** section: choose or drop a `.png` or `.ico`,
   see warnings and a preview at 100–200 % on a light and a dark taskbar, choose the placement, **Save icon as…** or
@@ -164,7 +164,7 @@ The editor bundles yakbd 0.8.0. A 0.4 file stays valid as it is; only a file wit
 
 ## YAKBD Editor 0.8.0 (2026-12-08): the mouse wheel leaves values alone, a better JSON page
 
-The editor still bundles yakbd 0.7.2; the format is unchanged.
+The editor still bundles yakbd 0.7.2, and the format is unchanged.
 
 - **The mouse wheel never changes a value.** Turning the wheel over a dropdown, number box, slider or tab row no
   longer changes it: the page under the pointer scrolls instead. An open dropdown list still scrolls.
@@ -185,12 +185,12 @@ Shift+AltGr types on `NumpadMultiply` is not measured yet.
   for choosing a new `targets.windows.dllName` (yakbd reports a taken name as `installer.dllNameTaken`).
 - **AltGr on the number pad**: what AltGr and Shift+AltGr type on the operator keys and the Num Lock keys, and what
   the `multiVk` flag does. [Windows builds](/spec/windows)
-- **AltGr twins**: the recipes and the `hardware` example say when an AltGr layer also lists `["ctrl", "alt"]`;
-  the reference pages show each example of a field once. [Editing recipes](/spec/recipes)
+- **AltGr twins**: the recipes and the `hardware` example say when an AltGr layer also lists `["ctrl", "alt"]`.
+  The reference pages show each example of a field once. [Editing recipes](/spec/recipes)
 
 ## yakbd 0.7.2, YAKBD Editor 0.7.2, format 0.4.8 (2026-12-03): clearer langId warning, output folders, ISO CLDR export
 
-The schema is unchanged (0.4.8 is text only); the editor bundles yakbd 0.7.2.
+The schema is unchanged (0.4.8 is text only), and the editor bundles yakbd 0.7.2.
 
 - **Leaving the language out reads as a choice.** `installer.supplies` now says plainly that a Windows layout without
   `registration.langId` is fine (the installer uses the keyboard language active when it runs) and offers a LANGID
@@ -208,9 +208,9 @@ The schema is unchanged (0.4.8 is text only); the editor bundles yakbd 0.7.2.
 
 ## yakbd 0.7.1, YAKBD Editor 0.7.1, format 0.4.7 (2026-12-03): a free DLL name before the installer
 
-The schema is unchanged (0.4.7 adds the rule below to the Windows mapping); the editor bundles yakbd 0.7.1.
+The schema is unchanged (0.4.7 adds the rule below to the Windows mapping), and the editor bundles yakbd 0.7.1.
 
-- Catches a DLL name Windows already uses (e.g. `kbdda` after importing a Windows layout) before you build the
+- yakbd catches a DLL name Windows already uses (e.g. `kbdda` after importing a Windows layout) before you build the
   installer, and suggests a free one: `validate -target windows` and `installer` report `installer.dllNameTaken` as
   an error, `compile` as a warning, and a `dllName` equal to the imported DLL or `.klc` file's name warns. In the
   editor, **Fix: Set dllName** applies the suggested name.
@@ -218,7 +218,7 @@ The schema is unchanged (0.4.7 adds the rule below to the Windows mapping); the 
 
 ## yakbd 0.7.0, YAKBD Editor 0.7.0, format 0.4.6 (2026-12-03): imported layouts that take new layers
 
-The schema is unchanged (0.4.6 changes how pinned Windows choices take new layers); the editor bundles yakbd 0.7.0.
+The schema is unchanged (0.4.6 changes how pinned Windows choices take new layers), and the editor bundles yakbd 0.7.0.
 
 - **Imports pin only what they need.** `yakbd convert` of a DLL or `.klc` keeps only the Windows pins its default
   rules would not reproduce, and the pins that stay grow with your layers: a new Shift+AltGr or Caps Lock AltGr layer
@@ -230,8 +230,8 @@ The schema is unchanged (0.4.6 changes how pinned Windows choices take new layer
   gives one error line, then the usage. [The report file](/cli/report-file), [Commands](/cli/)
 - **Editor**: after opening a `.dll`, `.klc` or CLDR file, the conversion's warnings and losses stay in Problems,
   Losses and All (`import` in the new From column) until you save. Problems lists errors and warnings, wraps long
-  messages and keeps the height you drag it to. **Show all keys** sits beside the layer tabs; positions known only
-  by scan code that type nothing appear only with it; number-pad keys read "Num 7". [YAKBD Editor](/editor/)
+  messages and keeps the height you drag it to. **Show all keys** sits beside the layer tabs, and positions known only
+  by scan code that type nothing appear only with it. Number-pad keys read "Num 7". [YAKBD Editor](/editor/)
 - **Plain files**: `/llms.txt` says which Start-here pages a small edit can skip, and the recipes summarise
   layer matching and the Caps Lock fallback. [Editing recipes](/spec/recipes)
 
@@ -260,7 +260,7 @@ The editor bundles yakbd 0.6.1.
 
 ## yakbd 0.6.0, YAKBD Editor 0.6.0, format 0.4.4 (2026-12-01): updates in one click, a full-size keyboard, a character picker
 
-The format is unchanged (0.4.4 adds a tool warning only); the editor bundles yakbd 0.6.0.
+The format is unchanged (0.4.4 adds a tool warning only), and the editor bundles yakbd 0.6.0.
 
 - **Download and install.** The editor's update bar downloads the new version into your Downloads folder, checked
   against the release's `release.json`, and offers **Install now** (Windows, macOS) or **Start the new version**
@@ -271,7 +271,7 @@ The format is unchanged (0.4.4 adds a tool warning only); the editor bundles yak
   never replace a file at the next restart. [Commands](/cli/), [Installer command line](/cli/installer-cli)
 - **A warning for what the installer supplies.** Building a Windows installer, or `validate -target windows`, of a
   file without `registration.langId` warns (`installer.supplies`) that the installer will choose the language on the
-  PC; a bare DLL still needs it. The editor shows it in Problems and does not block Build Installer.
+  PC. A bare DLL still needs it. The editor shows it in Problems and does not block Build Installer.
 - **`keyboardType` stays valid.** Picking a Windows keyboard type in the editor now also writes `subType` 0, and
   clearing it removes the object. A file that has only a type (or an empty `keyboardType`) gets a **Fix** button in
   Problems: "Add subType 0" or "Remove the empty keyboardType".
@@ -293,7 +293,7 @@ results only), and the editor bundles yakbd 0.5.2.
   Windows created it as temporary too, so an administrator could not create the editor's system-wide setting
   `HKLM\Software\YAKBD\YAKBD Editor` ([Update checks](/guide/updates)) until the next restart. The record now lives in
   `HKLM\SOFTWARE\YAKBD-Removed`, which holds nothing else and is gone after a restart. Layout installers written by
-  yakbd 0.5.1 still use the old place when they uninstall, and do not see the new one when they install: write them
+  yakbd 0.5.1 still use the old place when they uninstall, and do not see the new one when they install. Write them
   again with 0.5.2. A 0.5.2 installer also reads the old place, so removing a 0.5.1 layout and installing a 0.5.2 one
   before a restart still gets a new registration.
   [Windows installers](/cli/installer)
@@ -308,7 +308,7 @@ bundles yakbd 0.5.1.
   the same registration typed with the old tables.
 - **Restart Windows if a new layout is not offered.** On Windows 11, a second layout installed while you are signed
   in (another one, or a new version after removing the first) is shown with the language's name only and skipped by
-  Windows key + Space until Windows restarts; the installer cannot detect this. Its end message now says to restart in
+  Windows key + Space until Windows restarts, and the installer cannot detect this. Its end message now says to restart in
   that case, and the uninstaller says to restart before installing again.
   [Windows installers](/cli/installer)
 
@@ -319,7 +319,7 @@ keeps its meaning.
 
 - **Known values.** Lists of the values some fields take, with their names: Windows language ids (`0438` is
   Faroese), virtual keys and keyboard types. The editor offers them in a list you can type into and shows the name
-  of the value you typed; yakbd names them in its messages. [Known values](/spec/reference/known-values)
+  of the value you typed, and yakbd names them in its messages. [Known values](/spec/reference/known-values)
 - **langId is optional for installers.** A file without `targets.windows.registration.langId` builds a Windows
   installer, which installs the layout for the keyboard language that is active when it runs and says so before it
   changes anything. Only a bare DLL (`yakbd compile -target windows`) still needs it.
@@ -341,10 +341,10 @@ gets its own version numbers: a fix of yakbd can be 0.4.1 without a new editor o
 
 - **A fresh start.** The 0.1 to 0.3 previews are withdrawn: their releases are removed, and yakbd and the editor
   read only format 0.4. Format 0.4 has the shapes of 0.3, so an older file becomes a 0.4 file by changing `"kbl"`
-  to `"0.4"` and `"$schema"` to the 0.4 schema address; a few checks are now stricter.
+  to `"0.4"` and `"$schema"` to the 0.4 schema address. A few checks are now stricter.
   [Compatibility](/spec/compatibility)
-- **Update checks.** yakbd, the editor and the setup wizards tell you when a newer release exists and link to it;
-  they never download anything themselves and send nothing about you. Each can be turned off.
+- **Update checks.** yakbd, the editor and the setup wizards tell you when a newer release exists and link to it.
+  They never download anything themselves and send nothing about you. Each can be turned off.
   [Update checks](/guide/updates)
 - **The format reference.** Every member of a `.kbl.json` file has its own entry with its type, default, allowed
   values and examples, each checked against the schema. [Reference](/spec/reference/)

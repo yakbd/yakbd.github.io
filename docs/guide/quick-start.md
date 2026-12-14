@@ -7,7 +7,7 @@ description: "Get a .kbl.json file, add the targets you want to build, check and
 
 A `.kbl.json` file defines the layout: its keys, layers, dead keys and behaviour. A target is built only when the
 file adds it, under `targets`. Each target is a translation of the layout: it loses what the target cannot express,
-and it has settings of its own; where the file leaves a setting out, the target's documented default rules apply.
+and it has settings of its own. Where the file leaves a setting out, the target's documented default rules apply.
 Every command prints a report: errors, warnings, every loss and every setting taken from a default rule. A command
 with an error writes nothing.
 
@@ -49,9 +49,9 @@ keyboard's `keymap.json`), `kanata`, and the file formats `klc`, `cldr`, `via`, 
 ([`targets`](/spec/format#16-targets)). A build, a check or a conversion for a target the file does not add is
 refused with `target.notAdded`, and the message names the member to add.
 
-Some targets need more than `{}` before they build: QMK, VIA, Vial and Kanata need the computer's layout (the host
-table) and QMK the board's keys; an Android or iOS keyboard becomes part of an app of your own. The page of each
-target says what it needs.
+Some targets need more than `{}` before they build. QMK, VIA, Vial and Kanata need the computer's layout (the host
+table), and QMK also needs the board's keys. An Android or iOS keyboard becomes part of an app of your own. Each
+target's page says what it needs.
 
 ## 3. Build it
 
@@ -110,20 +110,20 @@ yakbd compile -target kanata -host us.klc my-layout.kbl.json   # <id>.kbd
 
 :::
 
-For Windows, without `targets.windows.registration.langId` (a file not read from a `.klc` file or a DLL),
-`validate -target windows` reports the warning `windows.langIdMissing`: `installer` builds and installs for the
+For Windows, a file without `targets.windows.registration.langId` (one not read from a `.klc` file or a DLL) gets
+the warning `windows.langIdMissing` from `validate -target windows`. Without it, `installer` builds and installs for the
 keyboard language active when it runs, and only `compile` (a bare DLL) needs `langId` ([Windows](/guide/windows)).
 
 Any computer builds an added target. Android and iOS keyboards are not apps: each target writes the keyboard's
 sources and resources with a README naming what to paste into your own app (an iOS one is built on a Mac with
-Xcode); a Keyman package needs Keyman's compiler `kmc`. The report lists every setting a target took from its
+Xcode). A Keyman package needs Keyman's compiler `kmc`. The report lists every setting a target took from its
 default rules. To change one, write it into the target's member: `yakbd pin` writes the defaults of one added
 target into the file, ready to edit (see [Targets](/cli/targets)).
 
 ## 4. Install it
 
 - **Windows**: run the `-setup.exe`. It installs the layout for x64, x86 and ARM64 PCs, upgrades in place, and is
-  listed under Installed apps. Replacing a layout installed by MSKLC? Read [Moving from MSKLC](./migrating-from-msklc)
+  listed under Installed apps. If you are replacing a layout installed by MSKLC, read [Moving from MSKLC](./migrating-from-msklc)
   first. More in the [Windows guide](./windows).
 - **macOS**: copy the bundle from the zip into `~/Library/Keyboard Layouts`, then add the layout in
   **System Settings › Keyboard › Text Input**. More in the [macOS guide](./macos).
