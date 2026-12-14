@@ -162,7 +162,7 @@ const docs = [
     </section>
 
     <section class="points" aria-labelledby="points-title">
-      <h2 id="points-title">What you can count on</h2>
+      <h2 id="points-title">What yakbd does</h2>
       <div class="points-grid">
         <dl>
           <div>
